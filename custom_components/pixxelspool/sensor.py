@@ -49,7 +49,9 @@ class HubSensor(PixxelSpoolEntity, SensorEntity):
 
 
 class QueueCount(HubSensor):
+    """The print queue: it starts prints only with advanced control in PixxelSpool, so only then."""
     _attr_state_class = SensorStateClass.MEASUREMENT
+    needs_advanced = True
 
     def __init__(self, coordinator):
         super().__init__(coordinator, "queue")
@@ -195,7 +197,8 @@ class PrinterRemaining(PrinterEntity, SensorEntity):
 
 
 class PrinterNext(PrinterEntity, SensorEntity):
-    """The print of the queue that comes next on this printer."""
+    """The print of the queue that comes next on this printer (only with advanced control, as the queue)."""
+    needs_advanced = True
 
     def __init__(self, coordinator, pid):
         super().__init__(coordinator, pid, "next_print")

@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "PixxelSpool",
-        "description": "Verbindet PixxelSpool mit Home Assistant. PixxelSpool muss dafür schon laufen: als Home-Assistant-App, mit Docker, auf einem Raspberry Pi oder auf einem Windows-PC oder Mac (dort nur, solange der Rechner an ist).\n\nSo koppelst du: Öffne in PixxelSpool Optionen › PixxelSpool → Home Assistant und tippe auf „Home Assistant koppeln“. Trag hier die Adresse von PixxelSpool und den angezeigten Code ein.",
+        "description": "Verbindet PixxelSpool mit Home Assistant. PixxelSpool muss dafür schon laufen: als Home-Assistant-App, mit Docker, auf einem Raspberry Pi oder auf einem Windows-PC oder Mac (dort nur, solange der Rechner an ist).\n\nSo koppelst du: Öffne in PixxelSpool Optionen › PixxelSpool → Home Assistant und tippe auf „Home Assistant koppeln“. Trag hier die Adresse von PixxelSpool und den angezeigten Code ein.\n\nGut zu wissen: Drucke starten („Nächsten Druck starten“), die Druckwarteschlange sowie Pause, Fortsetzen, Stopp, Referenzfahrt, Bett und Geschwindigkeit gibt es erst mit eingeschalteter erweiterter Steuerung in PixxelSpool (Optionen › Drucker). Alles andere geht auch ohne. Welche Entitäten Home Assistant bekommt, wählst du in PixxelSpool: Optionen › PixxelSpool → Home Assistant › Entitäten. Was du dort ausschaltest, verschwindet aus Home Assistant.",
         "data": {
           "url": "Adresse",
           "code": "Kopplungscode"

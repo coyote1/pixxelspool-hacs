@@ -1,5 +1,5 @@
-"""Buttons of each printer: start the next print of the queue (pressing it says the build plate is empty), and with
-advanced control in PixxelSpool pause, resume, stop, home and move the bed."""
+"""Buttons of each printer, all only with advanced control in PixxelSpool: start the next print of the queue (pressing
+it says the build plate is empty), pause, resume, stop, home and move the bed."""
 from __future__ import annotations
 
 from homeassistant.components.button import ButtonEntity
@@ -37,10 +37,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, 
 
 
 class StartNext(PrinterEntity, ButtonEntity):
+    """Starts prints, so only with advanced control (and a printer that takes commands)."""
     _attr_icon = "mdi:printer-3d"
+    needs_advanced = True
 
     def __init__(self, coordinator, pid):
         super().__init__(coordinator, pid, "start_next")
+
+    @property
+    def available(self) -> bool:
+        p = self.printer or {}
+        return bool(super().available and self.advanced and p.get("connected") and not p.get("locked"))
 
     async def async_press(self) -> None:
         await self.call(self.coordinator.api.start_next(self.printer_id))

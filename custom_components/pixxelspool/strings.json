@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "PixxelSpool",
-        "description": "Connects PixxelSpool to Home Assistant. PixxelSpool has to be running already: as the Home Assistant app, with Docker, on a Raspberry Pi, or on a Windows PC or Mac (there only while the computer is on).\n\nTo pair: in PixxelSpool, open Options › PixxelSpool → Home Assistant and tap “Pair Home Assistant”. Enter PixxelSpool's address and the code it shows here.",
+        "description": "Connects PixxelSpool to Home Assistant. PixxelSpool has to be running already: as the Home Assistant app, with Docker, on a Raspberry Pi, or on a Windows PC or Mac (there only while the computer is on).\n\nTo pair: in PixxelSpool, open Options › PixxelSpool → Home Assistant and tap “Pair Home Assistant”. Enter PixxelSpool's address and the code it shows here.\n\nGood to know: starting prints (“Start next print”), the print queue and pause, resume, stop, home, bed and speed only come with advanced control on in PixxelSpool (Options › Printer). Everything else works without it. Which entities Home Assistant gets you choose in PixxelSpool: Options › PixxelSpool → Home Assistant › Entities. What you switch off there disappears from Home Assistant.",
         "data": {
           "url": "Address",
           "code": "Pairing code"

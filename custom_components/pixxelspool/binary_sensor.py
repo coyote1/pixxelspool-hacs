@@ -16,7 +16,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, 
 
 
 class Ready(PrinterEntity, BinarySensorEntity):
-    """On: the printer is free and the next print of the queue waits (clear the build plate, then start it)."""
+    """On: the printer is free and the next print of the queue waits (clear the build plate, then start it). The queue
+    starts prints only with advanced control: without it an entry is never counted off, so this would repeat."""
+    needs_advanced = True
 
     def __init__(self, coordinator, pid):
         super().__init__(coordinator, pid, "ready")

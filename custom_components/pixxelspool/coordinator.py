@@ -64,7 +64,7 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
                     self._fire("print_finished", {**base, "job": o.get("job"), "next": nxt})
                 elif p.get("state") == "failed":
                     self._fire("print_failed", {**base, "job": o.get("job")})
-            if p.get("ready") and not o.get("ready"):
+            if p.get("ready") and not o.get("ready") and new.get("advanced"):      # the queue starts prints only then
                 self._fire("queue_ready", {**base, "next": nxt})
             if p.get("short") and not o.get("short"):
                 self._fire("not_enough_filament", {**base, "job": p.get("job"),

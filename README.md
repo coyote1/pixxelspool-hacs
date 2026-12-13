@@ -16,15 +16,20 @@ This integration connects [PixxelSpool](https://github.com/pixxelhoff/PixxelSpoo
 
 ## What you get
 
-- **PixxelSpool:** spools, free storage slots, colors to buy again, filament used and its cost today, the print queue
-- **Each printer:** status, progress, time left, the current spool, each AMS slot with its spool, the next print from the queue
-- **Each printer:** *Ready for the next print* and *Not enough filament*
-- **Each printer:** a button **Start next print**. Pressing it says the build plate is empty: put it on a wireless button or into an automation.
-- **Each printer:** its light
-- **With advanced control on in PixxelSpool:** pause, resume, stop, home, move the bed, print speed. Without it these entities are not created.
-- **Events** for automations: print finished, print failed, next print waits, not enough filament, spool almost empty, spool empty, below the minimum stock
+Always, also without advanced control in PixxelSpool:
 
-Which entities are created you choose in PixxelSpool: Options › Entities in Home Assistant.
+- **PixxelSpool:** spools, free storage slots, colors to buy again, filament used and its cost today
+- **Each printer:** status, progress, time left, the current spool, each AMS slot with its spool, *Not enough filament*
+- **Each printer:** its light
+- **Events** for automations: print finished, print failed, not enough filament, spool almost empty, spool empty, below the minimum stock
+
+Only with advanced control on in PixxelSpool (Options › Printer), else these entities are not created:
+
+- **The print queue**, and for each printer the next print from it and *Ready for the next print*, plus the event *next print waits*
+- **Each printer:** a button **Start next print**. Pressing it says the build plate is empty: put it on a wireless button or into an automation.
+- **Each printer:** pause, resume, stop, home, move the bed, print speed
+
+Which entities are created you choose in PixxelSpool: Options › PixxelSpool → Home Assistant › Entities. What you switch off there disappears from Home Assistant.
 
 Entity ids are always English (`sensor.pixxelspool_h2c_progress`); the names follow the language of your Home Assistant.
 
