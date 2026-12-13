@@ -9,7 +9,11 @@ import aiohttp
 
 
 class PixxelSpoolError(Exception):
-    """PixxelSpool cannot be reached or answered with an error."""
+    """PixxelSpool cannot be reached or answered with an error (status: its HTTP status, if it answered)."""
+
+    def __init__(self, message: str, status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status
 
 
 class PixxelSpoolAuthError(PixxelSpoolError):
@@ -18,6 +22,35 @@ class PixxelSpoolAuthError(PixxelSpoolError):
 
 class PixxelSpoolTooOld(PixxelSpoolError):
     """PixxelSpool answers, but has no pairing yet (older than 1.3)."""
+
+
+class PixxelSpoolInvalidCode(PixxelSpoolError):
+    """The pairing code is wrong, or no code is active (expired, or a new one was made)."""
+
+
+class PixxelSpoolTooManyLinks(PixxelSpoolError):
+    """PixxelSpool has as many paired Home Assistant installations as it takes: unpair an old one there first."""
+
+
+TIMEOUT = 20
+START_TIMEOUT = 150     # starting a print sends the file to the printer before PixxelSpool answers
+
+
+def _message(data: Any, status: int) -> str:
+    """The error text of an answer: PixxelSpool's own ("error"), FastAPI's ("detail"), else the status."""
+    if isinstance(data, dict):
+        for k in ("error", "detail"):
+            if data.get(k):
+                return str(data[k])
+    return f"HTTP {status}"
+
+
+async def _json(resp: aiohttp.ClientResponse) -> Any:
+    """The answer as JSON, or None when it is none (e.g. an HTML error page of a proxy)."""
+    try:
+        return await resp.json(content_type=None)
+    except ValueError:
+        return None
 
 
 class PixxelSpoolApi:
@@ -31,20 +64,22 @@ class PixxelSpoolApi:
     def _headers(self) -> dict:
         return {"Authorization": f"Bearer {self._key}"} if self._key else {}
 
-    async def _request(self, method: str, path: str, body: dict | None = None, retry: bool = True) -> Any:
+    async def _request(self, method: str, path: str, body: dict | None = None, retry: bool = True, timeout: int = TIMEOUT) -> Any:
         try:
             async with self._session.request(method, self._url + path, json=body, headers=self._headers(),
-                                             timeout=aiohttp.ClientTimeout(total=20)) as resp:
-                data = await resp.json(content_type=None)
+                                             timeout=aiohttp.ClientTimeout(total=timeout)) as resp:
+                data = await _json(resp)
                 if resp.status == 401 and isinstance(data, dict) and (data.get("pair") or self._key):
-                    raise PixxelSpoolAuthError(data.get("error") or "pairing needed")
+                    raise PixxelSpoolAuthError(data.get("error") or "pairing needed", resp.status)
                 if resp.status == 401 and isinstance(data, dict) and data.get("login"):
                     if not retry:
-                        raise PixxelSpoolAuthError("login needed")
+                        raise PixxelSpoolAuthError("login needed", resp.status)
                     await self.login()
-                    return await self._request(method, path, body, retry=False)
+                    return await self._request(method, path, body, retry=False, timeout=timeout)
                 if resp.status >= 400:
-                    raise PixxelSpoolError((data or {}).get("error") if isinstance(data, dict) else f"HTTP {resp.status}")
+                    raise PixxelSpoolError(_message(data, resp.status), resp.status)
+                if data is None:
+                    raise PixxelSpoolError("no JSON in the answer", resp.status)
                 return data
         except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as err:
             raise PixxelSpoolError(str(err) or type(err).__name__) from err
@@ -56,10 +91,10 @@ class PixxelSpoolApi:
                 raise PixxelSpoolAuthError("password needed")
             try:
                 async with self._session.post(self._url + "/api/auth/login", json={"password": self._password, "remember": True},
-                                              timeout=aiohttp.ClientTimeout(total=20)) as resp:
-                    data = await resp.json(content_type=None)
+                                              timeout=aiohttp.ClientTimeout(total=TIMEOUT)) as resp:
+                    data = await _json(resp)
                     if resp.status >= 400:
-                        raise PixxelSpoolAuthError((data or {}).get("error") or "login failed")
+                        raise PixxelSpoolAuthError(_message(data, resp.status) if data else "login failed", resp.status)
             except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as err:
                 raise PixxelSpoolError(str(err) or type(err).__name__) from err
 
@@ -67,20 +102,25 @@ class PixxelSpoolApi:
         """Exchange the pairing code from PixxelSpool's options for a key; from then on every request carries it."""
         try:
             async with self._session.post(self._url + "/api/ha/pair", json={"code": code, "name": name},
-                                          timeout=aiohttp.ClientTimeout(total=20)) as resp:
-                data = await resp.json(content_type=None)
-                if resp.status in (404, 405):
-                    raise PixxelSpoolTooOld("no pairing")
-                if resp.status >= 400 or not isinstance(data, dict) or not data.get("key"):
-                    raise PixxelSpoolAuthError((data or {}).get("error") if isinstance(data, dict) else f"HTTP {resp.status}")
+                                          timeout=aiohttp.ClientTimeout(total=TIMEOUT)) as resp:
+                data = await _json(resp)
+                text = _message(data, resp.status)
+                # before pairing existed: no such path, or (with an app password) the login wall in front of it
+                if resp.status in (404, 405) or (resp.status == 401 and isinstance(data, dict) and data.get("login")):
+                    raise PixxelSpoolTooOld("no pairing", resp.status)
+                # halink.PairError answers 403: a wrong or expired code, or too many paired installations
+                if resp.status == 403 and "Too many" in text:
+                    raise PixxelSpoolTooManyLinks(text, resp.status)
+                if resp.status == 403 and "pairing code" in text:
+                    raise PixxelSpoolInvalidCode(text, resp.status)
+                if resp.status >= 400:
+                    raise PixxelSpoolError(text, resp.status)
+                if not isinstance(data, dict) or not data.get("key"):
+                    raise PixxelSpoolError("no key in the answer", resp.status)
         except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as err:
             raise PixxelSpoolError(str(err) or type(err).__name__) from err
         self._key = data["key"]
         return self._key
-
-    async def info(self) -> dict:
-        """Whether PixxelSpool answers and if it has an app password: {"enabled": bool, ...}."""
-        return await self._request("GET", "/api/auth")
 
     async def state(self) -> dict:
         """Everything the entities show, in one answer (PixxelSpool 1.3 and later)."""
@@ -91,12 +131,12 @@ class PixxelSpoolApi:
         async with self._session.get(self._url + "/api/events", headers=self._headers(),
                                      timeout=aiohttp.ClientTimeout(total=None, sock_connect=20, sock_read=60)) as resp:
             if resp.status == 401 and self._key:
-                raise PixxelSpoolAuthError("key not accepted")
+                raise PixxelSpoolAuthError("key not accepted", resp.status)
             if resp.status == 401:
                 await self.login()
                 raise PixxelSpoolError("signed in again")
             if resp.status >= 400:
-                raise PixxelSpoolError(f"HTTP {resp.status}")
+                raise PixxelSpoolError(f"HTTP {resp.status}", resp.status)
             async for raw in resp.content:
                 line = raw.decode("utf-8", "replace").strip()
                 if line.startswith("data:"):
@@ -123,4 +163,4 @@ class PixxelSpoolApi:
 
     async def start_next(self, printer: str) -> dict:
         """Start the next print of the queue on this printer: the build plate is empty."""
-        return await self._request("POST", "/api/queue/next", {"printer": printer})
+        return await self._request("POST", "/api/queue/next", {"printer": printer}, timeout=START_TIMEOUT)

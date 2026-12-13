@@ -27,7 +27,8 @@
     "error": {
       "cannot_connect": "PixxelSpool ist unter dieser Adresse nicht erreichbar. Läuft der PixxelSpool-Server?",
       "invalid_code": "Der Code ist falsch oder nicht mehr gültig. Erzeuge in PixxelSpool einen neuen.",
-      "too_old": "Dieses PixxelSpool ist zu alt zum Koppeln. Bitte aktualisiere PixxelSpool."
+      "too_old": "Dieses PixxelSpool ist zu alt zum Koppeln. Bitte aktualisiere PixxelSpool.",
+      "too_many_links": "PixxelSpool ist mit zu vielen Home-Assistant-Installationen gekoppelt. Entkopple in PixxelSpool eine alte (Optionen › PixxelSpool → Home Assistant) und versuch es noch mal."
     },
     "abort": {
       "already_configured": "Dieses PixxelSpool ist schon eingerichtet.",

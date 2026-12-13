@@ -15,6 +15,7 @@ from .const import ACTIVE, DOMAIN, SCAN_INTERVAL
 
 _LOGGER = logging.getLogger(__name__)
 QUIET = {"reader", "readerror", "testscan", "toast", "wreaders", "halinks"}     # live messages that change nothing shown here
+AUTH_RETRY = 600      # seconds: the live channel after its key was not accepted (the regular poll starts the re-pairing)
 
 
 class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
@@ -24,6 +25,9 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
         self.hub_id: str | None = None      # the PixxelSpool device in the device registry
         self._event_listeners: list[Callable[[str, dict], None]] = []
         self.wanted: dict[str, str] = {}      # unique id → English entity id (entity.want_id)
+        # printer id → event → what it was last fired for, so a printer reconnecting or PixxelSpool restarting does not
+        # fire the same waiting print or the same short print again
+        self._fired: dict[str, dict[str, str]] = {}
 
     async def _async_update_data(self) -> dict:
         try:
@@ -31,7 +35,7 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
         except PixxelSpoolAuthError as err:
             raise ConfigEntryAuthFailed(str(err)) from err
         except PixxelSpoolError as err:
-            if "404" in str(err) or "Not Found" in str(err):
+            if err.status == 404:
                 raise UpdateFailed("PixxelSpool is too old for this integration: please update PixxelSpool") from err
             raise UpdateFailed(str(err)) from err
         data = {**st, "printers": {p["id"]: p for p in st.get("printers") or [] if p.get("id")}}
@@ -59,14 +63,23 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
                 continue
             base = {"printer_id": pid, "printer": p.get("name")}
             nxt = (p.get("next") or {}).get("name")
+            fired = self._fired.setdefault(pid, {})
+            if p.get("state") in ACTIVE:
+                fired.pop("queue_ready", None)          # printed in between: the same entry may wait again
+            if p.get("state") in ("finish", "failed"):
+                fired.pop("not_enough_filament", None)  # the print is over: a new one of the same name counts again
             if p.get("state") != o.get("state") and o.get("state") in ACTIVE:
                 if p.get("state") == "finish":
                     self._fire("print_finished", {**base, "job": o.get("job"), "next": nxt})
                 elif p.get("state") == "failed":
                     self._fire("print_failed", {**base, "job": o.get("job")})
-            if p.get("ready") and not o.get("ready") and new.get("advanced"):      # the queue starts prints only then
+            entry = str((p.get("next") or {}).get("id") or nxt or "")
+            if p.get("ready") and not o.get("ready") and new.get("advanced") and fired.get("queue_ready") != entry:   # the queue starts prints only then
+                fired["queue_ready"] = entry
                 self._fire("queue_ready", {**base, "next": nxt})
-            if p.get("short") and not o.get("short"):
+            job = str(p.get("job") or "")
+            if p.get("short") and not o.get("short") and fired.get("not_enough_filament") != job:
+                fired["not_enough_filament"] = job
                 self._fire("not_enough_filament", {**base, "job": p.get("job"),
                                                    "missing": [f"{x.get('spool') or x.get('slot')}: {x.get('need_g')} g / {x.get('have_g')} g" for x in p["short"]]})
         gone = {x.get("id") for x in old.get("emptied") or []}
@@ -89,7 +102,9 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
             except asyncio.CancelledError:
                 raise
             except PixxelSpoolAuthError:
-                _LOGGER.debug("live channel: login needed")
+                _LOGGER.debug("live channel: key or login not accepted, trying again in %s s", AUTH_RETRY)
+                await asyncio.sleep(AUTH_RETRY)
+                continue
             except Exception as err:        # noqa: BLE001 – reconnect whatever broke the connection
                 _LOGGER.debug("live channel closed: %s", err)
             await asyncio.sleep(30)

@@ -8,10 +8,10 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
-from homeassistant.helpers.aiohttp_client import async_create_clientsession
+from homeassistant.helpers.aiohttp_client import async_create_clientsession, async_get_clientsession
 
 from .api import PixxelSpoolApi
-from .const import CONF_KEY, CONF_PASSWORD, CONF_URL
+from .const import CONF_KEY, CONF_PASSWORD, CONF_URL, DOMAIN
 from .coordinator import PixxelSpoolCoordinator
 from .entity import hub_fields
 
@@ -21,15 +21,28 @@ type PixxelSpoolConfigEntry = ConfigEntry[PixxelSpoolCoordinator]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) -> bool:
-    # an own cookie jar: the login cookie of PixxelSpool (with an app password), also for an address like 192.168.x.x
-    session = async_create_clientsession(hass, cookie_jar=CookieJar(unsafe=True))
+    if entry.data.get(CONF_KEY):
+        session = async_get_clientsession(hass)      # the key goes in a header: no cookies needed
+    else:
+        # setups from before pairing: an own cookie jar for the login cookie of PixxelSpool (with an app password),
+        # also for an address like 192.168.x.x
+        session = async_create_clientsession(hass, cookie_jar=CookieJar(unsafe=True))
+        entry.async_on_unload(session.close)
     api = PixxelSpoolApi(session, entry.data[CONF_URL], entry.data.get(CONF_PASSWORD, ""), entry.data.get(CONF_KEY, ""))
     coordinator = PixxelSpoolCoordinator(hass, entry, api)
     await coordinator.async_config_entry_first_refresh()
     # the PixxelSpool device first: the printers' devices point to it
-    hub = dr.async_get(hass).async_get_or_create(config_entry_id=entry.entry_id, **hub_fields(coordinator))
+    devices = dr.async_get(hass)
+    hub = devices.async_get_or_create(config_entry_id=entry.entry_id, **hub_fields(coordinator))
     coordinator.hub_id = hub.id
     entry.runtime_data = coordinator
+
+    def version() -> None:
+        """Keep the PixxelSpool device's version in step when PixxelSpool is updated."""
+        ver = str((coordinator.data or {}).get("version") or "")
+        if ver and (dev := devices.async_get(hub.id)) and dev.sw_version != ver:
+            devices.async_update_device(hub.id, sw_version=ver)
+    entry.async_on_unload(coordinator.async_add_listener(version))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_create_background_task(hass, coordinator.listen(), "pixxelspool live channel")
     if not entry.data.get("english_ids"):
@@ -49,6 +62,19 @@ def _english_ids(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, wanted: dic
             except ValueError:
                 pass
     hass.config_entries.async_update_entry(entry, data={**entry.data, "english_ids": True})
+
+
+async def async_remove_config_entry_device(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, device: dr.DeviceEntry) -> bool:
+    """A printer's device can be deleted by hand once PixxelSpool no longer has that printer; PixxelSpool's own never."""
+    coordinator = getattr(entry, "runtime_data", None)
+    printers = ((coordinator.data or {}).get("printers") or {}) if coordinator else {}
+    prefix = f"{entry.entry_id}_"
+    for domain, ident in device.identifiers:
+        if domain != DOMAIN:
+            continue
+        if ident == entry.entry_id or (ident.startswith(prefix) and ident[len(prefix):] in printers):
+            return False
+    return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) -> bool:

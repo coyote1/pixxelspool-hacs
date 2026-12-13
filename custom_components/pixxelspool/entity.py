@@ -39,8 +39,9 @@ def want_id(entity, *parts: str) -> None:
 def hub_fields(coordinator: PixxelSpoolCoordinator) -> dict:
     """The PixxelSpool device, as keyword arguments (for the device registry and DeviceInfo alike)."""
     entry = coordinator.config_entry
+    ver = (coordinator.data or {}).get("version")
     return {"identifiers": {(DOMAIN, entry.entry_id)}, "name": "PixxelSpool", "manufacturer": "pixxelhoff",
-            "model": "PixxelSpool", "configuration_url": entry.data["url"]}
+            "model": "PixxelSpool", "configuration_url": entry.data["url"], **({"sw_version": str(ver)} if ver else {})}
 
 
 def hub_device(coordinator: PixxelSpoolCoordinator) -> DeviceInfo:
@@ -111,8 +112,10 @@ def sync_platform(coordinator: PixxelSpoolCoordinator, add, make) -> callable:
         data = coordinator.data or {}
         reg = er.async_get(coordinator.hass)
         new = []
+        made = set()
         for ent in make(data):
             uid = ent.unique_id
+            made.add(uid)
             if ent.wanted(data):
                 if uid not in added:
                     added[uid] = ent
@@ -124,6 +127,11 @@ def sync_platform(coordinator: PixxelSpoolCoordinator, add, make) -> callable:
                     reg.async_remove(eid)          # gone from Home Assistant, not just unavailable
                 elif old is not None:
                     coordinator.hass.async_create_task(old.async_remove())
+        # a printer gone from PixxelSpool whose device was deleted by hand: forget its entities, so they come back
+        # if the printer does (gone only for a while, e.g. AMS slots while the printer is off, they stay as they are)
+        for uid in [u for u in added if u not in made]:
+            if not reg.async_get_entity_id(type(added[uid]).__module__.rsplit(".", 1)[-1], DOMAIN, uid):
+                added.pop(uid)
         if new:
             add(new)
 

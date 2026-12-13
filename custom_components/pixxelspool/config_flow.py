@@ -1,36 +1,38 @@
 """Set up PixxelSpool: its address, and the pairing code from its options (PixxelSpool › Options › PixxelSpool → Home Assistant)."""
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import voluptuous as vol
-from aiohttp import CookieJar
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
-from homeassistant.helpers.aiohttp_client import async_create_clientsession
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .api import PixxelSpoolApi, PixxelSpoolAuthError, PixxelSpoolError, PixxelSpoolTooOld
+from .api import PixxelSpoolApi, PixxelSpoolError, PixxelSpoolInvalidCode, PixxelSpoolTooManyLinks, PixxelSpoolTooOld
 from .const import CONF_CODE, CONF_KEY, CONF_PASSWORD, CONF_URL, DOMAIN
+
+_LOGGER = logging.getLogger(__name__)
 
 
 class PixxelSpoolConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
     async def _pair(self, url: str, code: str) -> tuple[str | None, str]:
-        """(error key or None, key): pairs with the code and checks that PixxelSpool then answers with the key."""
-        api = PixxelSpoolApi(async_create_clientsession(self.hass, cookie_jar=CookieJar(unsafe=True)), url)
-        try:
-            await api.info()
-        except PixxelSpoolError:
-            return "cannot_connect", ""
+        """(error key or None, key): pairs with the code. No other request before or after it: with "Direct access" off
+        in the Home Assistant app only the pairing is open, and once PixxelSpool has handed out the key it keeps the
+        link, so the key must not be thrown away (the first refresh of the entry deals with a server not ready yet)."""
+        api = PixxelSpoolApi(async_get_clientsession(self.hass), url)
         try:
             key = await api.pair(code.strip(), self.hass.config.location_name or "Home Assistant")
-            await api.state()
         except PixxelSpoolTooOld:
             return "too_old", ""
-        except PixxelSpoolAuthError:
+        except PixxelSpoolInvalidCode:
             return "invalid_code", ""
-        except PixxelSpoolError:
+        except PixxelSpoolTooManyLinks:
+            return "too_many_links", ""
+        except PixxelSpoolError as err:
+            _LOGGER.warning("Pairing with PixxelSpool at %s failed: %s", url, err)
             return "cannot_connect", ""
         return None, key
 

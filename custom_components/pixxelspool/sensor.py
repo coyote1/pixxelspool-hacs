@@ -6,6 +6,7 @@ from homeassistant.const import PERCENTAGE, UnitOfMass, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.util import dt as dt_util
 
 from . import PixxelSpoolConfigEntry
 import re
@@ -15,6 +16,8 @@ from homeassistant.util import slugify
 from .entity import PixxelSpoolEntity, PrinterEntity, each_printer, sync_platform, want_id
 
 STATES = ["idle", "prepare", "running", "pause", "finish", "failed", "slicing", "offline", "unknown"]
+# PixxelSpool keeps the currency as the symbol people know (Options): Home Assistant wants the ISO 4217 code
+CURRENCIES = {"€": "EUR", "$": "USD", "£": "GBP", "CHF": "CHF"}
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, add: AddEntitiesCallback) -> None:
@@ -117,12 +120,17 @@ class Shopping(HubSensor):
 
 
 class UsedToday(HubSensor):
+    """Starts at 0 every day; it can also go down during the day (a print deleted or corrected), which is no new day."""
     _attr_device_class = SensorDeviceClass.WEIGHT
     _attr_native_unit_of_measurement = UnitOfMass.GRAMS
-    _attr_state_class = SensorStateClass.TOTAL_INCREASING      # starts at 0 every day
+    _attr_state_class = SensorStateClass.TOTAL
 
     def __init__(self, coordinator):
         super().__init__(coordinator, "used_today")
+
+    @property
+    def last_reset(self):
+        return dt_util.start_of_local_day()
 
     @property
     def native_value(self):
@@ -134,14 +142,24 @@ class UsedToday(HubSensor):
 
 
 class CostToday(HubSensor):
-    _attr_device_class = SensorDeviceClass.MONETARY
-
     def __init__(self, coordinator):
         super().__init__(coordinator, "cost_today")
 
     @property
+    def _currency(self) -> tuple[str, bool]:
+        """(unit, whether it is an ISO code): an own symbol (kr, zł …) stays as it is, without the monetary class."""
+        c = str(self.d.get("currency") or "€").strip()
+        if c in CURRENCIES:
+            return CURRENCIES[c], True
+        return c, bool(re.fullmatch(r"[A-Z]{3}", c))
+
+    @property
+    def device_class(self):
+        return SensorDeviceClass.MONETARY if self._currency[1] else None
+
+    @property
     def native_unit_of_measurement(self):
-        return self.d.get("currency") or "EUR"
+        return self._currency[0]
 
     @property
     def native_value(self):
