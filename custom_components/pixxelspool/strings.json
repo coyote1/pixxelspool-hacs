@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "PixxelSpool",
-        "description": "Connect PixxelSpool (the Home Assistant app, a Raspberry Pi or Docker).",
+        "description": "This connects a PixxelSpool server to Home Assistant. PixxelSpool itself has to run already: as the Home Assistant app, with Docker, on a Raspberry Pi, or on Windows or a Mac (only while that computer is on).",
         "data": {
           "url": "Address",
           "password": "App password"
@@ -22,7 +22,7 @@
       }
     },
     "error": {
-      "cannot_connect": "PixxelSpool cannot be reached at this address.",
+      "cannot_connect": "PixxelSpool cannot be reached at this address. Is the PixxelSpool server running?",
       "invalid_auth": "Wrong app password."
     },
     "abort": {

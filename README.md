@@ -1,7 +1,16 @@
 # PixxelSpool for Home Assistant
 
-This integration brings [PixxelSpool](https://github.com/pixxelhoff/PixxelSpool) into Home Assistant as devices and entities.
-It works with every PixxelSpool: the Home Assistant app, a Raspberry Pi or Docker.
+This integration connects [PixxelSpool](https://github.com/pixxelhoff/PixxelSpool) to Home Assistant as devices and entities.
+
+> **This is only the connection to Home Assistant, not PixxelSpool itself.**
+> PixxelSpool runs as its own server. Install it first, in one of these ways:
+>
+> - as a **Home Assistant app** ([pixxelspool-ha](https://github.com/pixxelhoff/pixxelspool-ha)), recommended
+> - with **Docker**
+> - on a **Raspberry Pi**
+> - on **Windows or a Mac**: this works too, but only while that computer is on
+>
+> Then add this integration and point it to that server.
 
 > Early test version. Entities will still change.
 
@@ -15,5 +24,5 @@ It works with every PixxelSpool: the Home Assistant app, a Raspberry Pi or Docke
 
 1. In HACS: ⋮ › Custom repositories › add this repository as *Integration*.
 2. Install **PixxelSpool** and restart Home Assistant.
-3. Settings › Devices & services › Add integration › **PixxelSpool**, enter its address (e.g. `http://homeassistant.local:8000`)
-   and the app password if you set one.
+3. Settings › Devices & services › Add integration › **PixxelSpool**, enter the address of your PixxelSpool server
+   (e.g. `http://homeassistant.local:8000` for the app) and its app password if you set one.
