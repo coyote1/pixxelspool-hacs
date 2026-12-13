@@ -75,7 +75,7 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
                 self._fire("spool_empty", {"spool": x.get("name"), "color": x.get("hex"), "spool_id": x.get("id")})
         had = {(x.get("name"), x.get("why")) for x in old.get("shopping") or []}
         for x in new.get("shopping") or []:
-            if (x.get("name"), x.get("why")) not in had:
+            if x.get("why") in ("low", "below_min") and (x.get("name"), x.get("why")) not in had:     # not what was put on the list by hand
                 self._fire("spool_low" if x.get("why") == "low" else "below_min", {"color": x.get("name"), "hex": x.get("hex")})
 
     # ------------------------------------------------------------ live channel

@@ -98,7 +98,8 @@ class FreeSlots(HubSensor):
 
 
 class Shopping(HubSensor):
-    """Colors to buy again: below the minimum stock or the last spool almost empty."""
+    """Colors to buy: below the minimum stock, the last spool almost empty or used up, and the ones on the shopping list
+    (why: below_min, low, used_up, noted, ordered)."""
 
     def __init__(self, coordinator):
         super().__init__(coordinator, "shopping")
@@ -109,7 +110,8 @@ class Shopping(HubSensor):
 
     @property
     def extra_state_attributes(self):
-        return {"colors": [{"name": x.get("name"), "color": x.get("hex"), "why": x.get("why")} for x in self.d.get("shopping") or []]}
+        return {"colors": [{"name": x.get("name"), "color": x.get("hex"), "why": x.get("why"), **({"qty": x["qty"]} if x.get("qty") else {})}
+                           for x in self.d.get("shopping") or []]}
 
 
 class UsedToday(HubSensor):
