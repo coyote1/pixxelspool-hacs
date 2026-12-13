@@ -19,12 +19,21 @@ CONTROLS = [
     ("bed_up", "mdi:arrow-up-bold", lambda api, pid: api.move_bed(pid, -10), False),
     ("bed_down", "mdi:arrow-down-bold", lambda api, pid: api.move_bed(pid, 10), False),
 ]
+# on the A1 the bed does not go up and down, the print head does (minus is still "nozzle closer to the bed")
+BED_SLINGER = ("A1", "A1 mini")
+HEAD = {"bed_up": ("head_down", "mdi:arrow-down-bold"), "bed_down": ("head_up", "mdi:arrow-up-bold")}
+
+
+def controls(p: dict) -> list:
+    if p.get("model") not in BED_SLINGER:
+        return CONTROLS
+    return [(*HEAD[k], run, printing) if k in HEAD else (k, icon, run, printing) for k, icon, run, printing in CONTROLS]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, add: AddEntitiesCallback) -> None:
     coordinator = entry.runtime_data
     entry.async_on_unload(printer_platform(coordinator, add, lambda pid, p: [StartNext(coordinator, pid)]))
-    entry.async_on_unload(printer_platform(coordinator, add, lambda pid, p: [Control(coordinator, pid, *c) for c in CONTROLS],
+    entry.async_on_unload(printer_platform(coordinator, add, lambda pid, p: [Control(coordinator, pid, *c) for c in controls(p)],
                                            advanced=True))
 
 

@@ -161,6 +161,12 @@
       },
       "bed_down": {
         "name": "Bed down 10 mm"
+      },
+      "head_up": {
+        "name": "Print head up 10 mm"
+      },
+      "head_down": {
+        "name": "Print head down 10 mm"
       }
     },
     "binary_sensor": {

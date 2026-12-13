@@ -161,6 +161,12 @@
       },
       "bed_down": {
         "name": "Bett 10 mm runter"
+      },
+      "head_up": {
+        "name": "Druckkopf 10 mm hoch"
+      },
+      "head_down": {
+        "name": "Druckkopf 10 mm runter"
       }
     },
     "binary_sensor": {
