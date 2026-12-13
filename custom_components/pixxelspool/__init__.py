@@ -14,7 +14,7 @@ from .const import CONF_PASSWORD, CONF_URL
 from .coordinator import PixxelSpoolCoordinator
 from .entity import hub_fields
 
-PLATFORMS = [Platform.SENSOR, Platform.BUTTON]
+PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SWITCH, Platform.SELECT, Platform.EVENT]
 
 type PixxelSpoolConfigEntry = ConfigEntry[PixxelSpoolCoordinator]
 
@@ -30,6 +30,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) 
     coordinator.hub_id = hub.id
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    entry.async_create_background_task(hass, coordinator.listen(), "pixxelspool live channel")
     return True
 
 

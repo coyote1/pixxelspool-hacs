@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from typing import Any
 
 import aiohttp
@@ -56,11 +57,42 @@ class PixxelSpoolApi:
         """Whether PixxelSpool answers and if it has an app password: {"enabled": bool, ...}."""
         return await self._request("GET", "/api/auth")
 
-    async def printers(self) -> list:
-        return (await self._request("GET", "/api/printer")).get("printers") or []
+    async def state(self) -> dict:
+        """Everything the entities show, in one answer (PixxelSpool 1.3 and later)."""
+        return await self._request("GET", "/api/ha/state")
 
-    async def queue(self) -> dict:
-        return await self._request("GET", "/api/queue")
+    async def events(self):
+        """PixxelSpool's live channel: yields each message ({"type": …}) as it comes. Ends when the connection does."""
+        async with self._session.get(self._url + "/api/events",
+                                     timeout=aiohttp.ClientTimeout(total=None, sock_connect=20, sock_read=60)) as resp:
+            if resp.status == 401:
+                await self.login()
+                raise PixxelSpoolError("signed in again")
+            if resp.status >= 400:
+                raise PixxelSpoolError(f"HTTP {resp.status}")
+            async for raw in resp.content:
+                line = raw.decode("utf-8", "replace").strip()
+                if line.startswith("data:"):
+                    try:
+                        msg = json.loads(line[5:])
+                    except ValueError:
+                        continue
+                    if isinstance(msg, dict):
+                        yield msg
+
+    async def control(self, printer: str, action: str, **extra) -> dict:
+        """Pause, resume, stop or the print speed (level 1–4): needs advanced control in PixxelSpool."""
+        return await self._request("POST", "/api/printer/ctl", {"printer": printer, "action": action, **extra})
+
+    async def move_bed(self, printer: str, step: int) -> dict:
+        """Move the bed (minus is up, as in Bambu Studio): needs advanced control."""
+        return await self._request("POST", "/api/printer/move", {"printer": printer, "axis": "Z", "step": step})
+
+    async def home(self, printer: str) -> dict:
+        return await self._request("POST", "/api/printer/home", {"printer": printer})
+
+    async def light(self, printer: str, on: bool) -> dict:
+        return await self._request("POST", "/api/printer/light", {"printer": printer, "on": on})
 
     async def start_next(self, printer: str) -> dict:
         """Start the next print of the queue on this printer: the build plate is empty."""

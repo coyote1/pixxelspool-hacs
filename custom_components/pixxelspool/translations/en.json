@@ -82,12 +82,126 @@
       },
       "queue": {
         "name": "Print queue",
-        "unit_of_measurement": "prints"
+        "unit_of_measurement": "prints",
+        "state_attributes": {
+          "prints": {
+            "name": "Prints"
+          }
+        }
+      },
+      "spools": {
+        "name": "Spools",
+        "unit_of_measurement": "spools",
+        "state_attributes": {
+          "in_ams": {
+            "name": "In the AMS"
+          },
+          "overflow": {
+            "name": "Overflow"
+          },
+          "without_tag": {
+            "name": "Without tag"
+          }
+        }
+      },
+      "free_slots": {
+        "name": "Free storage slots",
+        "unit_of_measurement": "slots",
+        "state_attributes": {
+          "slots": {
+            "name": "Slots"
+          },
+          "used": {
+            "name": "Used"
+          }
+        }
+      },
+      "shopping": {
+        "name": "To buy",
+        "unit_of_measurement": "colors",
+        "state_attributes": {
+          "colors": {
+            "name": "Colors"
+          }
+        }
+      },
+      "used_today": {
+        "name": "Filament used today",
+        "state_attributes": {
+          "prints": {
+            "name": "Prints"
+          }
+        }
+      },
+      "cost_today": {
+        "name": "Filament cost today"
+      },
+      "current_spool": {
+        "name": "Current spool"
       }
     },
     "button": {
       "start_next": {
         "name": "Start next print"
+      },
+      "pause": {
+        "name": "Pause"
+      },
+      "resume": {
+        "name": "Resume"
+      },
+      "stop": {
+        "name": "Stop"
+      },
+      "home": {
+        "name": "Home axes"
+      },
+      "bed_up": {
+        "name": "Bed up 10 mm"
+      },
+      "bed_down": {
+        "name": "Bed down 10 mm"
+      }
+    },
+    "binary_sensor": {
+      "ready": {
+        "name": "Ready for the next print"
+      },
+      "short": {
+        "name": "Not enough filament"
+      }
+    },
+    "switch": {
+      "light": {
+        "name": "Light"
+      }
+    },
+    "select": {
+      "speed": {
+        "name": "Print speed",
+        "state": {
+          "silent": "Silent",
+          "standard": "Standard",
+          "sport": "Sport",
+          "ludicrous": "Ludicrous"
+        }
+      }
+    },
+    "event": {
+      "events": {
+        "name": "Events",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "print_finished": "Print finished",
+              "print_failed": "Print failed",
+              "queue_ready": "Next print waits",
+              "not_enough_filament": "Not enough filament",
+              "spool_low": "Spool almost empty",
+              "below_min": "Below the minimum stock"
+            }
+          }
+        }
       }
     }
   }

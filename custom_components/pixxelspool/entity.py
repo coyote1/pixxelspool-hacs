@@ -46,7 +46,7 @@ class PrinterEntity(CoordinatorEntity[PixxelSpoolCoordinator]):
         self._attr_translation_key = key
         via = {"via_device_id": coordinator.hub_id} if VIA_ID else {"via_device": (DOMAIN, entry_id)}
         self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, f"{entry_id}_{printer_id}")},
-                                            name=p.get("printer_name") or printer_id, manufacturer="Bambu Lab",
+                                            name=p.get("name") or printer_id, manufacturer="Bambu Lab",
                                             model=p.get("model") or None, **via)
 
     @property
@@ -56,3 +56,38 @@ class PrinterEntity(CoordinatorEntity[PixxelSpoolCoordinator]):
     @property
     def available(self) -> bool:
         return super().available and self.printer is not None
+
+    @property
+    def advanced(self) -> bool:
+        """Advanced control is on in PixxelSpool (the printer in LAN-only mode with developer mode)."""
+        return bool((self.coordinator.data or {}).get("advanced"))
+
+    async def call(self, coro) -> None:
+        """Send a command to PixxelSpool; its error text goes to Home Assistant."""
+        from homeassistant.exceptions import HomeAssistantError
+        from .api import PixxelSpoolError
+        try:
+            await coro
+        except PixxelSpoolError as err:
+            raise HomeAssistantError(str(err)) from err
+        await self.coordinator.async_request_refresh()
+
+
+def printer_platform(coordinator: PixxelSpoolCoordinator, add, make, advanced: bool = False) -> callable:
+    """Add the entities make(pid, printer) returns for every printer, also for printers that come later.
+    advanced: only once advanced control is on in PixxelSpool (fewer entities without it)."""
+    known: set[str] = set()
+
+    def new_printers() -> None:
+        if advanced and not (coordinator.data or {}).get("advanced"):
+            return
+        ents = []
+        for pid, p in (coordinator.data or {}).get("printers", {}).items():
+            if pid not in known:
+                known.add(pid)
+                ents += make(pid, p)
+        if ents:
+            add(ents)
+
+    new_printers()
+    return coordinator.async_add_listener(new_printers)

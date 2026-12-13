@@ -1,40 +1,56 @@
-"""Buttons: start the next print of the queue on a printer (pressing it says the build plate is empty)."""
+"""Buttons of each printer: start the next print of the queue (pressing it says the build plate is empty), and with
+advanced control in PixxelSpool pause, resume, stop, home and move the bed."""
 from __future__ import annotations
 
 from homeassistant.components.button import ButtonEntity
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import PixxelSpoolConfigEntry
-from .api import PixxelSpoolError
-from .entity import PrinterEntity
+from .const import ACTIVE
+from .entity import PrinterEntity, printer_platform
+
+# key, icon, what it does, only while printing (True) / only while not printing (False)
+CONTROLS = [
+    ("pause", "mdi:pause", lambda api, pid: api.control(pid, "pause"), True),
+    ("resume", "mdi:play", lambda api, pid: api.control(pid, "resume"), True),
+    ("stop", "mdi:stop", lambda api, pid: api.control(pid, "stop"), True),
+    ("home", "mdi:home-import-outline", lambda api, pid: api.home(pid), False),
+    ("bed_up", "mdi:arrow-up-bold", lambda api, pid: api.move_bed(pid, -10), False),
+    ("bed_down", "mdi:arrow-down-bold", lambda api, pid: api.move_bed(pid, 10), False),
+]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, add: AddEntitiesCallback) -> None:
     coordinator = entry.runtime_data
-    known: set[str] = set()
-
-    def new_printers() -> None:
-        ents = []
-        for pid in coordinator.data.get("printers", {}):
-            if pid not in known:
-                known.add(pid)
-                ents.append(StartNext(coordinator, pid))
-        if ents:
-            add(ents)
-
-    new_printers()
-    entry.async_on_unload(coordinator.async_add_listener(new_printers))
+    entry.async_on_unload(printer_platform(coordinator, add, lambda pid, p: [StartNext(coordinator, pid)]))
+    entry.async_on_unload(printer_platform(coordinator, add, lambda pid, p: [Control(coordinator, pid, *c) for c in CONTROLS],
+                                           advanced=True))
 
 
 class StartNext(PrinterEntity, ButtonEntity):
+    _attr_icon = "mdi:printer-3d"
+
     def __init__(self, coordinator, pid):
         super().__init__(coordinator, pid, "start_next")
 
     async def async_press(self) -> None:
-        try:
-            await self.coordinator.api.start_next(self.printer_id)
-        except PixxelSpoolError as err:
-            raise HomeAssistantError(str(err)) from err
-        await self.coordinator.async_request_refresh()
+        await self.call(self.coordinator.api.start_next(self.printer_id))
+
+
+class Control(PrinterEntity, ButtonEntity):
+    """A command of advanced control (unavailable while it does not fit: pause only while printing …)."""
+
+    def __init__(self, coordinator, pid, key, icon, run, printing):
+        super().__init__(coordinator, pid, key)
+        self._attr_icon, self._run, self._printing = icon, run, printing
+
+    @property
+    def available(self) -> bool:
+        p = self.printer or {}
+        if not (super().available and self.advanced and p.get("connected") and not p.get("locked")):
+            return False
+        return (p.get("state") in ACTIVE) == self._printing
+
+    async def async_press(self) -> None:
+        await self.call(self._run(self.coordinator.api, self.printer_id))

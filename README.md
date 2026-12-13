@@ -16,9 +16,15 @@ This integration connects [PixxelSpool](https://github.com/pixxelhoff/PixxelSpoo
 
 ## What you get
 
-- **PixxelSpool:** the number of prints in the print queue
-- **Each printer:** status, progress, time left, the next print from the queue
+- **PixxelSpool:** spools, free storage slots, colors to buy again, filament used and its cost today, the print queue
+- **Each printer:** status, progress, time left, the current spool, each AMS slot with its spool, the next print from the queue
+- **Each printer:** *Ready for the next print* and *Not enough filament*
 - **Each printer:** a button **Start next print**. Pressing it says the build plate is empty: put it on a wireless button or into an automation.
+- **Each printer:** its light
+- **With advanced control on in PixxelSpool:** pause, resume, stop, home, move the bed, print speed. Without it these entities are not created.
+- **Events** for automations: print finished, print failed, next print waits, not enough filament, spool almost empty, below the minimum stock
+
+Changes come at once: the integration listens to PixxelSpool's live channel and asks every 30 seconds as well.
 
 ## Install
 

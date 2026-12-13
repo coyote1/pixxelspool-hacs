@@ -1,36 +1,144 @@
-"""Sensors: the state of each printer and the print queue."""
+"""Sensors: stock, usage and the print queue of PixxelSpool; state, spool and AMS slots of each printer."""
 from __future__ import annotations
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from homeassistant.const import PERCENTAGE, UnitOfTime
+from homeassistant.const import PERCENTAGE, UnitOfMass, UnitOfTime
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import PixxelSpoolConfigEntry
-from .entity import PixxelSpoolEntity, PrinterEntity
+from .entity import PixxelSpoolEntity, PrinterEntity, printer_platform
 
 STATES = ["idle", "prepare", "running", "pause", "finish", "failed", "slicing", "offline", "unknown"]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, add: AddEntitiesCallback) -> None:
     coordinator = entry.runtime_data
-    known: set[str] = set()
+    add([QueueCount(coordinator), Spools(coordinator), FreeSlots(coordinator), Shopping(coordinator),
+         UsedToday(coordinator), CostToday(coordinator)])
 
-    def new_printers() -> None:
-        ents: list[SensorEntity] = []
-        for pid in coordinator.data.get("printers", {}):
-            if pid not in known:
-                known.add(pid)
-                ents += [PrinterState(coordinator, pid), PrinterProgress(coordinator, pid),
-                         PrinterRemaining(coordinator, pid), PrinterNext(coordinator, pid)]
-        if ents:
-            add(ents)
+    def make(pid, p):
+        return [PrinterState(coordinator, pid), PrinterProgress(coordinator, pid), PrinterRemaining(coordinator, pid),
+                PrinterNext(coordinator, pid), CurrentSpool(coordinator, pid)] \
+            + [SlotSensor(coordinator, pid, s["key"], s.get("name"), s.get("external")) for s in p.get("slots") or [] if s.get("key")]
 
-    add([QueueCount(coordinator)])
-    new_printers()
-    entry.async_on_unload(coordinator.async_add_listener(new_printers))
+    entry.async_on_unload(printer_platform(coordinator, add, make))
 
 
+def spool_attrs(sp: dict | None) -> dict:
+    sp = sp or {}
+    return {"color": sp.get("hex"), "line": sp.get("line"), "color_name": sp.get("color_name"), "remaining_g": sp.get("remain_g"),
+            "remaining_pct": sp.get("remain_pct"), "storage_slot": sp.get("slot"), "spool_id": sp.get("id"), "bambu_no": sp.get("bambu_no")}
+
+
+# ------------------------------------------------------------ PixxelSpool
+class HubSensor(PixxelSpoolEntity, SensorEntity):
+    def __init__(self, coordinator, key):
+        super().__init__(coordinator, key)
+
+    @property
+    def d(self) -> dict:
+        return self.coordinator.data or {}
+
+
+class QueueCount(HubSensor):
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+    def __init__(self, coordinator):
+        super().__init__(coordinator, "queue")
+
+    @property
+    def native_value(self):
+        return len(self.d.get("queue") or [])
+
+    @property
+    def extra_state_attributes(self):
+        names = {pid: p.get("name") for pid, p in self.d.get("printers", {}).items()}
+        return {"prints": [{"name": e.get("name"), "plate": e.get("plate"), "printer": names.get(e.get("printer")) or e.get("printer"),
+                            "ready": bool(e.get("ready"))} for e in self.d.get("queue") or []]}
+
+
+class Spools(HubSensor):
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+    def __init__(self, coordinator):
+        super().__init__(coordinator, "spools")
+
+    @property
+    def native_value(self):
+        return (self.d.get("stock") or {}).get("spools")
+
+    @property
+    def extra_state_attributes(self):
+        s = self.d.get("stock") or {}
+        return {"in_ams": s.get("in_ams"), "overflow": s.get("overflow"), "without_tag": s.get("unscanned")}
+
+
+class FreeSlots(HubSensor):
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+    def __init__(self, coordinator):
+        super().__init__(coordinator, "free_slots")
+
+    @property
+    def native_value(self):
+        return (self.d.get("stock") or {}).get("free")
+
+    @property
+    def extra_state_attributes(self):
+        s = self.d.get("stock") or {}
+        return {"slots": s.get("slots"), "used": s.get("used")}
+
+
+class Shopping(HubSensor):
+    """Colors to buy again: below the minimum stock or the last spool almost empty."""
+
+    def __init__(self, coordinator):
+        super().__init__(coordinator, "shopping")
+
+    @property
+    def native_value(self):
+        return len(self.d.get("shopping") or [])
+
+    @property
+    def extra_state_attributes(self):
+        return {"colors": [{"name": x.get("name"), "color": x.get("hex"), "why": x.get("why")} for x in self.d.get("shopping") or []]}
+
+
+class UsedToday(HubSensor):
+    _attr_device_class = SensorDeviceClass.WEIGHT
+    _attr_native_unit_of_measurement = UnitOfMass.GRAMS
+    _attr_state_class = SensorStateClass.TOTAL_INCREASING      # starts at 0 every day
+
+    def __init__(self, coordinator):
+        super().__init__(coordinator, "used_today")
+
+    @property
+    def native_value(self):
+        return (self.d.get("today") or {}).get("grams")
+
+    @property
+    def extra_state_attributes(self):
+        return {"prints": (self.d.get("today") or {}).get("prints")}
+
+
+class CostToday(HubSensor):
+    _attr_device_class = SensorDeviceClass.MONETARY
+
+    def __init__(self, coordinator):
+        super().__init__(coordinator, "cost_today")
+
+    @property
+    def native_unit_of_measurement(self):
+        return self.d.get("currency") or "EUR"
+
+    @property
+    def native_value(self):
+        return (self.d.get("today") or {}).get("cost")
+
+
+# ------------------------------------------------------------ printers
 class PrinterState(PrinterEntity, SensorEntity):
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_options = STATES
@@ -49,7 +157,7 @@ class PrinterState(PrinterEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         p = self.printer or {}
-        return {"job": p.get("name") or None, "layer": p.get("layer"), "layers": p.get("layers")}
+        return {"job": p.get("job"), "layer": p.get("layer"), "layers": p.get("layers")}
 
 
 class PrinterProgress(PrinterEntity, SensorEntity):
@@ -84,29 +192,67 @@ class PrinterNext(PrinterEntity, SensorEntity):
     def __init__(self, coordinator, pid):
         super().__init__(coordinator, pid, "next_print")
 
-    def _entry(self):
-        data = self.coordinator.data or {}
-        nid = (data.get("queue_printers", {}).get(self.printer_id) or {}).get("next")
-        return next((e for e in (data.get("queue") or {}).get("entries") or [] if e.get("id") == nid), None) if nid else None
-
     @property
     def native_value(self):
-        e = self._entry()
+        e = (self.printer or {}).get("next")
         return (e.get("name") or "").removesuffix(".gcode.3mf") or None if e else None
 
     @property
     def extra_state_attributes(self):
-        e = self._entry() or {}
-        return {"plate": e.get("plate"), "grams": e.get("grams"), "minutes": e.get("minutes"),
-                "ready": e.get("ready") == self.printer_id}
+        e = (self.printer or {}).get("next") or {}
+        return {"plate": e.get("plate"), "grams": e.get("grams"), "minutes": e.get("minutes"), "ready": bool((self.printer or {}).get("ready"))}
 
 
-class QueueCount(PixxelSpoolEntity, SensorEntity):
-    _attr_state_class = SensorStateClass.MEASUREMENT
+class CurrentSpool(PrinterEntity, SensorEntity):
+    """The spool the printer prints from right now."""
 
-    def __init__(self, coordinator):
-        super().__init__(coordinator, "queue")
+    def __init__(self, coordinator, pid):
+        super().__init__(coordinator, pid, "current_spool")
+
+    @property
+    def _slot(self):
+        return (self.printer or {}).get("current") or {}
 
     @property
     def native_value(self):
-        return len(((self.coordinator.data or {}).get("queue") or {}).get("entries") or [])
+        s = self._slot
+        return (s.get("spool") or {}).get("name") or s.get("type") or None
+
+    @property
+    def extra_state_attributes(self):
+        s = self._slot
+        return {"slot": s.get("name"), **spool_attrs(s.get("spool")), "color": (s.get("spool") or {}).get("hex") or s.get("color")}
+
+
+class SlotSensor(PrinterEntity, SensorEntity):
+    """One AMS slot (or external holder): which spool is in it."""
+
+    def __init__(self, coordinator, pid, key, name, external):
+        super().__init__(coordinator, pid, "slot")
+        self.key = key
+        self._attr_unique_id = f"{self._attr_unique_id}_{key}"
+        self._attr_translation_key = None
+        self._attr_name = name or key
+        self._attr_icon = "mdi:printer-3d-nozzle"
+        if external:
+            self._attr_entity_registry_enabled_default = False
+            self._attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    @property
+    def _slot(self):
+        return next((s for s in (self.printer or {}).get("slots") or [] if s.get("key") == self.key), None)
+
+    @property
+    def available(self) -> bool:
+        return super().available and self._slot is not None
+
+    @property
+    def native_value(self):
+        s = self._slot or {}
+        return (s.get("spool") or {}).get("name") or s.get("type") or "empty"
+
+    @property
+    def extra_state_attributes(self):
+        s = self._slot or {}
+        return {**spool_attrs(s.get("spool")), "color": (s.get("spool") or {}).get("hex") or s.get("color"),
+                "material": s.get("type"), "active": s.get("active")}

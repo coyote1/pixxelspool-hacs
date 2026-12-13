@@ -82,12 +82,126 @@
       },
       "queue": {
         "name": "Druckwarteschlange",
-        "unit_of_measurement": "Drucke"
+        "unit_of_measurement": "Drucke",
+        "state_attributes": {
+          "prints": {
+            "name": "Drucke"
+          }
+        }
+      },
+      "spools": {
+        "name": "Rollen",
+        "unit_of_measurement": "Rollen",
+        "state_attributes": {
+          "in_ams": {
+            "name": "Im AMS"
+          },
+          "overflow": {
+            "name": "Überlauf"
+          },
+          "without_tag": {
+            "name": "Ohne Etikett"
+          }
+        }
+      },
+      "free_slots": {
+        "name": "Freie Lagerplätze",
+        "unit_of_measurement": "Plätze",
+        "state_attributes": {
+          "slots": {
+            "name": "Plätze"
+          },
+          "used": {
+            "name": "Belegt"
+          }
+        }
+      },
+      "shopping": {
+        "name": "Nachkaufen",
+        "unit_of_measurement": "Farben",
+        "state_attributes": {
+          "colors": {
+            "name": "Farben"
+          }
+        }
+      },
+      "used_today": {
+        "name": "Filament heute",
+        "state_attributes": {
+          "prints": {
+            "name": "Drucke"
+          }
+        }
+      },
+      "cost_today": {
+        "name": "Filamentkosten heute"
+      },
+      "current_spool": {
+        "name": "Aktuelle Rolle"
       }
     },
     "button": {
       "start_next": {
         "name": "Nächsten Druck starten"
+      },
+      "pause": {
+        "name": "Pausieren"
+      },
+      "resume": {
+        "name": "Fortsetzen"
+      },
+      "stop": {
+        "name": "Abbrechen"
+      },
+      "home": {
+        "name": "Referenzfahrt"
+      },
+      "bed_up": {
+        "name": "Bett 10 mm hoch"
+      },
+      "bed_down": {
+        "name": "Bett 10 mm runter"
+      }
+    },
+    "binary_sensor": {
+      "ready": {
+        "name": "Bereit für den nächsten Druck"
+      },
+      "short": {
+        "name": "Filament reicht nicht"
+      }
+    },
+    "switch": {
+      "light": {
+        "name": "Licht"
+      }
+    },
+    "select": {
+      "speed": {
+        "name": "Druckgeschwindigkeit",
+        "state": {
+          "silent": "Leise",
+          "standard": "Standard",
+          "sport": "Sport",
+          "ludicrous": "Turbo"
+        }
+      }
+    },
+    "event": {
+      "events": {
+        "name": "Ereignisse",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "print_finished": "Druck fertig",
+              "print_failed": "Druck fehlgeschlagen",
+              "queue_ready": "Nächster Druck wartet",
+              "not_enough_filament": "Filament reicht nicht",
+              "spool_low": "Rolle fast leer",
+              "below_min": "Unter Mindestbestand"
+            }
+          }
+        }
       }
     }
   }
