@@ -126,7 +126,7 @@
         }
       },
       "used_today": {
-        "name": "Filament used today",
+        "name": "Filament today",
         "state_attributes": {
           "prints": {
             "name": "Prints"
