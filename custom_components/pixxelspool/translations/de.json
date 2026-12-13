@@ -3,31 +3,35 @@
     "step": {
       "user": {
         "title": "PixxelSpool",
-        "description": "Das verbindet einen PixxelSpool-Server mit Home Assistant. PixxelSpool selbst muss schon laufen: als Home-Assistant-App, in Docker, auf einem Raspberry Pi oder unter Windows oder macOS (nur solange der Rechner an ist).",
+        "description": "Das verbindet einen PixxelSpool-Server mit Home Assistant. PixxelSpool selbst muss schon laufen: als Home-Assistant-App, mit Docker, auf einem Raspberry Pi oder auf Windows oder einem Mac (nur solange der Rechner an ist).\n\nÖffne in PixxelSpool Optionen › PixxelSpool → Home Assistant und tippe auf „Home Assistant koppeln“: Gib den Code von dort unten ein.",
         "data": {
           "url": "Adresse",
-          "password": "App-Kennwort"
+          "code": "Kopplungscode"
         },
         "data_description": {
           "url": "Wo PixxelSpool läuft, z. B. http://homeassistant.local:8000 oder http://192.168.1.20:8000",
-          "password": "Nur wenn du in PixxelSpool ein App-Kennwort gesetzt hast (Optionen › System)."
+          "code": "Die 6 Ziffern aus PixxelSpool (Optionen › PixxelSpool → Home Assistant › Koppeln). Sie gelten 10 Minuten."
         }
       },
       "reauth_confirm": {
         "title": "PixxelSpool",
-        "description": "PixxelSpool fragt erneut nach dem App-Kennwort.",
+        "description": "PixxelSpool neu koppeln: Öffne in PixxelSpool Optionen › PixxelSpool → Home Assistant, tippe auf „Home Assistant koppeln“ und gib den Code hier ein.",
         "data": {
-          "password": "App-Kennwort"
+          "code": "Kopplungscode"
+        },
+        "data_description": {
+          "code": "Die 6 Ziffern aus PixxelSpool (Optionen › PixxelSpool → Home Assistant › Koppeln). Sie gelten 10 Minuten."
         }
       }
     },
     "error": {
       "cannot_connect": "PixxelSpool ist unter dieser Adresse nicht erreichbar. Läuft der PixxelSpool-Server?",
-      "invalid_auth": "Falsches App-Kennwort."
+      "invalid_code": "Der Code ist falsch oder nicht mehr gültig. Erzeuge in PixxelSpool einen neuen.",
+      "too_old": "Dieses PixxelSpool ist zu alt zum Koppeln. Bitte aktualisiere PixxelSpool."
     },
     "abort": {
       "already_configured": "Dieses PixxelSpool ist schon eingerichtet.",
-      "reauth_successful": "Wieder angemeldet."
+      "reauth_successful": "Neu gekoppelt."
     }
   },
   "entity": {

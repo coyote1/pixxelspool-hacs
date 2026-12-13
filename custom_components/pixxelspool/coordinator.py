@@ -14,7 +14,7 @@ from .api import PixxelSpoolApi, PixxelSpoolAuthError, PixxelSpoolError
 from .const import ACTIVE, DOMAIN, SCAN_INTERVAL
 
 _LOGGER = logging.getLogger(__name__)
-QUIET = {"reader", "readerror", "testscan", "toast", "wreaders"}     # live messages that change nothing shown here
+QUIET = {"reader", "readerror", "testscan", "toast", "wreaders", "halinks"}     # live messages that change nothing shown here
 
 
 class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):

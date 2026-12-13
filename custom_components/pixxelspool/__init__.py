@@ -11,7 +11,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 
 from .api import PixxelSpoolApi
-from .const import CONF_PASSWORD, CONF_URL
+from .const import CONF_KEY, CONF_PASSWORD, CONF_URL
 from .coordinator import PixxelSpoolCoordinator
 from .entity import hub_fields
 
@@ -23,7 +23,7 @@ type PixxelSpoolConfigEntry = ConfigEntry[PixxelSpoolCoordinator]
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) -> bool:
     # an own cookie jar: the login cookie of PixxelSpool (with an app password), also for an address like 192.168.x.x
     session = async_create_clientsession(hass, cookie_jar=CookieJar(unsafe=True))
-    api = PixxelSpoolApi(session, entry.data[CONF_URL], entry.data.get(CONF_PASSWORD, ""))
+    api = PixxelSpoolApi(session, entry.data[CONF_URL], entry.data.get(CONF_PASSWORD, ""), entry.data.get(CONF_KEY, ""))
     coordinator = PixxelSpoolCoordinator(hass, entry, api)
     await coordinator.async_config_entry_first_refresh()
     # the PixxelSpool device first: the printers' devices point to it

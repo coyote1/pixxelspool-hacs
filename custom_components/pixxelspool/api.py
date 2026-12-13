@@ -13,21 +13,31 @@ class PixxelSpoolError(Exception):
 
 
 class PixxelSpoolAuthError(PixxelSpoolError):
-    """PixxelSpool has an app password and the one given is missing or wrong."""
+    """PixxelSpool wants a pairing (or the app password of an older setup), or the key was removed there."""
+
+
+class PixxelSpoolTooOld(PixxelSpoolError):
+    """PixxelSpool answers, but has no pairing yet (older than 1.3)."""
 
 
 class PixxelSpoolApi:
-    def __init__(self, session: aiohttp.ClientSession, url: str, password: str = "") -> None:
+    def __init__(self, session: aiohttp.ClientSession, url: str, password: str = "", key: str = "") -> None:
         self._session = session
         self._url = url.rstrip("/")
         self._password = password or ""
+        self._key = key or ""
         self._login_lock = asyncio.Lock()
+
+    def _headers(self) -> dict:
+        return {"Authorization": f"Bearer {self._key}"} if self._key else {}
 
     async def _request(self, method: str, path: str, body: dict | None = None, retry: bool = True) -> Any:
         try:
-            async with self._session.request(method, self._url + path, json=body,
+            async with self._session.request(method, self._url + path, json=body, headers=self._headers(),
                                              timeout=aiohttp.ClientTimeout(total=20)) as resp:
                 data = await resp.json(content_type=None)
+                if resp.status == 401 and isinstance(data, dict) and (data.get("pair") or self._key):
+                    raise PixxelSpoolAuthError(data.get("error") or "pairing needed")
                 if resp.status == 401 and isinstance(data, dict) and data.get("login"):
                     if not retry:
                         raise PixxelSpoolAuthError("login needed")
@@ -53,6 +63,21 @@ class PixxelSpoolApi:
             except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as err:
                 raise PixxelSpoolError(str(err) or type(err).__name__) from err
 
+    async def pair(self, code: str, name: str) -> str:
+        """Exchange the pairing code from PixxelSpool's options for a key; from then on every request carries it."""
+        try:
+            async with self._session.post(self._url + "/api/ha/pair", json={"code": code, "name": name},
+                                          timeout=aiohttp.ClientTimeout(total=20)) as resp:
+                data = await resp.json(content_type=None)
+                if resp.status in (404, 405):
+                    raise PixxelSpoolTooOld("no pairing")
+                if resp.status >= 400 or not isinstance(data, dict) or not data.get("key"):
+                    raise PixxelSpoolAuthError((data or {}).get("error") if isinstance(data, dict) else f"HTTP {resp.status}")
+        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as err:
+            raise PixxelSpoolError(str(err) or type(err).__name__) from err
+        self._key = data["key"]
+        return self._key
+
     async def info(self) -> dict:
         """Whether PixxelSpool answers and if it has an app password: {"enabled": bool, ...}."""
         return await self._request("GET", "/api/auth")
@@ -63,8 +88,10 @@ class PixxelSpoolApi:
 
     async def events(self):
         """PixxelSpool's live channel: yields each message ({"type": …}) as it comes. Ends when the connection does."""
-        async with self._session.get(self._url + "/api/events",
+        async with self._session.get(self._url + "/api/events", headers=self._headers(),
                                      timeout=aiohttp.ClientTimeout(total=None, sock_connect=20, sock_read=60)) as resp:
+            if resp.status == 401 and self._key:
+                raise PixxelSpoolAuthError("key not accepted")
             if resp.status == 401:
                 await self.login()
                 raise PixxelSpoolError("signed in again")
