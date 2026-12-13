@@ -6,11 +6,13 @@ from aiohttp import CookieJar
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 
 from .api import PixxelSpoolApi
 from .const import CONF_PASSWORD, CONF_URL
 from .coordinator import PixxelSpoolCoordinator
+from .entity import hub_device
 
 PLATFORMS = [Platform.SENSOR, Platform.BUTTON]
 
@@ -23,6 +25,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) 
     api = PixxelSpoolApi(session, entry.data[CONF_URL], entry.data.get(CONF_PASSWORD, ""))
     coordinator = PixxelSpoolCoordinator(hass, entry, api)
     await coordinator.async_config_entry_first_refresh()
+    # the PixxelSpool device first: the printers' devices point to it
+    hub = dr.async_get(hass).async_get_or_create(config_entry_id=entry.entry_id, **hub_device(coordinator))
+    coordinator.hub_id = hub.id
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True

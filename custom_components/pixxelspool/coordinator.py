@@ -18,6 +18,7 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry, api: PixxelSpoolApi) -> None:
         super().__init__(hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=SCAN_INTERVAL)
         self.api = api
+        self.hub_id: str | None = None      # the PixxelSpool device in the device registry
 
     async def _async_update_data(self) -> dict:
         try:
