@@ -12,10 +12,15 @@ from .coordinator import PixxelSpoolCoordinator
 VIA_ID = (MAJOR_VERSION, MINOR_VERSION) >= (2026, 9)
 
 
-def hub_device(coordinator: PixxelSpoolCoordinator) -> DeviceInfo:
+def hub_fields(coordinator: PixxelSpoolCoordinator) -> dict:
+    """The PixxelSpool device, as keyword arguments (for the device registry and DeviceInfo alike)."""
     entry = coordinator.config_entry
-    return DeviceInfo(identifiers={(DOMAIN, entry.entry_id)}, name="PixxelSpool", manufacturer="pixxelhoff",
-                      model="PixxelSpool", configuration_url=entry.data["url"])
+    return {"identifiers": {(DOMAIN, entry.entry_id)}, "name": "PixxelSpool", "manufacturer": "pixxelhoff",
+            "model": "PixxelSpool", "configuration_url": entry.data["url"]}
+
+
+def hub_device(coordinator: PixxelSpoolCoordinator) -> DeviceInfo:
+    return DeviceInfo(**hub_fields(coordinator))
 
 
 class PixxelSpoolEntity(CoordinatorEntity[PixxelSpoolCoordinator]):
@@ -39,13 +44,10 @@ class PrinterEntity(CoordinatorEntity[PixxelSpoolCoordinator]):
         p = self.printer or {}
         self._attr_unique_id = f"{entry_id}_{printer_id}_{key}"
         self._attr_translation_key = key
-        info = DeviceInfo(identifiers={(DOMAIN, f"{entry_id}_{printer_id}")}, name=p.get("printer_name") or printer_id,
-                          manufacturer="Bambu Lab", model=p.get("model") or None)
-        if VIA_ID:
-            info["via_device_id"] = coordinator.hub_id
-        else:
-            info["via_device"] = (DOMAIN, entry_id)
-        self._attr_device_info = info
+        via = {"via_device_id": coordinator.hub_id} if VIA_ID else {"via_device": (DOMAIN, entry_id)}
+        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, f"{entry_id}_{printer_id}")},
+                                            name=p.get("printer_name") or printer_id, manufacturer="Bambu Lab",
+                                            model=p.get("model") or None, **via)
 
     @property
     def printer(self) -> dict | None:

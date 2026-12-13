@@ -12,7 +12,7 @@ from homeassistant.helpers.aiohttp_client import async_create_clientsession
 from .api import PixxelSpoolApi
 from .const import CONF_PASSWORD, CONF_URL
 from .coordinator import PixxelSpoolCoordinator
-from .entity import hub_device
+from .entity import hub_fields
 
 PLATFORMS = [Platform.SENSOR, Platform.BUTTON]
 
@@ -26,7 +26,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) 
     coordinator = PixxelSpoolCoordinator(hass, entry, api)
     await coordinator.async_config_entry_first_refresh()
     # the PixxelSpool device first: the printers' devices point to it
-    hub = dr.async_get(hass).async_get_or_create(config_entry_id=entry.entry_id, **hub_device(coordinator))
+    hub = dr.async_get(hass).async_get_or_create(config_entry_id=entry.entry_id, **hub_fields(coordinator))
     coordinator.hub_id = hub.id
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
