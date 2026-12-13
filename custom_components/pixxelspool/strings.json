@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PixxelSpool",
+        "description": "Connect PixxelSpool (the Home Assistant app, a Raspberry Pi or Docker).",
+        "data": {
+          "url": "Address",
+          "password": "App password"
+        },
+        "data_description": {
+          "url": "Where PixxelSpool runs, e.g. http://homeassistant.local:8000 or http://192.168.1.20:8000",
+          "password": "Only if you set an app password in PixxelSpool (Options › System)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "PixxelSpool",
+        "description": "PixxelSpool asks for its app password again.",
+        "data": {
+          "password": "App password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "PixxelSpool cannot be reached at this address.",
+      "invalid_auth": "Wrong app password."
+    },
+    "abort": {
+      "already_configured": "This PixxelSpool is set up already.",
+      "reauth_successful": "Signed in again."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "state": {
+        "name": "Status",
+        "state": {
+          "idle": "Idle",
+          "prepare": "Preparing",
+          "running": "Printing",
+          "pause": "Paused",
+          "finish": "Finished",
+          "failed": "Failed",
+          "slicing": "Slicing",
+          "offline": "Offline",
+          "unknown": "Unknown"
+        },
+        "state_attributes": {
+          "job": {
+            "name": "Print job"
+          },
+          "layer": {
+            "name": "Layer"
+          },
+          "layers": {
+            "name": "Layers"
+          }
+        }
+      },
+      "progress": {
+        "name": "Progress"
+      },
+      "remaining": {
+        "name": "Time left"
+      },
+      "next_print": {
+        "name": "Next print",
+        "state_attributes": {
+          "plate": {
+            "name": "Plate"
+          },
+          "grams": {
+            "name": "Grams"
+          },
+          "minutes": {
+            "name": "Minutes"
+          },
+          "ready": {
+            "name": "Ready to start"
+          }
+        }
+      },
+      "queue": {
+        "name": "Print queue",
+        "unit_of_measurement": "prints"
+      }
+    },
+    "button": {
+      "start_next": {
+        "name": "Start next print"
+      }
+    }
+  }
+}

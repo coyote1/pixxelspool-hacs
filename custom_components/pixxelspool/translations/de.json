@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PixxelSpool",
+        "description": "Verbinde PixxelSpool (die Home-Assistant-App, einen Raspberry Pi oder Docker).",
+        "data": {
+          "url": "Adresse",
+          "password": "App-Kennwort"
+        },
+        "data_description": {
+          "url": "Wo PixxelSpool läuft, z. B. http://homeassistant.local:8000 oder http://192.168.1.20:8000",
+          "password": "Nur wenn du in PixxelSpool ein App-Kennwort gesetzt hast (Optionen › System)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "PixxelSpool",
+        "description": "PixxelSpool fragt erneut nach dem App-Kennwort.",
+        "data": {
+          "password": "App-Kennwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "PixxelSpool ist unter dieser Adresse nicht erreichbar.",
+      "invalid_auth": "Falsches App-Kennwort."
+    },
+    "abort": {
+      "already_configured": "Dieses PixxelSpool ist schon eingerichtet.",
+      "reauth_successful": "Wieder angemeldet."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "state": {
+        "name": "Status",
+        "state": {
+          "idle": "Bereit",
+          "prepare": "Bereitet vor",
+          "running": "Druckt",
+          "pause": "Pausiert",
+          "finish": "Fertig",
+          "failed": "Fehlgeschlagen",
+          "slicing": "Slicen",
+          "offline": "Offline",
+          "unknown": "Unbekannt"
+        },
+        "state_attributes": {
+          "job": {
+            "name": "Druckauftrag"
+          },
+          "layer": {
+            "name": "Schicht"
+          },
+          "layers": {
+            "name": "Schichten"
+          }
+        }
+      },
+      "progress": {
+        "name": "Fortschritt"
+      },
+      "remaining": {
+        "name": "Restzeit"
+      },
+      "next_print": {
+        "name": "Nächster Druck",
+        "state_attributes": {
+          "plate": {
+            "name": "Platte"
+          },
+          "grams": {
+            "name": "Gramm"
+          },
+          "minutes": {
+            "name": "Minuten"
+          },
+          "ready": {
+            "name": "Startbereit"
+          }
+        }
+      },
+      "queue": {
+        "name": "Druckwarteschlange",
+        "unit_of_measurement": "Drucke"
+      }
+    },
+    "button": {
+      "start_next": {
+        "name": "Nächsten Druck starten"
+      }
+    }
+  }
+}
