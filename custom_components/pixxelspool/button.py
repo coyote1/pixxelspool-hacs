@@ -8,7 +8,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import PixxelSpoolConfigEntry
 from .const import ACTIVE
-from .entity import PrinterEntity, printer_platform
+from .entity import PrinterEntity, each_printer, sync_platform
 
 # key, icon, what it does, only while printing (True) / only while not printing (False)
 CONTROLS = [
@@ -32,9 +32,8 @@ def controls(p: dict) -> list:
 
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, add: AddEntitiesCallback) -> None:
     coordinator = entry.runtime_data
-    entry.async_on_unload(printer_platform(coordinator, add, lambda pid, p: [StartNext(coordinator, pid)]))
-    entry.async_on_unload(printer_platform(coordinator, add, lambda pid, p: [Control(coordinator, pid, *c) for c in controls(p)],
-                                           advanced=True))
+    entry.async_on_unload(sync_platform(coordinator, add, lambda data: each_printer(
+        data, lambda pid, p: [StartNext(coordinator, pid)] + [Control(coordinator, pid, *c) for c in controls(p)])))
 
 
 class StartNext(PrinterEntity, ButtonEntity):
@@ -49,6 +48,7 @@ class StartNext(PrinterEntity, ButtonEntity):
 
 class Control(PrinterEntity, ButtonEntity):
     """A command of advanced control (unavailable while it does not fit: pause only while printing …)."""
+    needs_advanced = True
 
     def __init__(self, coordinator, pid, key, icon, run, printing):
         super().__init__(coordinator, pid, key)

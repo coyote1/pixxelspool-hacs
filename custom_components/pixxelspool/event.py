@@ -8,11 +8,12 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import PixxelSpoolConfigEntry
 from .const import EVENT_TYPES
-from .entity import PixxelSpoolEntity
+from .entity import PixxelSpoolEntity, sync_platform
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, add: AddEntitiesCallback) -> None:
-    add([PixxelSpoolEvent(entry.runtime_data)])
+    coordinator = entry.runtime_data
+    entry.async_on_unload(sync_platform(coordinator, add, lambda data: [PixxelSpoolEvent(coordinator)]))
 
 
 class PixxelSpoolEvent(PixxelSpoolEntity, EventEntity):
@@ -21,6 +22,11 @@ class PixxelSpoolEvent(PixxelSpoolEntity, EventEntity):
 
     def __init__(self, coordinator):
         super().__init__(coordinator, "events")
+
+    def wanted(self, data: dict) -> bool:
+        """There as long as one of its events is switched on in PixxelSpool."""
+        off = data.get("off") or []
+        return any(f"event_{t}" not in off for t in EVENT_TYPES)
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()

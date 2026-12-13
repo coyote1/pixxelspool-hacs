@@ -210,7 +210,8 @@
               "queue_ready": "Next print waits",
               "not_enough_filament": "Not enough filament",
               "spool_low": "Spool almost empty",
-              "below_min": "Below the minimum stock"
+              "below_min": "Below the minimum stock",
+              "spool_empty": "Spool empty"
             }
           }
         }

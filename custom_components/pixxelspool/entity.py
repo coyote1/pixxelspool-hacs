@@ -15,6 +15,18 @@ VIA_ID = (MAJOR_VERSION, MINOR_VERSION) >= (2026, 9)
 
 # entity ids in English, whatever language Home Assistant shows the names in: sensor.pixxelspool_h2c_progress
 OBJECT = {"state": "status", "remaining": "time_left", "short": "not_enough_filament", "ready": "ready_for_next_print"}
+# the switch in Options › Entities in Home Assistant each entity follows (settings.HA_ENTITIES in PixxelSpool)
+TOGGLE = {"state": "status", "remaining": "time_left", "short": "not_enough_filament", "pause": "pause_resume",
+          "resume": "pause_resume", "bed_up": "bed", "bed_down": "bed", "head_up": "bed", "head_down": "bed"}
+
+
+class Switchable:
+    """An entity that can be switched off in PixxelSpool."""
+    toggle: str | None = None
+    needs_advanced = False
+
+    def wanted(self, data: dict) -> bool:
+        return self.toggle not in (data.get("off") or []) and (not self.needs_advanced or bool(data.get("advanced")))
 
 
 def want_id(entity, *parts: str) -> None:
@@ -35,7 +47,7 @@ def hub_device(coordinator: PixxelSpoolCoordinator) -> DeviceInfo:
     return DeviceInfo(**hub_fields(coordinator))
 
 
-class PixxelSpoolEntity(CoordinatorEntity[PixxelSpoolCoordinator]):
+class PixxelSpoolEntity(Switchable, CoordinatorEntity[PixxelSpoolCoordinator]):
     _attr_has_entity_name = True
 
     def __init__(self, coordinator: PixxelSpoolCoordinator, key: str) -> None:
@@ -43,10 +55,11 @@ class PixxelSpoolEntity(CoordinatorEntity[PixxelSpoolCoordinator]):
         self._attr_unique_id = f"{coordinator.config_entry.entry_id}_{key}"
         self._attr_translation_key = key
         self._attr_device_info = hub_device(coordinator)
+        self.toggle = key
         want_id(self, key)
 
 
-class PrinterEntity(CoordinatorEntity[PixxelSpoolCoordinator]):
+class PrinterEntity(Switchable, CoordinatorEntity[PixxelSpoolCoordinator]):
     """An entity of one printer that PixxelSpool is connected to."""
     _attr_has_entity_name = True
 
@@ -57,6 +70,7 @@ class PrinterEntity(CoordinatorEntity[PixxelSpoolCoordinator]):
         p = self.printer or {}
         self._attr_unique_id = f"{entry_id}_{printer_id}_{key}"
         self._attr_translation_key = key
+        self.toggle = TOGGLE.get(key, key)
         want_id(self, slugify(p.get("name") or printer_id), key)
         via = {"via_device_id": coordinator.hub_id} if VIA_ID else {"via_device": (DOMAIN, entry_id)}
         self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, f"{entry_id}_{printer_id}")},
@@ -87,21 +101,35 @@ class PrinterEntity(CoordinatorEntity[PixxelSpoolCoordinator]):
         await self.coordinator.async_request_refresh()
 
 
-def printer_platform(coordinator: PixxelSpoolCoordinator, add, make, advanced: bool = False) -> callable:
-    """Add the entities make(pid, printer) returns for every printer, also for printers that come later.
-    advanced: only once advanced control is on in PixxelSpool (fewer entities without it)."""
-    known: set[str] = set()
+def sync_platform(coordinator: PixxelSpoolCoordinator, add, make) -> callable:
+    """Keep a platform's entities in step with PixxelSpool: make() gives every entity there could be now; those switched
+    on (Options › Entities in Home Assistant, advanced control for the control ones) are added, the others removed."""
+    from homeassistant.helpers import entity_registry as er
+    added: dict = {}
 
-    def new_printers() -> None:
-        if advanced and not (coordinator.data or {}).get("advanced"):
-            return
-        ents = []
-        for pid, p in (coordinator.data or {}).get("printers", {}).items():
-            if pid not in known:
-                known.add(pid)
-                ents += make(pid, p)
-        if ents:
-            add(ents)
+    def sync() -> None:
+        data = coordinator.data or {}
+        reg = er.async_get(coordinator.hass)
+        new = []
+        for ent in make(data):
+            uid = ent.unique_id
+            if ent.wanted(data):
+                if uid not in added:
+                    added[uid] = ent
+                    new.append(ent)
+            else:
+                old = added.pop(uid, None)
+                domain = type(ent).__module__.rsplit(".", 1)[-1]
+                if eid := reg.async_get_entity_id(domain, DOMAIN, uid):
+                    reg.async_remove(eid)          # gone from Home Assistant, not just unavailable
+                elif old is not None:
+                    coordinator.hass.async_create_task(old.async_remove())
+        if new:
+            add(new)
 
-    new_printers()
-    return coordinator.async_add_listener(new_printers)
+    sync()
+    return coordinator.async_add_listener(sync)
+
+
+def each_printer(data: dict, make) -> list:
+    return [e for pid, p in data.get("printers", {}).items() for e in make(pid, p)]

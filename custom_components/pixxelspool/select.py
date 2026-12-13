@@ -7,19 +7,20 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import PixxelSpoolConfigEntry
 from .const import ACTIVE
-from .entity import PrinterEntity, printer_platform
+from .entity import PrinterEntity, each_printer, sync_platform
 
 LEVELS = ["silent", "standard", "sport", "ludicrous"]       # Bambu's levels 1–4
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, add: AddEntitiesCallback) -> None:
     coordinator = entry.runtime_data
-    entry.async_on_unload(printer_platform(coordinator, add, lambda pid, p: [Speed(coordinator, pid)], advanced=True))
+    entry.async_on_unload(sync_platform(coordinator, add, lambda data: each_printer(data, lambda pid, p: [Speed(coordinator, pid)])))
 
 
 class Speed(PrinterEntity, SelectEntity):
     _attr_options = LEVELS
     _attr_icon = "mdi:speedometer"
+    needs_advanced = True
 
     def __init__(self, coordinator, pid):
         super().__init__(coordinator, pid, "speed")

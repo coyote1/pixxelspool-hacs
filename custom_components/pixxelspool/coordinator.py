@@ -46,6 +46,8 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
         return lambda: self._event_listeners.remove(fn)
 
     def _fire(self, kind: str, data: dict) -> None:
+        if f"event_{kind}" in ((self.data or {}).get("off") or []):     # switched off in PixxelSpool
+            return
         for fn in list(self._event_listeners):
             fn(kind, data)
 
@@ -67,6 +69,10 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
             if p.get("short") and not o.get("short"):
                 self._fire("not_enough_filament", {**base, "job": p.get("job"),
                                                    "missing": [f"{x.get('spool') or x.get('slot')}: {x.get('need_g')} g / {x.get('have_g')} g" for x in p["short"]]})
+        gone = {x.get("id") for x in old.get("emptied") or []}
+        for x in new.get("emptied") or []:
+            if x.get("id") not in gone:
+                self._fire("spool_empty", {"spool": x.get("name"), "color": x.get("hex"), "spool_id": x.get("id")})
         had = {(x.get("name"), x.get("why")) for x in old.get("shopping") or []}
         for x in new.get("shopping") or []:
             if (x.get("name"), x.get("why")) not in had:

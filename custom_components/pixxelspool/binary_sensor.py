@@ -6,12 +6,13 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import PixxelSpoolConfigEntry
-from .entity import PrinterEntity, printer_platform
+from .entity import PrinterEntity, each_printer, sync_platform
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, add: AddEntitiesCallback) -> None:
     coordinator = entry.runtime_data
-    entry.async_on_unload(printer_platform(coordinator, add, lambda pid, p: [Ready(coordinator, pid), Short(coordinator, pid)]))
+    entry.async_on_unload(sync_platform(coordinator, add, lambda data: each_printer(
+        data, lambda pid, p: [Ready(coordinator, pid), Short(coordinator, pid)])))
 
 
 class Ready(PrinterEntity, BinarySensorEntity):

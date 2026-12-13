@@ -210,7 +210,8 @@
               "queue_ready": "Nächster Druck wartet",
               "not_enough_filament": "Filament reicht nicht",
               "spool_low": "Rolle fast leer",
-              "below_min": "Unter Mindestbestand"
+              "below_min": "Unter Mindestbestand",
+              "spool_empty": "Rolle leer"
             }
           }
         }

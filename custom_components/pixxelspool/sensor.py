@@ -12,22 +12,24 @@ import re
 
 from homeassistant.util import slugify
 
-from .entity import PixxelSpoolEntity, PrinterEntity, printer_platform, want_id
+from .entity import PixxelSpoolEntity, PrinterEntity, each_printer, sync_platform, want_id
 
 STATES = ["idle", "prepare", "running", "pause", "finish", "failed", "slicing", "offline", "unknown"]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, add: AddEntitiesCallback) -> None:
     coordinator = entry.runtime_data
-    add([QueueCount(coordinator), Spools(coordinator), FreeSlots(coordinator), Shopping(coordinator),
-         UsedToday(coordinator), CostToday(coordinator)])
 
-    def make(pid, p):
+    def printer(pid, p):
         return [PrinterState(coordinator, pid), PrinterProgress(coordinator, pid), PrinterRemaining(coordinator, pid),
                 PrinterNext(coordinator, pid), CurrentSpool(coordinator, pid)] \
             + [SlotSensor(coordinator, pid, s["key"], s.get("name"), s.get("external")) for s in p.get("slots") or [] if s.get("key")]
 
-    entry.async_on_unload(printer_platform(coordinator, add, make))
+    def make(data):
+        return [QueueCount(coordinator), Spools(coordinator), FreeSlots(coordinator), Shopping(coordinator),
+                UsedToday(coordinator), CostToday(coordinator)] + each_printer(data, printer)
+
+    entry.async_on_unload(sync_platform(coordinator, add, make))
 
 
 def spool_attrs(sp: dict | None) -> dict:
@@ -246,8 +248,8 @@ class SlotSensor(PrinterEntity, SensorEntity):
         else:
             self._attr_translation_key, self._attr_name = None, name
         want_id(self, slugify((self.printer or {}).get("name") or pid), slugify(name))
+        self.toggle = "external_spools" if external else "ams_slots"      # external holders: off unless switched on
         if external:
-            self._attr_entity_registry_enabled_default = False
             self._attr_entity_category = EntityCategory.DIAGNOSTIC
 
     @property

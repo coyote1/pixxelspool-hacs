@@ -22,7 +22,9 @@ This integration connects [PixxelSpool](https://github.com/pixxelhoff/PixxelSpoo
 - **Each printer:** a button **Start next print**. Pressing it says the build plate is empty: put it on a wireless button or into an automation.
 - **Each printer:** its light
 - **With advanced control on in PixxelSpool:** pause, resume, stop, home, move the bed, print speed. Without it these entities are not created.
-- **Events** for automations: print finished, print failed, next print waits, not enough filament, spool almost empty, below the minimum stock
+- **Events** for automations: print finished, print failed, next print waits, not enough filament, spool almost empty, spool empty, below the minimum stock
+
+Which entities are created you choose in PixxelSpool: Options › Entities in Home Assistant.
 
 Entity ids are always English (`sensor.pixxelspool_h2c_progress`); the names follow the language of your Home Assistant.
 
