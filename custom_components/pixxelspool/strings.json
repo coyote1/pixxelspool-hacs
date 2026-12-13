@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "PixxelSpool",
-        "description": "This connects a PixxelSpool server to Home Assistant. PixxelSpool itself has to run already: as the Home Assistant app, with Docker, on a Raspberry Pi, or on Windows or a Mac (only while that computer is on).\n\nIn PixxelSpool, open Options › PixxelSpool → Home Assistant and tap “Pair Home Assistant”: enter the code shown there below.",
+        "description": "Connects PixxelSpool to Home Assistant. PixxelSpool has to be running already: as the Home Assistant app, with Docker, on a Raspberry Pi, or on a Windows PC or Mac (there only while the computer is on).\n\nTo pair: in PixxelSpool, open Options › PixxelSpool → Home Assistant and tap “Pair Home Assistant”. Enter PixxelSpool's address and the code it shows here.",
         "data": {
           "url": "Address",
           "code": "Pairing code"
