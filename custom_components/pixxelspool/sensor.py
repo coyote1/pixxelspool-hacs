@@ -8,7 +8,11 @@ from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import PixxelSpoolConfigEntry
-from .entity import PixxelSpoolEntity, PrinterEntity, printer_platform
+import re
+
+from homeassistant.util import slugify
+
+from .entity import PixxelSpoolEntity, PrinterEntity, printer_platform, want_id
 
 STATES = ["idle", "prepare", "running", "pause", "finish", "failed", "slicing", "offline", "unknown"]
 
@@ -229,11 +233,19 @@ class SlotSensor(PrinterEntity, SensorEntity):
 
     def __init__(self, coordinator, pid, key, name, external):
         super().__init__(coordinator, pid, "slot")
+        self.coordinator.wanted.pop(self._attr_unique_id, None)
         self.key = key
         self._attr_unique_id = f"{self._attr_unique_id}_{key}"
-        self._attr_translation_key = None
-        self._attr_name = name or key
         self._attr_icon = "mdi:printer-3d-nozzle"
+        # PixxelSpool names them in English ("AMS 1 · Slot 2", "External spool 2"): translated here
+        name = name or key
+        if m := re.fullmatch(r"AMS (\S+) · Slot (\d+)", name):
+            self._attr_translation_key, self._attr_translation_placeholders = "ams_slot", {"ams": m[1], "slot": m[2]}
+        elif m := re.fullmatch(r"External spool( \d+)?", name):
+            self._attr_translation_key, self._attr_translation_placeholders = "external_spool", {"n": m[1] or ""}
+        else:
+            self._attr_translation_key, self._attr_name = None, name
+        want_id(self, slugify((self.printer or {}).get("name") or pid), slugify(name))
         if external:
             self._attr_entity_registry_enabled_default = False
             self._attr_entity_category = EntityCategory.DIAGNOSTIC

@@ -138,6 +138,12 @@
       },
       "current_spool": {
         "name": "Current spool"
+      },
+      "ams_slot": {
+        "name": "AMS {ams} slot {slot}"
+      },
+      "external_spool": {
+        "name": "External spool{n}"
       }
     },
     "button": {

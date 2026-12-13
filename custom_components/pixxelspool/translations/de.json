@@ -138,6 +138,12 @@
       },
       "current_spool": {
         "name": "Aktuelle Rolle"
+      },
+      "ams_slot": {
+        "name": "AMS {ams} Platz {slot}"
+      },
+      "external_spool": {
+        "name": "Externe Rolle{n}"
       }
     },
     "button": {

@@ -23,6 +23,7 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
         self.api = api
         self.hub_id: str | None = None      # the PixxelSpool device in the device registry
         self._event_listeners: list[Callable[[str, dict], None]] = []
+        self.wanted: dict[str, str] = {}      # unique id → English entity id (entity.want_id)
 
     async def _async_update_data(self) -> dict:
         try:

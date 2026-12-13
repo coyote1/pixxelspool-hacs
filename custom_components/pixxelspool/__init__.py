@@ -7,6 +7,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 
 from .api import PixxelSpoolApi
@@ -31,7 +32,23 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) 
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_create_background_task(hass, coordinator.listen(), "pixxelspool live channel")
+    if not entry.data.get("english_ids"):
+        _english_ids(hass, entry, coordinator.wanted)
     return True
+
+
+def _english_ids(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, wanted: dict) -> None:
+    """Once: entities of 0.2.1 and older got their ids from the names in Home Assistant's language (and the area):
+    give them the English ids. Ids renamed by hand later stay as they are."""
+    reg = er.async_get(hass)
+    for ent in er.async_entries_for_config_entry(reg, entry.entry_id):
+        new = wanted.get(ent.unique_id)
+        if new and ent.entity_id != new and not reg.async_get(new):
+            try:
+                reg.async_update_entity(ent.entity_id, new_entity_id=new)
+            except ValueError:
+                pass
+    hass.config_entries.async_update_entry(entry, data={**entry.data, "english_ids": True})
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) -> bool:

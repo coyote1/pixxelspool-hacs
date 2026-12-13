@@ -4,12 +4,24 @@ from __future__ import annotations
 from homeassistant.const import MAJOR_VERSION, MINOR_VERSION
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util import slugify
 
 from .const import DOMAIN
 from .coordinator import PixxelSpoolCoordinator
 
 # since Home Assistant 2026.9 the parent device is given by its registry id (via_device is gone in 2027.8)
 VIA_ID = (MAJOR_VERSION, MINOR_VERSION) >= (2026, 9)
+
+
+# entity ids in English, whatever language Home Assistant shows the names in: sensor.pixxelspool_h2c_progress
+OBJECT = {"state": "status", "remaining": "time_left", "short": "not_enough_filament", "ready": "ready_for_next_print"}
+
+
+def want_id(entity, *parts: str) -> None:
+    """Ask for an English entity id (the domain is the platform module: sensor.py → sensor)."""
+    domain = type(entity).__module__.rsplit(".", 1)[-1]
+    entity.entity_id = f"{domain}.{slugify(' '.join(['pixxelspool', *[OBJECT.get(x, x) for x in parts if x]]))}"
+    entity.coordinator.wanted[entity._attr_unique_id] = entity.entity_id
 
 
 def hub_fields(coordinator: PixxelSpoolCoordinator) -> dict:
@@ -31,6 +43,7 @@ class PixxelSpoolEntity(CoordinatorEntity[PixxelSpoolCoordinator]):
         self._attr_unique_id = f"{coordinator.config_entry.entry_id}_{key}"
         self._attr_translation_key = key
         self._attr_device_info = hub_device(coordinator)
+        want_id(self, key)
 
 
 class PrinterEntity(CoordinatorEntity[PixxelSpoolCoordinator]):
@@ -44,6 +57,7 @@ class PrinterEntity(CoordinatorEntity[PixxelSpoolCoordinator]):
         p = self.printer or {}
         self._attr_unique_id = f"{entry_id}_{printer_id}_{key}"
         self._attr_translation_key = key
+        want_id(self, slugify(p.get("name") or printer_id), key)
         via = {"via_device_id": coordinator.hub_id} if VIA_ID else {"via_device": (DOMAIN, entry_id)}
         self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, f"{entry_id}_{printer_id}")},
                                             name=p.get("name") or printer_id, manufacturer="Bambu Lab",
