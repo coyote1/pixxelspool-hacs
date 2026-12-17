@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 – Each spool as an entity (fork coyote1)
+
+- **One sensor per spool** (`sensor.pixxelspool_spool_<id>`), like Spoolman's integration, on a device *PixxelSpool Spools*:
+  the state is what is left in grams; color (hex and name), material, brand, line, percent left, full weight, where it is
+  (storage slot or AMS slot and printer), NFC tag, last weighing and when it was opened as attributes, a swatch of its
+  color as the picture.
+- Spools used up or deleted in PixxelSpool disappear from Home Assistant; new ones appear at once.
+- Can be switched off in PixxelSpool: Options › Entities in Home Assistant › *Each spool*.
+- Needs a PixxelSpool that sends the spool list (coyote1/PixxelSpool); an older one simply shows no spool sensors.
+
 ## 0.4.2 – First release
 
 The first release of the PixxelSpool integration for Home Assistant. Needs PixxelSpool 1.3.1-alpha.1 or newer.

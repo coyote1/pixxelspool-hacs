@@ -13,7 +13,7 @@ import re
 
 from homeassistant.util import slugify
 
-from .entity import PixxelSpoolEntity, PrinterEntity, each_printer, sync_platform, want_id
+from .entity import PixxelSpoolEntity, PrinterEntity, SpoolEntity, each_printer, sync_platform, want_id
 
 STATES = ["idle", "prepare", "running", "pause", "finish", "failed", "slicing", "offline", "unknown"]
 # PixxelSpool keeps the currency as the symbol people know (Options): Home Assistant wants the ISO 4217 code
@@ -33,6 +33,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, 
                 UsedToday(coordinator), CostToday(coordinator)] + each_printer(data, printer)
 
     entry.async_on_unload(sync_platform(coordinator, add, make))
+
+    def spools(data):
+        """Every spool PixxelSpool lists, and those still in Home Assistant that it no longer lists (used up or deleted):
+        these are not wanted any more, so sync_platform removes them."""
+        if "spools" not in data:            # a PixxelSpool without the list: leave the entities as they are
+            return []
+        from homeassistant.helpers import entity_registry as er
+        ids = [sp["id"] for sp in data["spools"] if sp.get("id") is not None]
+        prefix = f"{entry.entry_id}_spool_"
+        for ent in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id):
+            rest = ent.unique_id[len(prefix):] if ent.domain == "sensor" and ent.unique_id.startswith(prefix) else ""
+            if rest.isdigit() and int(rest) not in ids:
+                ids.append(int(rest))
+        return [SpoolSensor(coordinator, i) for i in ids]
+
+    entry.async_on_unload(sync_platform(coordinator, add, spools))
 
 
 def spool_attrs(sp: dict | None) -> dict:
@@ -293,3 +309,45 @@ class SlotSensor(PrinterEntity, SensorEntity):
         s = self._slot or {}
         return {**spool_attrs(s.get("spool")), "color": (s.get("spool") or {}).get("hex") or s.get("color"),
                 "material": s.get("type"), "active": s.get("active")}
+
+
+# ------------------------------------------------------------ each spool (like Spoolman's integration)
+def color_picture(hex_: str | None) -> str | None:
+    """A round swatch of the spool's color as the entity picture."""
+    if not hex_ or not re.fullmatch(r"#[0-9A-Fa-f]{6}", hex_[:7]):
+        return None
+    return ("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>"
+            f"<circle cx='16' cy='16' r='15' fill='%23{hex_[1:7]}' stroke='%23888' stroke-width='1'/></svg>")
+
+
+class SpoolSensor(SpoolEntity, SensorEntity):
+    """One spool of the stock: what is left of it in grams; color, material, brand and where it is as attributes."""
+    _attr_device_class = SensorDeviceClass.WEIGHT
+    _attr_native_unit_of_measurement = UnitOfMass.GRAMS
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _attr_suggested_display_precision = 0
+    _attr_icon = "mdi:printer-3d-nozzle"
+
+    @property
+    def name(self):
+        sp = self.spool or {}
+        return f"#{self.spool_id} {sp.get('name') or ''}".strip()
+
+    @property
+    def native_value(self):
+        return (self.spool or {}).get("remain_g")
+
+    @property
+    def entity_picture(self):
+        return color_picture((self.spool or {}).get("hex"))
+
+    @property
+    def extra_state_attributes(self):
+        sp = self.spool or {}
+        printers = (self.coordinator.data or {}).get("printers") or {}
+        return {"spool_id": sp.get("id"), "color": sp.get("hex"), "color_name": sp.get("color_name"), "material": sp.get("material"),
+                "brand": sp.get("brand"), "line": sp.get("line"), "remaining_pct": sp.get("remain_pct"), "full_g": sp.get("full_g"),
+                "location": sp.get("location"), "storage_slot": sp.get("slot"), "ams_slot": sp.get("ams"),
+                "printer": (printers.get(sp.get("printer")) or {}).get("name") or sp.get("printer"), "status": sp.get("status"),
+                "nfc_tag": sp.get("tag"), "bambu_no": sp.get("bambu_no"), "measured_g": sp.get("measured_g"),
+                "measured_at": sp.get("measured_at"), "opened_at": sp.get("opened_at")}

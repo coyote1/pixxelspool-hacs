@@ -72,6 +72,8 @@ async def async_remove_config_entry_device(hass: HomeAssistant, entry: PixxelSpo
     for domain, ident in device.identifiers:
         if domain != DOMAIN:
             continue
+        if ident == f"{prefix}spools":           # the spools' device: only once PixxelSpool lists no spool
+            return not ((coordinator.data or {}).get("spools") if coordinator else None)
         if ident == entry.entry_id or (ident.startswith(prefix) and ident[len(prefix):] in printers):
             return False
     return True
