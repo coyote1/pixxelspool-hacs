@@ -9,6 +9,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from . import PixxelSpoolConfigEntry
+import base64
 import re
 
 from homeassistant.util import slugify
@@ -313,11 +314,13 @@ class SlotSensor(PrinterEntity, SensorEntity):
 
 # ------------------------------------------------------------ each spool (like Spoolman's integration)
 def color_picture(hex_: str | None) -> str | None:
-    """A round swatch of the spool's color as the entity picture."""
+    """A round swatch of the spool's color as the entity picture. Base64: the frontend puts it into a CSS url() without
+    quotes, where the spaces and quotes of a plain SVG would break it."""
     if not hex_ or not re.fullmatch(r"#[0-9A-Fa-f]{6}", hex_[:7]):
         return None
-    return ("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>"
-            f"<circle cx='16' cy='16' r='15' fill='%23{hex_[1:7]}' stroke='%23888' stroke-width='1'/></svg>")
+    svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>"
+           f"<circle cx='16' cy='16' r='15' fill='{hex_[:7]}' stroke='#888' stroke-width='1'/></svg>")
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
 
 
 class SpoolSensor(SpoolEntity, SensorEntity):
@@ -331,7 +334,10 @@ class SpoolSensor(SpoolEntity, SensorEntity):
     @property
     def name(self):
         sp = self.spool or {}
-        return f"#{self.spool_id} {sp.get('name') or ''}".strip()
+        name, brand = sp.get("name") or "", sp.get("brand") or ""
+        if brand and not name.casefold().startswith(brand.casefold()):     # other brands have it in the line already
+            name = f"{brand} {name}"
+        return f"#{self.spool_id} {name}".strip()
 
     @property
     def native_value(self):

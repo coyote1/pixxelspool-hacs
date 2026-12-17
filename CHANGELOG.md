@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1
+
+- Spool sensors: the brand is part of the name ("#3 Bambu Lab PLA Basic Orange").
+- The color swatch as entity picture now shows (it was cut off by the frontend's CSS).
+
 ## 0.5.0 – Each spool as an entity (fork coyote1)
 
 - **One sensor per spool** (`sensor.pixxelspool_spool_<id>`), like Spoolman's integration, on a device *PixxelSpool Spools*:
