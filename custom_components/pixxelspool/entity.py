@@ -102,6 +102,33 @@ class PrinterEntity(Switchable, CoordinatorEntity[PixxelSpoolCoordinator]):
         await self.coordinator.async_request_refresh()
 
 
+class SpoolEntity(Switchable, CoordinatorEntity[PixxelSpoolCoordinator]):
+    """An entity of one spool of the stock (all on one device "Spools", below PixxelSpool)."""
+    _attr_has_entity_name = True
+    toggle = "spool_entities"
+
+    def __init__(self, coordinator: PixxelSpoolCoordinator, spool_id) -> None:
+        super().__init__(coordinator)
+        entry_id = coordinator.config_entry.entry_id
+        self.spool_id = spool_id
+        self._attr_unique_id = f"{entry_id}_spool_{spool_id}"
+        want_id(self, "spool", str(spool_id))
+        via = {"via_device_id": coordinator.hub_id} if VIA_ID else {"via_device": (DOMAIN, entry_id)}
+        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, f"{entry_id}_spools")}, translation_key="spools",
+                                            manufacturer="pixxelhoff", model="PixxelSpool", **via)
+
+    @property
+    def spool(self) -> dict | None:
+        return next((sp for sp in (self.coordinator.data or {}).get("spools") or [] if sp.get("id") == self.spool_id), None)
+
+    @property
+    def available(self) -> bool:
+        return super().available and self.spool is not None
+
+    def wanted(self, data: dict) -> bool:
+        return super().wanted(data) and any(sp.get("id") == self.spool_id for sp in data.get("spools") or [])
+
+
 def sync_platform(coordinator: PixxelSpoolCoordinator, add, make) -> callable:
     """Keep a platform's entities in step with PixxelSpool: make() gives every entity there could be now; those switched
     on (Options › Entities in Home Assistant, advanced control for the control ones) are added, the others removed."""

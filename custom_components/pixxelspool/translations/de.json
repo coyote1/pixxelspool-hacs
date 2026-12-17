@@ -222,5 +222,10 @@
         }
       }
     }
+  },
+  "device": {
+    "spools": {
+      "name": "PixxelSpool Rollen"
+    }
   }
 }
