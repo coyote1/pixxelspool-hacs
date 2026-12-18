@@ -37,11 +37,13 @@ Changes come at once: the integration listens to PixxelSpool's live channel and 
 
 ## Install
 
-1. In HACS: ⋮ › Custom repositories › add this repository as *Integration*.
-2. Install **PixxelSpool** and restart Home Assistant.
-3. In PixxelSpool: Options › PixxelSpool → Home Assistant › **Pair Home Assistant**. A 6-digit code appears (valid for 10 minutes).
-4. Settings › Devices & services › Add integration › **PixxelSpool**, enter the address of your PixxelSpool server
+1. In PixxelSpool: Options › PixxelSpool → Home Assistant › **Pair Home Assistant**. A 6-digit code appears (valid for 10 minutes).
+2. In Home Assistant: Settings › Marketplace › **Add from link**: `https://github.com/pixxelhoff/pixxelspool-hacs`
+3. Install **PixxelSpool** there. Its setup opens by itself: enter the address of your PixxelSpool server
    (e.g. `http://homeassistant.local:8000` for the app) and the code.
+
+Home Assistant before 2026.11 has no Marketplace yet: add this repository in HACS as a custom repository
+(*Integration*), install it, restart Home Assistant and add **PixxelSpool** under Settings › Devices & services.
 
 Home Assistant gets its own key in exchange for the code. Your app password never goes into Home Assistant, and
 PixxelSpool lists the paired Home Assistant installations: unpair one there and its key stops working at once.
