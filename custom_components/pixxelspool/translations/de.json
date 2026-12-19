@@ -109,6 +109,18 @@
           }
         }
       },
+      "storage": {
+        "name": "Rollen im Lager",
+        "unit_of_measurement": "Rollen",
+        "state_attributes": {
+          "spools": {
+            "name": "Rollen"
+          },
+          "shelves": {
+            "name": "Regale"
+          }
+        }
+      },
       "free_slots": {
         "name": "Freie Lagerplätze",
         "unit_of_measurement": "Plätze",

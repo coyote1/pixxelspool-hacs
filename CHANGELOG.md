@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **A card for your dashboard:** printers with progress, AMS slots in the color of their spool, your storage as a shelf of
+  colors, what to buy and what is on the way. *Add card* → **PixxelSpool**, nothing to set up. Light, dark or in the colors
+  of your theme, in English, German, Spanish, French and Dutch. Idea and first version: @mohoel, thank you!
+- **New sensor *Spools in storage*:** every spool as a list, for the card and your own templates. Needs PixxelSpool
+  1.4.0-beta.1 or newer. Also by @mohoel.
+
 ## 0.4.2 – First release
 
 The first release of the PixxelSpool integration for Home Assistant. Needs PixxelSpool 1.3.1-alpha.1 or newer.

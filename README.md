@@ -35,6 +35,38 @@ Entity ids are always English (`sensor.pixxelspool_h2c_progress`); the names fol
 
 Changes come at once: the integration listens to PixxelSpool's live channel and asks every 30 seconds as well.
 
+## Dashboard card
+
+The integration brings its own card. Edit a dashboard → *Add card* → **PixxelSpool**. There is nothing to set up: it finds
+your printers and your storage by itself, and there is no resource to add.
+
+- **Printers:** what is printing, how far it is and when it is ready, and every AMS slot in the color of its spool.
+- **Storage:** your shelf, slot by slot, as in PixxelSpool. Tap a color to see what is left and where it lies.
+- **Shopping:** the colors to buy and the ones on the way.
+
+In the card's editor you can hide any part, show one printer only, or choose the colors of your Home Assistant theme. In YAML:
+
+```yaml
+type: custom:pixxelspool-card
+title: Workshop          # instead of PixxelSpool
+printer: H2C             # only this printer
+show_printer: true       # also show_ams, show_storage, show_shopping
+style: pixxelspool       # or theme
+```
+
+The storage part needs PixxelSpool 1.4.0-beta.1 or newer. The idea and the first version of the card come from
+[@mohoel](https://github.com/mohoel), thank you!
+
+### The storage in templates
+
+`sensor.pixxelspool_storage` counts the spools and lists them in its attribute `spools`, each with `name`, `line`, `brand`,
+`material`, `color_name`, `color`, `bambu_no`, `remaining_pct`, `remaining_g`, `storage_slot`, `cabinet`, `location` (`storage`,
+`overflow`, `ams` or `none`) and `spool_id`. The list is not kept in the history, only the number.
+
+```jinja
+{{ state_attr("sensor.pixxelspool_storage", "spools") | selectattr("material", "eq", "PETG") | map(attribute="name") | join(", ") }}
+```
+
 ## Install
 
 1. In PixxelSpool: Options › PixxelSpool → Home Assistant › **Pair Home Assistant**. A 6-digit code appears (valid for 10 minutes).

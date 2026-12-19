@@ -109,6 +109,18 @@
           }
         }
       },
+      "storage": {
+        "name": "Spools in storage",
+        "unit_of_measurement": "spools",
+        "state_attributes": {
+          "spools": {
+            "name": "Spools"
+          },
+          "shelves": {
+            "name": "Shelves"
+          }
+        }
+      },
       "free_slots": {
         "name": "Free storage slots",
         "unit_of_measurement": "slots",

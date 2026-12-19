@@ -11,6 +11,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_create_clientsession, async_get_clientsession
 
 from .api import PixxelSpoolApi
+from .card import async_add_card
 from .const import CONF_KEY, CONF_PASSWORD, CONF_URL, DOMAIN
 from .coordinator import PixxelSpoolCoordinator
 from .entity import hub_fields
@@ -36,6 +37,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) 
     hub = devices.async_get_or_create(config_entry_id=entry.entry_id, **hub_fields(coordinator))
     coordinator.hub_id = hub.id
     entry.runtime_data = coordinator
+    await async_add_card(hass)
 
     def version() -> None:
         """Keep the PixxelSpool device's version in step when PixxelSpool is updated."""

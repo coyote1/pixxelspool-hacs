@@ -29,7 +29,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, 
             + [SlotSensor(coordinator, pid, s["key"], s.get("name"), s.get("external")) for s in p.get("slots") or [] if s.get("key")]
 
     def make(data):
-        return [QueueCount(coordinator), Spools(coordinator), FreeSlots(coordinator), Shopping(coordinator),
+        return [QueueCount(coordinator), Spools(coordinator)] + ([Storage(coordinator)] if "storage" in data else []) + [FreeSlots(coordinator), Shopping(coordinator),
                 UsedToday(coordinator), CostToday(coordinator)] + each_printer(data, printer)
 
     entry.async_on_unload(sync_platform(coordinator, add, make))
@@ -38,7 +38,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, 
 def spool_attrs(sp: dict | None) -> dict:
     sp = sp or {}
     return {"color": sp.get("hex"), "line": sp.get("line"), "color_name": sp.get("color_name"), "remaining_g": sp.get("remain_g"),
-            "remaining_pct": sp.get("remain_pct"), "storage_slot": sp.get("slot"), "spool_id": sp.get("id"), "bambu_no": sp.get("bambu_no")}
+            "remaining_pct": sp.get("remain_pct"), "storage_slot": sp.get("slot"), "spool_id": sp.get("id"), "bambu_no": sp.get("bambu_no"),
+            **({"colors": sp["colors"]} if sp.get("colors") else {})}
 
 
 # ------------------------------------------------------------ PixxelSpool
@@ -84,6 +85,28 @@ class Spools(HubSensor):
     def extra_state_attributes(self):
         s = self.d.get("stock") or {}
         return {"in_ams": s.get("in_ams"), "overflow": s.get("overflow"), "without_tag": s.get("unscanned")}
+
+
+class Storage(HubSensor):
+    """Every spool in storage as a list, with the shelves it lies in: for the dashboard card and templates. Too long for
+    the recorder (16 KB per state, a spool has about 300 bytes), so only the number goes into the history.
+    Not there with a PixxelSpool that does not send it yet (idea and first version: mohoel)."""
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _unrecorded_attributes = frozenset({"spools", "shelves"})
+
+    def __init__(self, coordinator):
+        super().__init__(coordinator, "storage")
+
+    @property
+    def native_value(self):
+        return len(self.d.get("storage") or [])
+
+    @property
+    def extra_state_attributes(self):
+        return {"spools": [{"name": s.get("name"), **spool_attrs(s), "brand": s.get("brand"), "material": s.get("material"),
+                            "cabinet": s.get("cabinet"), "location": s.get("location"), **({"refill": True} if s.get("refill") else {})}
+                           for s in self.d.get("storage") or []],
+                "shelves": self.d.get("shelves") or []}
 
 
 class FreeSlots(HubSensor):
