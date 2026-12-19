@@ -82,6 +82,12 @@
           },
           "ready": {
             "name": "Startbereit"
+          },
+          "colors": {
+            "name": "Farben"
+          },
+          "held": {
+            "name": "Farben zuordnen"
           }
         }
       },
@@ -147,6 +153,12 @@
         "state_attributes": {
           "prints": {
             "name": "Drucke"
+          },
+          "days": {
+            "name": "Tage"
+          },
+          "currency": {
+            "name": "Währung"
           }
         }
       },

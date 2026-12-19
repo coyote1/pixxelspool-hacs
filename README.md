@@ -49,19 +49,31 @@ The integration brings its own cards. There is nothing to install or set up:
 | **PixxelSpool: Printers & AMS** | What is printing, when it is ready, and every AMS slot in the color of its spool |
 | **PixxelSpool: Storage** | Your shelf, slot by slot: tap a color to see what is left and where it lies |
 | **PixxelSpool: Shopping** | The colors to buy and the ones on the way |
+| **PixxelSpool: Mini** | One line per printer, for a phone or a wall panel: tap it for the AMS |
+| **PixxelSpool: Next print** | What comes next in the print queue, with the button *Plate is empty, start* |
+| **PixxelSpool: Find a spool** | Type or tap a color and its slot lights up on the shelf |
+| **PixxelSpool: Nearly empty** | The spools that run out soon, with what is left |
+| **PixxelSpool: Usage** | Filament, cost and electricity of the last 7 days |
 
-In the editor of a card you can pick one printer or one shelf, hide parts, or use the colors of your Home Assistant theme. In YAML:
+*Next print* needs advanced control in PixxelSpool. Starting takes two taps, so nobody starts a print by accident.
+
+In the editor of a card you can pick one printer or one shelf, hide parts and choose the look: PixxelSpool, the colors of your
+Home Assistant theme, or *Bubble style*, which goes with dashboards made with Bubble Card and takes over the colors and corners
+you set for it (own code, not connected with the Bubble Card project). In YAML:
 
 ```yaml
-type: custom:pixxelspool-card   # or pixxelspool-printer-card, pixxelspool-storage-card, pixxelspool-shopping-card
+type: custom:pixxelspool-card   # or pixxelspool-printer-card, -storage-card, -shopping-card,
+                                # -mini-card, -next-card, -find-card, -low-card, -usage-card
 title: Workshop          # instead of PixxelSpool
 printer: H2C             # only this printer
 shelf: Left              # only this shelf
+show_title: true
 show_printer: true       # also show_ams, show_storage, show_shopping
-style: pixxelspool       # or theme
+below: 15                # pixxelspool-low-card: from how many percent on
+style: pixxelspool       # or bubble, theme
 ```
 
-The storage needs PixxelSpool 1.4.0-beta.1 or newer. The idea and the first version of the cards come from
+The storage and the last 7 days need PixxelSpool 1.4.0-beta.1 or newer. The idea and the first version of the cards come from
 [@mohoel](https://github.com/mohoel), thank you!
 
 ### The storage in templates

@@ -147,6 +147,7 @@ class UsedToday(HubSensor):
     _attr_device_class = SensorDeviceClass.WEIGHT
     _attr_native_unit_of_measurement = UnitOfMass.GRAMS
     _attr_state_class = SensorStateClass.TOTAL
+    _unrecorded_attributes = frozenset({"days", "currency"})
 
     def __init__(self, coordinator):
         super().__init__(coordinator, "used_today")
@@ -161,7 +162,8 @@ class UsedToday(HubSensor):
 
     @property
     def extra_state_attributes(self):
-        return {"prints": (self.d.get("today") or {}).get("prints")}
+        return {"prints": (self.d.get("today") or {}).get("prints"),
+                **({"days": self.d["days"], "currency": self.d.get("currency")} if self.d.get("days") else {})}
 
 
 class CostToday(HubSensor):
@@ -252,7 +254,8 @@ class PrinterNext(PrinterEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         e = (self.printer or {}).get("next") or {}
-        return {"plate": e.get("plate"), "grams": e.get("grams"), "minutes": e.get("minutes"), "ready": bool((self.printer or {}).get("ready"))}
+        return {"plate": e.get("plate"), "grams": e.get("grams"), "minutes": e.get("minutes"), "ready": bool((self.printer or {}).get("ready")),
+                **({"colors": e["colors"]} if e.get("colors") else {}), **({"held": True} if e.get("held") else {})}
 
 
 class CurrentSpool(PrinterEntity, SensorEntity):

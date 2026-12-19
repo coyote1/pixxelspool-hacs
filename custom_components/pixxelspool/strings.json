@@ -82,6 +82,12 @@
           },
           "ready": {
             "name": "Ready to start"
+          },
+          "colors": {
+            "name": "Colors"
+          },
+          "held": {
+            "name": "Colors to assign"
           }
         }
       },
@@ -147,6 +153,12 @@
         "state_attributes": {
           "prints": {
             "name": "Prints"
+          },
+          "days": {
+            "name": "Days"
+          },
+          "currency": {
+            "name": "Currency"
           }
         }
       },
