@@ -11,6 +11,10 @@
   Card. In English, German, Spanish, French and Dutch.
 - **New sensor *Spools in storage*:** every spool as a list, for the card and your own templates. Needs PixxelSpool
   1.4.0-beta.1 or newer. Also by @mohoel.
+- **AMS HT:** its slot has a readable name and shows on the cards.
+- **Fixed:** *Print finished* and *Print failed* also arrive when the printer was offline for a moment before the end; another
+  language in PixxelSpool no longer triggers *Spool almost empty* again for every color; an address copied from the browser works
+  for pairing.
 
 ## 0.4.2 – First release
 
