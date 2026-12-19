@@ -28,6 +28,8 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
         # printer id → event → what it was last fired for, so a printer reconnecting or PixxelSpool restarting does not
         # fire the same waiting print or the same short print again
         self._fired: dict[str, dict[str, str]] = {}
+        # printer id → the print it was last seen at: its end also counts when the printer was offline in between
+        self._running: dict[str, str | None] = {}
 
     async def _async_update_data(self) -> dict:
         try:
@@ -68,11 +70,16 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
                 fired.pop("queue_ready", None)          # printed in between: the same entry may wait again
             if p.get("state") in ("finish", "failed"):
                 fired.pop("not_enough_filament", None)  # the print is over: a new one of the same name counts again
-            if p.get("state") != o.get("state") and o.get("state") in ACTIVE:
-                if p.get("state") == "finish":
-                    self._fire("print_finished", {**base, "job": o.get("job"), "next": nxt})
-                elif p.get("state") == "failed":
-                    self._fire("print_failed", {**base, "job": o.get("job")})
+            if o.get("state") in ACTIVE:
+                self._running[pid] = o.get("job")
+            if p.get("state") in ("finish", "failed") and pid in self._running:
+                job = self._running.pop(pid)
+                # after a gap only the same print: another one may have run meanwhile
+                if o.get("state") in ACTIVE or (job and job == p.get("job")):
+                    if p.get("state") == "finish":
+                        self._fire("print_finished", {**base, "job": job, "next": nxt})
+                    else:
+                        self._fire("print_failed", {**base, "job": job})
             entry = str((p.get("next") or {}).get("id") or nxt or "")
             if p.get("ready") and not o.get("ready") and new.get("advanced") and fired.get("queue_ready") != entry:   # the queue starts prints only then
                 fired["queue_ready"] = entry
@@ -86,9 +93,10 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
         for x in new.get("emptied") or []:
             if x.get("id") not in gone:
                 self._fire("spool_empty", {"spool": x.get("name"), "color": x.get("hex"), "spool_id": x.get("id")})
-        had = {(x.get("name"), x.get("why")) for x in old.get("shopping") or []}
+        # by the color's number, if PixxelSpool sends it: its name changes with PixxelSpool's language
+        had = {(x.get(k), x.get("why")) for x in old.get("shopping") or [] for k in ("product", "name") if x.get(k)}
         for x in new.get("shopping") or []:
-            if x.get("why") in ("low", "below_min") and (x.get("name"), x.get("why")) not in had:     # not what was put on the list by hand
+            if x.get("why") in ("low", "below_min") and not had & {(x.get("product"), x["why"]), (x.get("name"), x["why"])}:     # not what was put on the list by hand
                 self._fire("spool_low" if x.get("why") == "low" else "below_min", {"color": x.get("name"), "hex": x.get("hex")})
 
     # ------------------------------------------------------------ live channel
