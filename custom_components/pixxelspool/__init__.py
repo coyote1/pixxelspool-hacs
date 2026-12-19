@@ -22,6 +22,7 @@ type PixxelSpoolConfigEntry = ConfigEntry[PixxelSpoolCoordinator]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) -> bool:
+    await async_add_card(hass)      # before the first connection: a dashboard keeps its cards while PixxelSpool is off
     if entry.data.get(CONF_KEY):
         session = async_get_clientsession(hass)      # the key goes in a header: no cookies needed
     else:
@@ -37,7 +38,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) 
     hub = devices.async_get_or_create(config_entry_id=entry.entry_id, **hub_fields(coordinator))
     coordinator.hub_id = hub.id
     entry.runtime_data = coordinator
-    await async_add_card(hass)
 
     def version() -> None:
         """Keep the PixxelSpool device's version in step when PixxelSpool is updated."""

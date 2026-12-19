@@ -92,7 +92,14 @@ const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${SV
 
 /** The entities of the integration, by its own keys (hass.entities), so renamed ones are found too. */
 function collect(h, c) {
-  const ours = Object.values(h.entities || {}).filter((e) => e.platform === "pixxelspool" && h.states[e.entity_id]);
+  let ours = Object.values(h.entities || {}).filter((e) => e.platform === "pixxelspool" && h.states[e.entity_id]);
+  // set up twice (e.g. the old address is still there): only one of them, the one that answers
+  const entry = (e) => { const d = h.devices?.[e.device_id]; return d?.primary_config_entry || d?.config_entries?.[0] || ""; };
+  const entries = [...new Set(ours.map(entry))];
+  if (entries.length > 1) {
+    const live = entries.find((x) => ours.some((e) => entry(e) === x && h.states[e.entity_id].state !== "unavailable")) ?? entries[0];
+    ours = ours.filter((e) => entry(e) === live);
+  }
   const st = (e) => (e ? h.states[e.entity_id] : null), hub = (key) => st(ours.find((e) => e.translation_key === key));
   const printers = new Map();
   for (const e of ours) {
