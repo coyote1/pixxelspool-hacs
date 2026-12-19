@@ -314,5 +314,5 @@ class SlotSensor(PrinterEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         s = self._slot or {}
-        return {**spool_attrs(s.get("spool")), "color": (s.get("spool") or {}).get("hex") or s.get("color"),
+        return {"slot": s.get("name"), **spool_attrs(s.get("spool")), "color": (s.get("spool") or {}).get("hex") or s.get("color"),
                 "material": s.get("type"), "active": s.get("active")}

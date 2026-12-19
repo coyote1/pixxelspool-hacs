@@ -107,7 +107,9 @@ function collect(h, c) {
     const d = h.devices?.[e.device_id], p = printers.get(e.device_id) || { id: e.device_id, name: d?.name_by_user || d?.name || "", units: new Map() };
     printers.set(e.device_id, p);
     if (e.translation_key === "ams_slot" || e.translation_key === "external_spool") {
-      const m = e.entity_id.match(/_ams_([^_]+)_slot_(\d+)$/), unit = m ? `AMS ${m[1].toUpperCase()}` : "", s = st(e);
+      const s = st(e), ams = e.translation_key === "ams_slot";
+      // "AMS 1 · Slot 2" from the sensor; a slot that is not available has only its id, maybe with _2 at the end
+      const m = ams && (/^AMS (\S+) · Slot (\d+)$/.exec(s.attributes.slot || "") || /_ams_([^_]+)_slot_(\d+)(?:_\d+)?$/.exec(e.entity_id)), unit = m ? `AMS ${m[1].toUpperCase()}` : "";
       const name = m ? null : s.attributes.friendly_name;
       if (!p.units.has(unit)) p.units.set(unit, []);
       p.units.get(unit).push({ id: e.entity_id, n: m ? Number(m[2]) : p.units.get(unit).length + 1, name, s });
