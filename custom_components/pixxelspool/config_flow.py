@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from typing import Any
 
 import voluptuous as vol
@@ -39,7 +40,7 @@ class PixxelSpoolConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
-            url = user_input[CONF_URL].strip().rstrip("/")
+            url = re.split(r"[?#]", user_input[CONF_URL].strip())[0].rstrip("/")      # copied from the browser: without #… and ?…
             if "://" not in url:
                 url = "http://" + url
             await self.async_set_unique_id(url.lower())
