@@ -52,7 +52,9 @@ class PixxelSpoolConfigFlow(ConfigFlow, domain=DOMAIN):
                 return self.async_create_entry(title="PixxelSpool", data={CONF_URL: url, CONF_KEY: key})
         schema = vol.Schema({vol.Required(CONF_URL, default=(user_input or {}).get(CONF_URL, "http://homeassistant.local:8000")): str,
                              vol.Required(CONF_CODE): str})
-        return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
+        return self.async_show_form(step_id="user", data_schema=schema, errors=errors,
+                                    description_placeholders={"example_ha": "http://homeassistant.local:8000",
+                                                              "example_ip": "http://192.168.1.20:8000"})
 
     async def async_step_reauth(self, entry_data: dict[str, Any]) -> ConfigFlowResult:
         return await self.async_step_reauth_confirm()

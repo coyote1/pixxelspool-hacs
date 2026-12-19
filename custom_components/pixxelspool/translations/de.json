@@ -9,7 +9,7 @@
           "code": "Kopplungscode"
         },
         "data_description": {
-          "url": "Wo PixxelSpool läuft, z. B. http://homeassistant.local:8000 oder http://192.168.1.20:8000",
+          "url": "Wo PixxelSpool läuft, z. B. {example_ha} oder {example_ip}",
           "code": "Die 6 Ziffern aus PixxelSpool (Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant › Koppeln). Sie gelten 10 Minuten."
         }
       },
