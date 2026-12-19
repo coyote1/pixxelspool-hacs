@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-- **A card for your dashboard:** printers with progress, AMS slots in the color of their spool, your storage as a shelf of
-  colors, what to buy and what is on the way. *Add card* → **PixxelSpool**, nothing to set up. Light, dark or in the colors
+- **Cards for your dashboard:** printers with progress, AMS slots in the color of their spool, your storage as a shelf of
+  colors, what to buy and what is on the way. All on one card or each on its own: *Add card* → **PixxelSpool**, with a
+  preview of your own spools and nothing to set up. Light, dark or in the colors
   of your theme, in English, German, Spanish, French and Dutch. Idea and first version: @mohoel, thank you!
 - **New sensor *Spools in storage*:** every spool as a list, for the card and your own templates. Needs PixxelSpool
   1.4.0-beta.1 or newer. Also by @mohoel.

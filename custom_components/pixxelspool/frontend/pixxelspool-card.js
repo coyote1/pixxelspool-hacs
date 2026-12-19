@@ -9,42 +9,60 @@ const NONE = new Set(["", "unknown", "unavailable", "none", "empty"]);      // "
 const BUSY = new Set(["prepare", "running", "pause", "slicing"]);
 const LOW = 15;      // %: from here on a spool counts as nearly empty
 const PARTS = ["printer", "ams", "storage", "shopping"];
+// the cards in Home Assistant's list: all in one, or one part each. name and text are keys of TEXT
+const KINDS = {
+  "": { parts: PARTS, name: null, text: "d_all" },
+  printer: { parts: ["printer", "ams"], name: "printers", text: "d_printer" },
+  storage: { parts: ["storage"], name: "storage", text: "d_storage" },
+  shopping: { parts: ["shopping"], name: "shop", text: "d_shopping" },
+};
+const tagOf = (kind) => (kind ? `pixxelspool-${kind}-card` : CARD);
 
 const TEXT = {
-  en: { spools: ["{0} spool", "{0} spools"], free: "{0} free", slot: "Slot {0}", empty: "Empty", progress: "Progress", ready: "Ready at", left: "{0} left", layer: "Layer {0}/{1}",
+  en: { shop: "Shopping", printers: "Printers & AMS", nothing: "Nothing to buy.", shelf: "Shelf", shelves: "All, to switch between", hint_title: "Leave it empty for the usual name",
+    d_all: "Everything on one card: printers, AMS, storage and shopping", d_printer: "What is printing, when it is ready and the colors in the AMS", d_storage: "Your shelf as colors: tap one to see what is left", d_shopping: "Colors to buy and colors on the way",
+    spools: ["{0} spool", "{0} spools"], free: "{0} free", slot: "Slot {0}", empty: "Empty", progress: "Progress", ready: "Ready at", left: "{0} left", layer: "Layer {0}/{1}",
     idle: "Ready", prepare: "Preparing", running: "Printing", pause: "Paused", finish: "Finished", failed: "Failed", slicing: "Slicing", offline: "Off", unknown: "Unknown",
     storage: "Storage", in_ams: "in the AMS", no_slot: "Without a slot", buy: "To buy", way: "On the way", colors: ["{0} color", "{0} colors"], open: "Show in PixxelSpool", close: "Close",
     no_spools: "No spools in storage yet.", missing: "No PixxelSpool found. Set up the PixxelSpool integration first.", gone: "PixxelSpool can't be reached right now.",
     untagged: "Spool not assigned", refill: "Refill", tomorrow: "tomorrow", now: "printing",
-    title: "Title (empty: PixxelSpool)", only: "Printer", all: "All printers", show_printer: "Show the print status", show_ams: "Show the AMS", show_storage: "Show the storage", show_shopping: "Show what to buy",
+    title: "Title", only: "Printer", all: "All printers", show_printer: "Show the print status", show_ams: "Show the AMS", show_storage: "Show the storage", show_shopping: "Show what to buy",
     style: "Look", pixxelspool: "PixxelSpool", theme: "Home Assistant theme" },
-  de: { spools: ["{0} Rolle", "{0} Rollen"], free: "{0} frei", slot: "Platz {0}", empty: "Leer", progress: "Fortschritt", ready: "Fertig", left: "noch {0}", layer: "Schicht {0}/{1}",
+  de: { shop: "Einkauf", printers: "Drucker & AMS", nothing: "Nichts nachzukaufen.", shelf: "Regal", shelves: "Alle, zum Umschalten", hint_title: "Leer lassen für den üblichen Namen",
+    d_all: "Alles auf einer Karte: Drucker, AMS, Lager und Einkauf", d_printer: "Was gerade druckt, wann es fertig ist und die Farben im AMS", d_storage: "Dein Regal als Farben: antippen zeigt, wie viel noch da ist", d_shopping: "Farben zum Nachkaufen und was unterwegs ist",
+    spools: ["{0} Rolle", "{0} Rollen"], free: "{0} frei", slot: "Platz {0}", empty: "Leer", progress: "Fortschritt", ready: "Fertig", left: "noch {0}", layer: "Schicht {0}/{1}",
     idle: "Bereit", prepare: "Bereitet vor", running: "Druckt", pause: "Pausiert", finish: "Fertig", failed: "Fehlgeschlagen", slicing: "Slicet", offline: "Aus", unknown: "Unbekannt",
     storage: "Lager", in_ams: "im AMS", no_slot: "Ohne Platz", buy: "Nachkaufen", way: "Unterwegs", colors: ["{0} Farbe", "{0} Farben"], open: "In PixxelSpool zeigen", close: "Schließen",
     no_spools: "Noch keine Rollen im Lager.", missing: "PixxelSpool nicht gefunden. Richte zuerst die PixxelSpool-Integration ein.", gone: "PixxelSpool ist gerade nicht erreichbar.",
     untagged: "Rolle nicht zugeordnet", refill: "Refill", tomorrow: "morgen", now: "druckt",
-    title: "Titel (leer: PixxelSpool)", only: "Drucker", all: "Alle Drucker", show_printer: "Druckstatus zeigen", show_ams: "AMS zeigen", show_storage: "Lager zeigen", show_shopping: "Einkauf zeigen",
+    title: "Titel", only: "Drucker", all: "Alle Drucker", show_printer: "Druckstatus zeigen", show_ams: "AMS zeigen", show_storage: "Lager zeigen", show_shopping: "Einkauf zeigen",
     style: "Aussehen", pixxelspool: "PixxelSpool", theme: "Home-Assistant-Theme" },
-  es: { spools: ["{0} bobina", "{0} bobinas"], free: "{0} libres", slot: "Lugar {0}", empty: "Vacío", progress: "Progreso", ready: "Termina", left: "quedan {0}", layer: "Capa {0}/{1}",
+  es: { shop: "Compras", printers: "Impresoras y AMS", nothing: "No hay nada que comprar.", shelf: "Estante", shelves: "Todos, para cambiar", hint_title: "Déjalo vacío para el nombre habitual",
+    d_all: "Todo en una tarjeta: impresoras, AMS, almacén y compras", d_printer: "Qué se imprime, cuándo termina y los colores del AMS", d_storage: "Tu estante en colores: toca uno para ver cuánto queda", d_shopping: "Colores por comprar y los que están en camino",
+    spools: ["{0} bobina", "{0} bobinas"], free: "{0} libres", slot: "Lugar {0}", empty: "Vacío", progress: "Progreso", ready: "Termina", left: "quedan {0}", layer: "Capa {0}/{1}",
     idle: "Lista", prepare: "Preparando", running: "Imprimiendo", pause: "En pausa", finish: "Terminada", failed: "Fallida", slicing: "Laminando", offline: "Apagada", unknown: "Desconocido",
     storage: "Almacén", in_ams: "en el AMS", no_slot: "Sin lugar", buy: "Por comprar", way: "En camino", colors: ["{0} color", "{0} colores"], open: "Ver en PixxelSpool", close: "Cerrar",
     no_spools: "Aún no hay bobinas en el almacén.", missing: "No se encuentra PixxelSpool. Configura primero la integración PixxelSpool.", gone: "Ahora no se puede acceder a PixxelSpool.",
     untagged: "Bobina sin asignar", refill: "Recarga", tomorrow: "mañana", now: "imprime",
-    title: "Título (vacío: PixxelSpool)", only: "Impresora", all: "Todas las impresoras", show_printer: "Mostrar el estado", show_ams: "Mostrar el AMS", show_storage: "Mostrar el almacén", show_shopping: "Mostrar las compras",
+    title: "Título", only: "Impresora", all: "Todas las impresoras", show_printer: "Mostrar el estado", show_ams: "Mostrar el AMS", show_storage: "Mostrar el almacén", show_shopping: "Mostrar las compras",
     style: "Aspecto", pixxelspool: "PixxelSpool", theme: "Tema de Home Assistant" },
-  fr: { spools: ["{0} bobine", "{0} bobines"], free: "{0} libres", slot: "Place {0}", empty: "Vide", progress: "Progression", ready: "Fin", left: "encore {0}", layer: "Couche {0}/{1}",
+  fr: { shop: "Achats", printers: "Imprimantes et AMS", nothing: "Rien à racheter.", shelf: "Étagère", shelves: "Toutes, pour basculer", hint_title: "Laisse vide pour le nom habituel",
+    d_all: "Tout sur une carte : imprimantes, AMS, stock et achats", d_printer: "Ce qui s'imprime, l'heure de fin et les couleurs de l'AMS", d_storage: "Ton étagère en couleurs : touche-en une pour voir ce qu'il reste", d_shopping: "Les couleurs à racheter et celles en route",
+    spools: ["{0} bobine", "{0} bobines"], free: "{0} libres", slot: "Place {0}", empty: "Vide", progress: "Progression", ready: "Fin", left: "encore {0}", layer: "Couche {0}/{1}",
     idle: "Prête", prepare: "Préparation", running: "Imprime", pause: "En pause", finish: "Terminée", failed: "Échouée", slicing: "Découpe", offline: "Éteinte", unknown: "Inconnu",
     storage: "Stock", in_ams: "dans l'AMS", no_slot: "Sans place", buy: "À racheter", way: "En route", colors: ["{0} couleur", "{0} couleurs"], open: "Voir dans PixxelSpool", close: "Fermer",
     no_spools: "Pas encore de bobines en stock.", missing: "PixxelSpool introuvable. Configure d'abord l'intégration PixxelSpool.", gone: "PixxelSpool n'est pas joignable pour le moment.",
     untagged: "Bobine non attribuée", refill: "Recharge", tomorrow: "demain", now: "imprime",
-    title: "Titre (vide : PixxelSpool)", only: "Imprimante", all: "Toutes les imprimantes", show_printer: "Afficher l'état", show_ams: "Afficher l'AMS", show_storage: "Afficher le stock", show_shopping: "Afficher les achats",
+    title: "Titre", only: "Imprimante", all: "Toutes les imprimantes", show_printer: "Afficher l'état", show_ams: "Afficher l'AMS", show_storage: "Afficher le stock", show_shopping: "Afficher les achats",
     style: "Apparence", pixxelspool: "PixxelSpool", theme: "Thème de Home Assistant" },
-  nl: { spools: ["{0} spoel", "{0} spoelen"], free: "{0} vrij", slot: "Plek {0}", empty: "Leeg", progress: "Voortgang", ready: "Klaar", left: "nog {0}", layer: "Laag {0}/{1}",
+  nl: { shop: "Inkoop", printers: "Printers & AMS", nothing: "Niets bij te kopen.", shelf: "Rek", shelves: "Alle, om te wisselen", hint_title: "Leeg laten voor de gewone naam",
+    d_all: "Alles op één kaart: printers, AMS, opslag en inkoop", d_printer: "Wat er print, wanneer het klaar is en de kleuren in de AMS", d_storage: "Je rek in kleuren: tik er een aan om te zien wat er over is", d_shopping: "Kleuren om bij te kopen en wat er onderweg is",
+    spools: ["{0} spoel", "{0} spoelen"], free: "{0} vrij", slot: "Plek {0}", empty: "Leeg", progress: "Voortgang", ready: "Klaar", left: "nog {0}", layer: "Laag {0}/{1}",
     idle: "Gereed", prepare: "Bereidt voor", running: "Print", pause: "Gepauzeerd", finish: "Klaar", failed: "Mislukt", slicing: "Slicet", offline: "Uit", unknown: "Onbekend",
     storage: "Opslag", in_ams: "in de AMS", no_slot: "Zonder plek", buy: "Bij te kopen", way: "Onderweg", colors: ["{0} kleur", "{0} kleuren"], open: "Tonen in PixxelSpool", close: "Sluiten",
     no_spools: "Nog geen spoelen in de opslag.", missing: "PixxelSpool niet gevonden. Stel eerst de PixxelSpool-integratie in.", gone: "PixxelSpool is nu niet bereikbaar.",
     untagged: "Spoel niet toegewezen", refill: "Navulling", tomorrow: "morgen", now: "print",
-    title: "Titel (leeg: PixxelSpool)", only: "Printer", all: "Alle printers", show_printer: "Printstatus tonen", show_ams: "AMS tonen", show_storage: "Opslag tonen", show_shopping: "Inkoop tonen",
+    title: "Titel", only: "Printer", all: "Alle printers", show_printer: "Printstatus tonen", show_ams: "AMS tonen", show_storage: "Opslag tonen", show_shopping: "Inkoop tonen",
     style: "Uiterlijk", pixxelspool: "PixxelSpool", theme: "Thema van Home Assistant" },
 };
 const lang = (h) => { const l = String(h?.locale?.language || h?.language || "en").slice(0, 2); return TEXT[l] ? l : "en"; };
@@ -164,6 +182,7 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 @container (min-width: 600px) { .sp .no { display: block; position: absolute; left: 10%; top: 8%; font-size: 10px; font-weight: 600; letter-spacing: -.02em; } .slot { height: 96px; } .duo { grid-template-columns: 1fr 1fr; } }
 .seg.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
 @container (max-width: 470px) { .shop .ic { display: none; } }
+@container (max-width: 400px) { .slot { padding-left: 8px; padding-right: 8px; } .slot .c { font-size: 11.5px; letter-spacing: -.01em; } }
 @container (max-width: 360px) { .in { padding: 10px; } .fr { display: none; } .box { padding: 10px; } .slots { gap: 5px; } .slot { padding: 6px 5px 7px; } .slot .pc { right: 5px; font-size: 10px; } .slot:has(.pc) .k { visibility: hidden; } .slot .c { font-size: 10.5px; } .slot .m { font-size: 10px; } .shelf { gap: 3px; } .dots i:nth-child(n+4) { display: none; } }
 .det { display: flex; gap: 11px; align-items: center; margin-top: 10px; padding: 10px 11px; border-radius: 14px; background: var(--track); }
 .det .sw { width: 38px; height: 38px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px var(--line); }
@@ -184,7 +203,8 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 `;
 
 class PixxelSpoolCard extends HTMLElement {
-  static getConfigElement() { return document.createElement(`${CARD}-editor`); }
+  static kind = "";
+  static getConfigElement() { const e = document.createElement(`${CARD}-editor`); e.kind = this.kind; return e; }
   static getStubConfig() { return {}; }
 
   setConfig(config) {
@@ -202,7 +222,8 @@ class PixxelSpoolCard extends HTMLElement {
   disconnectedCallback() { clearInterval(this._tick); }
   getCardSize() { return 3 + (this._shows("storage") ? 6 : 0) + (this._shows("ams") ? 3 : 0); }
   getGridOptions() { return { columns: 12, min_columns: 6 }; }
-  _shows(part) { return this._c?.[`show_${part}`] !== false; }
+  get _kind() { return KINDS[this.constructor.kind]; }
+  _shows(part) { return this._kind.parts.includes(part) && this._c?.[`show_${part}`] !== false; }
 
   _update() {
     const d = this._d = collect(this._h, this._c), dark = !!this._h.themes?.darkMode;
@@ -218,13 +239,13 @@ class PixxelSpoolCard extends HTMLElement {
     const h = this._h, d = this._d, t = (...a) => tx(h, ...a), root = this.shadowRoot.querySelector(".in"), foc = this.shadowRoot.activeElement?.dataset?.k, left = root.querySelector(".seg")?.scrollLeft;
     this._fresh = fresh; this._busy = d.printers.some((p) => BUSY.has(p.state?.state));
     const st = (x) => (x && !NONE.has(x.state) ? x.state : null), n = st(d.spools), free = st(d.free);
-    const title = this._c.title ? esc(this._c.title) : `Pi<span class="xx"><i>x</i><i>x</i></span>elSpool`, tag = d.url ? "a" : "span";
-    const parts = [`<div class="head"><${tag} class="brand" ${d.url ? `href="${esc(d.url)}" target="_blank" rel="noopener"` : ""}><img src="${esc(LOGO)}" alt=""><b translate="no">${title}</b></${tag}>${
-      n != null ? `<span class="sum">${esc(t("spools", n))}${free != null ? `<span class="fr"> · ${esc(t("free", free))}</span>` : ""}</span>` : ""}</div>`];
+    const title = this._c.title ? esc(this._c.title) : this._kind.name ? esc(t(this._kind.name)) : `Pi<span class="xx"><i>x</i><i>x</i></span>elSpool`, tag = d.url ? "a" : "span";
+    const parts = [`<div class="head"><${tag} class="brand" ${d.url ? `href="${esc(d.url)}" target="_blank" rel="noopener"` : ""}><img src="${esc(LOGO)}" alt=""><b${this._kind.name || this._c.title ? "" : ' translate="no"'}>${title}</b></${tag}>${
+      n != null && this._shows("storage") ? `<span class="sum">${esc(t("spools", n))}${free != null ? `<span class="fr"> · ${esc(t("free", free))}</span>` : ""}</span>` : ""}</div>`];
     if (!d.any) parts.push(`<div class="box msg">${esc(t("missing"))}</div>`);
     else if (d.spools?.state === "unavailable") parts.push(`<div class="box msg">${esc(t("gone"))}</div>`);
     else {
-      for (const p of d.printers) parts.push(this._printer(p, t));
+      if (this._shows("printer") || this._shows("ams")) for (const p of d.printers) parts.push(this._printer(p, t));
       if (this._shows("storage")) parts.push(this._storage(t));
       if (this._shows("shopping")) parts.push(this._shopping(t));
     }
@@ -281,6 +302,7 @@ class PixxelSpoolCard extends HTMLElement {
     }
     const rest = all.filter((x) => !x.storage_slot || by.has(x.storage_slot));       // no slot (or no shelves given): by storage name
     for (const name of new Set(rest.map((x) => x.cabinet || t("no_slot")))) { const here = rest.filter((x) => (x.cabinet || t("no_slot")) === name); tabs.push({ name, n: here.length, rows: null, here }); }
+    const one = this._c.shelf && tabs.filter((x) => x.name === this._c.shelf); if (one?.length) tabs.splice(0, tabs.length, ...one);
     const at = Math.min(this._tab || 0, tabs.length - 1), tab = tabs[at]; if (!tab) return "";
     const where = new Map(); for (const x of tab.here) if (x.storage_slot) (where.get(x.storage_slot) || where.set(x.storage_slot, []).get(x.storage_slot)).push(x);
     const cols = tab.rows ? Math.max(...tab.rows.map((r) => r.length)) : Math.max(8, Math.min(12, tab.here.length));
@@ -308,7 +330,7 @@ class PixxelSpoolCard extends HTMLElement {
   }
 
   _shopping(t) {
-    const all = this._d.shopping?.attributes?.colors; if (!Array.isArray(all) || !all.length) return "";
+    const all = this._d.shopping?.attributes?.colors; if (!Array.isArray(all) || !all.length) return this._kind.name ? `<div class="box msg">${esc(t("nothing"))}</div>` : "";
     // a color can be there for two reasons (below the minimum and noted): once; what is ordered needs no buying
     const way = all.filter((x) => x.why === "ordered"), had = new Set(way.map((x) => x.name)), buy = all.filter((x) => x.why !== "ordered" && !had.has(x.name) && had.add(x.name));
     const qty = way.reduce((a, x) => a + (x.qty || 1), 0), sets = [["buy", "list", buy, t("colors", buy.length)], ["way", "truck", way, t("spools", qty)]].filter((x) => x[2].length);
@@ -335,10 +357,12 @@ class PixxelSpoolCardEditor extends HTMLElement {
 
   _draw() {
     if (!this._h || !this._c) return;
-    const t = (k) => tx(this._h, k), names = collect(this._h, {}).names, opt = (v, l) => ({ value: v, label: l });
+    const t = (k) => tx(this._h, k), d = collect(this._h, {}), names = d.names, parts = KINDS[this.kind || ""].parts,
+      shelves = parts.includes("storage") ? (d.storage?.attributes?.shelves || []).map((x) => x.name).filter(Boolean) : [], opt = (v, l) => ({ value: v, label: l });
     if (!this._f) {
       this._f = document.createElement("ha-form");
       this._f.computeLabel = (s) => tx(this._h, s.name === "printer" ? "only" : s.name);
+      this._f.computeHelper = (s) => (s.name === "title" ? tx(this._h, "hint_title") : undefined);
       this._f.addEventListener("value-changed", (ev) => {
         const keep = Object.entries(ev.detail.value).filter(([k, v]) => v !== "" && v != null && !(k.startsWith("show_") && v === true) && !(k === "style" && v === "pixxelspool"));      // only what differs goes into the YAML
         this._c = Object.fromEntries(keep);
@@ -347,21 +371,27 @@ class PixxelSpoolCardEditor extends HTMLElement {
       this.append(this._f);
     }
     this._f.hass = this._h;
-    const sig = lang(this._h) + names.join("|");
+    const sig = lang(this._h) + names.join("|") + shelves.join("|");
     if (this._sig !== sig) {
       this._sig = sig;
       this._f.schema = [{ name: "title", selector: { text: {} } },
-        ...(names.length > 1 ? [{ name: "printer", selector: { select: { mode: "dropdown", options: [opt("", t("all")), ...names.map((x) => opt(x, x))] } } }] : []),
-        { type: "grid", name: "", schema: PARTS.map((p) => ({ name: `show_${p}`, selector: { boolean: {} } })) },
+        ...(names.length > 1 && parts.includes("printer") ? [{ name: "printer", selector: { select: { mode: "dropdown", options: [opt("", t("all")), ...names.map((x) => opt(x, x))] } } }] : []),
+        ...(shelves.length > 1 ? [{ name: "shelf", selector: { select: { mode: "dropdown", options: [opt("", t("shelves")), ...shelves.map((x) => opt(x, x))] } } }] : []),
+        ...(parts.length < 2 ? [] : [{ type: "grid", name: "", schema: parts.map((p) => ({ name: `show_${p}`, selector: { boolean: {} } })) }]),
         { name: "style", selector: { select: { mode: "dropdown", options: [opt("pixxelspool", t("pixxelspool")), opt("theme", t("theme"))] } } }];
     }
-    this._f.data = { style: "pixxelspool", printer: "", ...Object.fromEntries(PARTS.map((p) => [`show_${p}`, true])), ...this._c };
+    this._f.data = { style: "pixxelspool", printer: "", shelf: "", ...Object.fromEntries(parts.map((p) => [`show_${p}`, true])), ...this._c };
   }
 }
 
 if (!customElements.get(CARD)) {
   customElements.define(`${CARD}-editor`, PixxelSpoolCardEditor);
-  customElements.define(CARD, PixxelSpoolCard);
-  (window.customCards = window.customCards || []).push({ type: CARD, name: "PixxelSpool", preview: true,
-    description: "Printers, AMS, your storage as a shelf of colors and what to buy", documentationURL: "https://github.com/pixxelhoff/pixxelspool-hacs#dashboard-card" });
+  // the list of cards is made before a card knows Home Assistant: its language from where the frontend keeps it
+  let l = ""; try { l = JSON.parse(localStorage.getItem("selectedLanguage") || '""'); } catch (e) { /* not set */ }
+  const h = { language: l || document.documentElement.lang || navigator.language };
+  for (const [kind, k] of Object.entries(KINDS)) {
+    customElements.define(tagOf(kind), kind ? class extends PixxelSpoolCard { static kind = kind; } : PixxelSpoolCard);
+    (window.customCards = window.customCards || []).push({ type: tagOf(kind), name: k.name ? `PixxelSpool: ${tx(h, k.name)}` : "PixxelSpool", preview: true,
+      description: tx(h, k.text), documentationURL: "https://github.com/pixxelhoff/pixxelspool-hacs#dashboard-cards" });
+  }
 }

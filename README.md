@@ -35,26 +35,33 @@ Entity ids are always English (`sensor.pixxelspool_h2c_progress`); the names fol
 
 Changes come at once: the integration listens to PixxelSpool's live channel and asks every 30 seconds as well.
 
-## Dashboard card
+## Dashboard cards
 
-The integration brings its own card. Edit a dashboard → *Add card* → **PixxelSpool**. There is nothing to set up: it finds
-your printers and your storage by itself, and there is no resource to add.
+The integration brings its own cards. There is nothing to install or set up:
 
-- **Printers:** what is printing, how far it is and when it is ready, and every AMS slot in the color of its spool.
-- **Storage:** your shelf, slot by slot, as in PixxelSpool. Tap a color to see what is left and where it lies.
-- **Shopping:** the colors to buy and the ones on the way.
+1. Open a dashboard, tap the pencil and choose *Add card*.
+2. Search for **PixxelSpool**. Every card shows a preview with your own spools.
+3. Tap the one you like and save.
 
-In the card's editor you can hide any part, show one printer only, or choose the colors of your Home Assistant theme. In YAML:
+| Card | Shows |
+| --- | --- |
+| **PixxelSpool** | Everything on one card |
+| **PixxelSpool: Printers & AMS** | What is printing, when it is ready, and every AMS slot in the color of its spool |
+| **PixxelSpool: Storage** | Your shelf, slot by slot: tap a color to see what is left and where it lies |
+| **PixxelSpool: Shopping** | The colors to buy and the ones on the way |
+
+In the editor of a card you can pick one printer or one shelf, hide parts, or use the colors of your Home Assistant theme. In YAML:
 
 ```yaml
-type: custom:pixxelspool-card
+type: custom:pixxelspool-card   # or pixxelspool-printer-card, pixxelspool-storage-card, pixxelspool-shopping-card
 title: Workshop          # instead of PixxelSpool
 printer: H2C             # only this printer
+shelf: Left              # only this shelf
 show_printer: true       # also show_ams, show_storage, show_shopping
 style: pixxelspool       # or theme
 ```
 
-The storage part needs PixxelSpool 1.4.0-beta.1 or newer. The idea and the first version of the card come from
+The storage needs PixxelSpool 1.4.0-beta.1 or newer. The idea and the first version of the cards come from
 [@mohoel](https://github.com/mohoel), thank you!
 
 ### The storage in templates
