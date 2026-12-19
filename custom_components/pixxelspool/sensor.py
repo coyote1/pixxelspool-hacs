@@ -134,7 +134,8 @@ class Shopping(HubSensor):
 
     @property
     def native_value(self):
-        return len(self.d.get("shopping") or [])
+        # what is on the way already is not to buy any more (the card still needs it in "colors")
+        return len({x.get("product") or x.get("name") for x in self.d.get("shopping") or [] if x.get("why") != "ordered"})
 
     @property
     def extra_state_attributes(self):

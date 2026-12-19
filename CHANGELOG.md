@@ -15,6 +15,7 @@
 - **Fixed:** *Print finished* and *Print failed* also arrive when the printer was offline for a moment before the end; another
   language in PixxelSpool no longer triggers *Spool almost empty* again for every color; an address copied from the browser works
   for pairing.
+- ***To buy*** no longer counts colors that are already on the way.
 
 ## 0.4.2 – First release
 

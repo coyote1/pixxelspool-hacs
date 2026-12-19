@@ -1,4 +1,4 @@
-"""Set up PixxelSpool: its address, and the pairing code from its options (PixxelSpool › Options › PixxelSpool → Home Assistant)."""
+"""Set up PixxelSpool: its address, and the pairing code from its options (PixxelSpool › Options › Devices and connections › Home Assistant › In Home Assistant)."""
 from __future__ import annotations
 
 import logging

@@ -256,6 +256,7 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 @container (min-width: 600px) { .sp .no { display: block; position: absolute; left: 10%; top: 8%; font-size: 10px; font-weight: 600; letter-spacing: -.02em; } .slot { height: 96px; } .duo { grid-template-columns: 1fr 1fr; } }
 .seg.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
 @container (max-width: 470px) { .shop .ic { display: none; } }
+@container (max-width: 330px) { .dots i:nth-child(n+2) { display: none; } }
 @container (max-width: 400px) { .slot { padding-left: 8px; padding-right: 8px; } .slot .c { font-size: 11.5px; letter-spacing: -.01em; } }
 @container (max-width: 360px) { .in { padding: 10px; } .fr { display: none; } .box { padding: 10px; } .slots { gap: 5px; } .slot { padding: 6px 5px 7px; } .slot .pc { right: 5px; font-size: 10px; } .slot:has(.pc) .k { visibility: hidden; } .slot .c { font-size: 10.5px; } .slot .m { font-size: 10px; } .shelf { gap: 3px; } .dots i:nth-child(n+4) { display: none; } }
 .det { display: flex; gap: 11px; align-items: center; margin-top: 10px; padding: 10px 11px; border-radius: 14px; background: var(--track); }
@@ -567,7 +568,7 @@ class PixxelSpoolCard extends HTMLElement {
   _shopping(t) {
     const all = this._d.shopping?.attributes?.colors; if (!Array.isArray(all) || !all.length) return this._needs(t, "shopping") || (this._kind.name ? `<div class="box msg">${esc(t("nothing"))}</div>` : "");
     // a color can be there for two reasons (below the minimum and noted): once; what is ordered needs no buying
-    const way = all.filter((x) => x.why === "ordered"), had = new Set(way.map((x) => x.name)), buy = all.filter((x) => x.why !== "ordered" && !had.has(x.name) && had.add(x.name));
+    const way = all.filter((x) => x.why === "ordered"), had = new Set(), buy = all.filter((x) => x.why !== "ordered" && !had.has(x.name) && had.add(x.name));
     const qty = way.reduce((a, x) => a + (x.qty || 1), 0), sets = [["buy", "list", buy, t("colors", buy.length)], ["way", "truck", way, t("spools", qty)]].filter((x) => x[2].length);
     const btn = ([k, ic, xs, sub]) => `<button type="button" class="box shop${this._open === k ? " act" : ""}" data-k="o:${k}" aria-expanded="${this._open === k}">${icon(ic)}<span><b>${esc(t(k))}</b><span class="q">${esc(sub)}</span></span><span class="dots">${xs.slice(0, 4).map((x) => `<i style="background:${paint(x).bg}"></i>`).join("")}</span></button>`;
     const open = sets.find((x) => x[0] === this._open);

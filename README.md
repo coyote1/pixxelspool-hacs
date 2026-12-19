@@ -23,13 +23,13 @@ Always, also without advanced control in PixxelSpool:
 - **Each printer:** its light
 - **Events** for automations: print finished, print failed, not enough filament, spool almost empty, spool empty, below the minimum stock
 
-Only with advanced control on in PixxelSpool (Options › Printer), else these entities are not created:
+Only with advanced control on in PixxelSpool (Options › Advanced control), else these entities are not created:
 
 - **The print queue**, and for each printer the next print from it and *Ready for the next print*, plus the event *next print waits*
 - **Each printer:** a button **Start next print**. Pressing it says the build plate is empty: put it on a wireless button or into an automation.
 - **Each printer:** pause, resume, stop, home, move the bed, print speed
 
-Which entities are created you choose in PixxelSpool: Options › PixxelSpool → Home Assistant › Entities. What you switch off there disappears from Home Assistant.
+Which entities are created you choose in PixxelSpool: Options › Devices and connections › Home Assistant › In Home Assistant › Entities. What you switch off there disappears from Home Assistant.
 
 Entity ids are always English (`sensor.pixxelspool_h2c_progress`); the names follow the language of your Home Assistant.
 
@@ -88,7 +88,7 @@ The storage and the last 7 days need PixxelSpool 1.4.0-beta.1 or newer. The idea
 
 ## Install
 
-1. In PixxelSpool: Options › PixxelSpool → Home Assistant › **Pair Home Assistant**. A 6-digit code appears (valid for 10 minutes).
+1. In PixxelSpool: Options › Devices and connections › Home Assistant › In Home Assistant › **Pair Home Assistant**. A 6-digit code appears (valid for 10 minutes).
 2. In Home Assistant: Settings › Marketplace › **Add from link**: `https://github.com/pixxelhoff/pixxelspool-hacs`
 3. Install **PixxelSpool** there. Its setup opens by itself: enter the address of your PixxelSpool server
    (e.g. `http://homeassistant.local:8000` for the app) and the code.
