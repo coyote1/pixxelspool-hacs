@@ -27,7 +27,7 @@
     "error": {
       "cannot_connect": "PixxelSpool ist unter dieser Adresse nicht erreichbar. Läuft der PixxelSpool-Server?",
       "invalid_code": "Der Code ist falsch oder nicht mehr gültig. Erzeuge in PixxelSpool einen neuen.",
-      "too_old": "Dieses PixxelSpool ist zu alt zum Koppeln. Bitte aktualisiere PixxelSpool.",
+      "too_old": "Unter dieser Adresse antwortet kein PixxelSpool, das sich koppeln lässt. Prüf die Adresse oder aktualisiere PixxelSpool.",
       "too_many_links": "PixxelSpool ist mit zu vielen Home-Assistant-Installationen gekoppelt. Entkopple in PixxelSpool eine alte (Optionen › PixxelSpool → Home Assistant) und versuch es noch mal."
     },
     "abort": {
@@ -88,6 +88,9 @@
           },
           "held": {
             "name": "Farben zuordnen"
+          },
+          "after": {
+            "name": "Danach"
           }
         }
       },
@@ -169,10 +172,24 @@
         "name": "Aktuelle Rolle"
       },
       "ams_slot": {
-        "name": "AMS {ams} Platz {slot}"
+        "name": "AMS {ams} Platz {slot}",
+        "state": {
+          "empty": "Leer",
+          "occupied": "Belegt"
+        }
+      },
+      "ams_ht": {
+        "name": "AMS HT {n}",
+        "state": {
+          "empty": "Leer",
+          "occupied": "Belegt"
+        }
       },
       "external_spool": {
-        "name": "Externe Rolle{n}"
+        "name": "Externe Rolle{n}",
+        "state": {
+          "empty": "Leer"
+        }
       }
     },
     "button": {

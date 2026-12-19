@@ -27,7 +27,7 @@
     "error": {
       "cannot_connect": "PixxelSpool cannot be reached at this address. Is the PixxelSpool server running?",
       "invalid_code": "The code is wrong or no longer valid. Make a new one in PixxelSpool.",
-      "too_old": "This PixxelSpool is too old for pairing. Please update PixxelSpool.",
+      "too_old": "No PixxelSpool that can be paired answers at this address. Check the address or update PixxelSpool.",
       "too_many_links": "PixxelSpool is paired with too many Home Assistant installations. Unpair an old one in PixxelSpool (Options › PixxelSpool → Home Assistant) and try again."
     },
     "abort": {
@@ -88,6 +88,9 @@
           },
           "held": {
             "name": "Colors to assign"
+          },
+          "after": {
+            "name": "After that"
           }
         }
       },
@@ -169,10 +172,24 @@
         "name": "Current spool"
       },
       "ams_slot": {
-        "name": "AMS {ams} slot {slot}"
+        "name": "AMS {ams} slot {slot}",
+        "state": {
+          "empty": "Empty",
+          "occupied": "Occupied"
+        }
+      },
+      "ams_ht": {
+        "name": "AMS HT {n}",
+        "state": {
+          "empty": "Empty",
+          "occupied": "Occupied"
+        }
       },
       "external_spool": {
-        "name": "External spool{n}"
+        "name": "External spool{n}",
+        "state": {
+          "empty": "Empty"
+        }
       }
     },
     "button": {

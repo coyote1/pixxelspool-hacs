@@ -242,6 +242,7 @@ class PrinterRemaining(PrinterEntity, SensorEntity):
 class PrinterNext(PrinterEntity, SensorEntity):
     """The print of the queue that comes next on this printer (only with advanced control, as the queue)."""
     needs_advanced = True
+    _unrecorded_attributes = frozenset({"after"})
 
     def __init__(self, coordinator, pid):
         super().__init__(coordinator, pid, "next_print")
@@ -254,8 +255,11 @@ class PrinterNext(PrinterEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         e = (self.printer or {}).get("next") or {}
+        # the rest of the queue on this printer: its own prints and those any free printer takes, as PixxelSpool plans them
+        after = [x.get("name") for x in (self.coordinator.data or {}).get("queue") or []
+                 if (x.get("printer_now") or x.get("printer")) == self.printer_id and x.get("id") != e.get("id")] if e else []
         return {"plate": e.get("plate"), "grams": e.get("grams"), "minutes": e.get("minutes"), "ready": bool((self.printer or {}).get("ready")),
-                **({"colors": e["colors"]} if e.get("colors") else {}), **({"held": True} if e.get("held") else {})}
+                **({"colors": e["colors"]} if e.get("colors") else {}), **({"held": True} if e.get("held") else {}), "after": after}
 
 
 class CurrentSpool(PrinterEntity, SensorEntity):
@@ -288,10 +292,12 @@ class SlotSensor(PrinterEntity, SensorEntity):
         self.key = key
         self._attr_unique_id = f"{self._attr_unique_id}_{key}"
         self._attr_icon = "mdi:printer-3d-nozzle"
-        # PixxelSpool names them in English ("AMS 1 · Slot 2", "External spool 2"): translated here
+        # PixxelSpool names them in English ("AMS 1 · Slot 2", "AMS HT 1", "External spool 2"): translated here
         name = name or key
         if m := re.fullmatch(r"AMS (\S+) · Slot (\d+)", name):
             self._attr_translation_key, self._attr_translation_placeholders = "ams_slot", {"ams": m[1], "slot": m[2]}
+        elif m := re.fullmatch(r"AMS HT (\d+)", name):      # one slot each
+            self._attr_translation_key, self._attr_translation_placeholders = "ams_ht", {"n": m[1]}
         elif m := re.fullmatch(r"External spool( \d+)?", name):
             self._attr_translation_key, self._attr_translation_placeholders = "external_spool", {"n": m[1] or ""}
         else:
@@ -312,7 +318,7 @@ class SlotSensor(PrinterEntity, SensorEntity):
     @property
     def native_value(self):
         s = self._slot or {}
-        return (s.get("spool") or {}).get("name") or s.get("type") or "empty"
+        return (s.get("spool") or {}).get("name") or s.get("type") or ("occupied" if s.get("occupied") else "empty")
 
     @property
     def extra_state_attributes(self):

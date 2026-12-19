@@ -35,6 +35,8 @@ const TEXT = {
     spools: ["{0} spool", "{0} spools"], free: "{0} free", slot: "Slot {0}", empty: "Empty", progress: "Progress", ready: "Ready at", left: "{0} left", layer: "Layer {0}/{1}",
     idle: "Ready", prepare: "Preparing", running: "Printing", pause: "Paused", finish: "Finished", failed: "Failed", slicing: "Slicing", offline: "Off", unknown: "Unknown",
     storage: "Storage", in_ams: "in the AMS", no_slot: "Without a slot", buy: "To buy", way: "On the way", colors: ["{0} color", "{0} colors"], open: "Show in PixxelSpool", close: "Close",
+    e_need: "Needs “{0}” in PixxelSpool 1.4.0-beta.1 or newer (Options › Entities in Home Assistant).", e_off: "Switched off in PixxelSpool: “{0}” (Options › Entities in Home Assistant).",
+    e_storage: "Spools in storage (list)", e_shopping: "To buy", e_used: "Filament today", no_printer: "No printer found.", no_such: "Printer “{0}” not found.", occupied: "Occupied",
     no_spools: "No spools in storage yet.", missing: "No PixxelSpool found. Set up the PixxelSpool integration first.", gone: "PixxelSpool can't be reached right now.",
     untagged: "Spool not assigned", refill: "Refill", tomorrow: "tomorrow", now: "printing",
     title: "Title", only: "Printer", all: "All printers", show_printer: "Show the print status", show_ams: "Show the AMS", show_storage: "Show the storage", show_shopping: "Show what to buy",
@@ -48,6 +50,8 @@ const TEXT = {
     spools: ["{0} Rolle", "{0} Rollen"], free: "{0} frei", slot: "Platz {0}", empty: "Leer", progress: "Fortschritt", ready: "Fertig", left: "noch {0}", layer: "Schicht {0}/{1}",
     idle: "Bereit", prepare: "Bereitet vor", running: "Druckt", pause: "Pausiert", finish: "Fertig", failed: "Fehlgeschlagen", slicing: "Slicet", offline: "Aus", unknown: "Unbekannt",
     storage: "Lager", in_ams: "im AMS", no_slot: "Ohne Platz", buy: "Nachkaufen", way: "Unterwegs", colors: ["{0} Farbe", "{0} Farben"], open: "In PixxelSpool zeigen", close: "Schließen",
+    e_need: "Dafür muss in PixxelSpool (ab 1.4.0-beta.1) „{0}“ an sein (Optionen › Entitäten in Home Assistant).", e_off: "„{0}“ ist in PixxelSpool ausgeschaltet (Optionen › Entitäten in Home Assistant).",
+    e_storage: "Rollen im Lager (Liste)", e_shopping: "Nachkaufen", e_used: "Filament heute", no_printer: "Kein Drucker gefunden.", no_such: "Drucker „{0}“ nicht gefunden.", occupied: "Belegt",
     no_spools: "Noch keine Rollen im Lager.", missing: "PixxelSpool nicht gefunden. Richte zuerst die PixxelSpool-Integration ein.", gone: "PixxelSpool ist gerade nicht erreichbar.",
     untagged: "Rolle nicht zugeordnet", refill: "Refill", tomorrow: "morgen", now: "druckt",
     title: "Titel", only: "Drucker", all: "Alle Drucker", show_printer: "Druckstatus zeigen", show_ams: "AMS zeigen", show_storage: "Lager zeigen", show_shopping: "Einkauf zeigen",
@@ -61,6 +65,8 @@ const TEXT = {
     spools: ["{0} bobina", "{0} bobinas"], free: "{0} libres", slot: "Lugar {0}", empty: "Vacío", progress: "Progreso", ready: "Termina", left: "quedan {0}", layer: "Capa {0}/{1}",
     idle: "Lista", prepare: "Preparando", running: "Imprimiendo", pause: "En pausa", finish: "Terminada", failed: "Fallida", slicing: "Laminando", offline: "Apagada", unknown: "Desconocido",
     storage: "Almacén", in_ams: "en el AMS", no_slot: "Sin lugar", buy: "Por comprar", way: "En camino", colors: ["{0} color", "{0} colores"], open: "Ver en PixxelSpool", close: "Cerrar",
+    e_need: "Necesita «{0}» en PixxelSpool 1.4.0-beta.1 o posterior (Opciones › Entidades en Home Assistant).", e_off: "«{0}» está desactivado en PixxelSpool (Opciones › Entidades en Home Assistant).",
+    e_storage: "Bobinas en el almacén (lista)", e_shopping: "Por comprar", e_used: "Filamento hoy", no_printer: "No se encontró ninguna impresora.", no_such: "No se encontró la impresora «{0}».", occupied: "Ocupado",
     no_spools: "Aún no hay bobinas en el almacén.", missing: "No se encuentra PixxelSpool. Configura primero la integración PixxelSpool.", gone: "Ahora no se puede acceder a PixxelSpool.",
     untagged: "Bobina sin asignar", refill: "Recarga", tomorrow: "mañana", now: "imprime",
     title: "Título", only: "Impresora", all: "Todas las impresoras", show_printer: "Mostrar el estado", show_ams: "Mostrar el AMS", show_storage: "Mostrar el almacén", show_shopping: "Mostrar las compras",
@@ -74,6 +80,8 @@ const TEXT = {
     spools: ["{0} bobine", "{0} bobines"], free: "{0} libres", slot: "Place {0}", empty: "Vide", progress: "Progression", ready: "Fin", left: "encore {0}", layer: "Couche {0}/{1}",
     idle: "Prête", prepare: "Préparation", running: "Imprime", pause: "En pause", finish: "Terminée", failed: "Échouée", slicing: "Découpe", offline: "Éteinte", unknown: "Inconnu",
     storage: "Stock", in_ams: "dans l'AMS", no_slot: "Sans place", buy: "À racheter", way: "En route", colors: ["{0} couleur", "{0} couleurs"], open: "Voir dans PixxelSpool", close: "Fermer",
+    e_need: "Nécessite « {0} » dans PixxelSpool 1.4.0-beta.1 ou plus récent (Options › Entités dans Home Assistant).", e_off: "« {0} » est désactivé dans PixxelSpool (Options › Entités dans Home Assistant).",
+    e_storage: "Bobines en stock (liste)", e_shopping: "À racheter", e_used: "Filament aujourd'hui", no_printer: "Aucune imprimante trouvée.", no_such: "Imprimante « {0} » introuvable.", occupied: "Occupé",
     no_spools: "Pas encore de bobines en stock.", missing: "PixxelSpool introuvable. Configure d'abord l'intégration PixxelSpool.", gone: "PixxelSpool n'est pas joignable pour le moment.",
     untagged: "Bobine non attribuée", refill: "Recharge", tomorrow: "demain", now: "imprime",
     title: "Titre", only: "Imprimante", all: "Toutes les imprimantes", show_printer: "Afficher l'état", show_ams: "Afficher l'AMS", show_storage: "Afficher le stock", show_shopping: "Afficher les achats",
@@ -87,6 +95,8 @@ const TEXT = {
     spools: ["{0} spoel", "{0} spoelen"], free: "{0} vrij", slot: "Plek {0}", empty: "Leeg", progress: "Voortgang", ready: "Klaar", left: "nog {0}", layer: "Laag {0}/{1}",
     idle: "Gereed", prepare: "Bereidt voor", running: "Print", pause: "Gepauzeerd", finish: "Klaar", failed: "Mislukt", slicing: "Slicet", offline: "Uit", unknown: "Onbekend",
     storage: "Opslag", in_ams: "in de AMS", no_slot: "Zonder plek", buy: "Bij te kopen", way: "Onderweg", colors: ["{0} kleur", "{0} kleuren"], open: "Tonen in PixxelSpool", close: "Sluiten",
+    e_need: "Hiervoor moet in PixxelSpool (vanaf 1.4.0-beta.1) ‘{0}’ aanstaan (Opties › Entiteiten in Home Assistant).", e_off: "‘{0}’ staat uit in PixxelSpool (Opties › Entiteiten in Home Assistant).",
+    e_storage: "Spoelen in de opslag (lijst)", e_shopping: "Bij te kopen", e_used: "Filament vandaag", no_printer: "Geen printer gevonden.", no_such: "Printer ‘{0}’ niet gevonden.", occupied: "Bezet",
     no_spools: "Nog geen spoelen in de opslag.", missing: "PixxelSpool niet gevonden. Stel eerst de PixxelSpool-integratie in.", gone: "PixxelSpool is nu niet bereikbaar.",
     untagged: "Spoel niet toegewezen", refill: "Navulling", tomorrow: "morgen", now: "print",
     title: "Titel", only: "Printer", all: "Alle printers", show_printer: "Printstatus tonen", show_ams: "AMS tonen", show_storage: "Opslag tonen", show_shopping: "Inkoop tonen",
@@ -152,16 +162,17 @@ function collect(h, c) {
   const st = (e) => (e ? h.states[e.entity_id] : null), hub = (key) => st(ours.find((e) => e.translation_key === key));
   const printers = new Map();
   for (const e of ours) {
-    if (!["state", "progress", "remaining", "ams_slot", "external_spool", "next_print", "start_next"].includes(e.translation_key) || !e.device_id) continue;
+    if (!["state", "progress", "remaining", "ams_slot", "ams_ht", "external_spool", "next_print", "start_next"].includes(e.translation_key) || !e.device_id) continue;
     const d = h.devices?.[e.device_id], p = printers.get(e.device_id) || { id: e.device_id, name: d?.name_by_user || d?.name || "", units: new Map() };
     printers.set(e.device_id, p);
-    if (e.translation_key === "ams_slot" || e.translation_key === "external_spool") {
+    if (["ams_slot", "ams_ht", "external_spool"].includes(e.translation_key)) {
       const s = st(e), ams = e.translation_key === "ams_slot";
       // "AMS 1 · Slot 2" from the sensor; a slot that is not available has only its id, maybe with _2 at the end
-      const m = ams && (/^AMS (\S+) · Slot (\d+)$/.exec(s.attributes.slot || "") || /_ams_([^_]+)_slot_(\d+)(?:_\d+)?$/.exec(e.entity_id)), unit = m ? `AMS ${m[1].toUpperCase()}` : "";
-      const name = m ? null : s.attributes.friendly_name;
+      const m = ams && (/^AMS (\S+) · Slot (\d+)$/.exec(s.attributes.slot || "") || /_ams_([^_]+)_slot_(\d+)(?:_\d+)?$/.exec(e.entity_id)), ht = e.translation_key === "ams_ht" && (/^AMS HT (\d+)$/.exec(s.attributes.slot || "") || /_ams_ht_(\d+)(?:_\d+)?$/.exec(e.entity_id));      // a unit with one slot
+      const unit = m ? `AMS ${m[1].toUpperCase()}` : ht ? `AMS HT ${ht[1]}` : "";
+      const name = m || ht ? null : s.attributes.friendly_name;
       if (!p.units.has(unit)) p.units.set(unit, []);
-      p.units.get(unit).push({ id: e.entity_id, n: m ? Number(m[2]) : p.units.get(unit).length + 1, name, s });
+      p.units.get(unit).push({ id: e.entity_id, n: m ? Number(m[2]) : ht ? 1 : p.units.get(unit).length + 1, name, s });
     } else p[e.translation_key] = st(e);      // also next_print and the button start_next (only with advanced control)
   }
   const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
@@ -338,9 +349,11 @@ class PixxelSpoolCard extends HTMLElement {
     if (!d.any) parts.push(`<div class="box msg">${esc(t("missing"))}</div>`);
     else if (d.spools?.state === "unavailable" || (!d.spools && d.printers.length && d.printers.every((p) => p.state?.state === "unavailable"))) parts.push(`<div class="box msg">${esc(t("gone"))}</div>`);
     else {
+      const none = PER_PRINTER.some((x) => this._shows(x)) && !d.printers.length && (this._c.printer || this._kind.name) ? (this._c.printer ? t("no_such", [].concat(this._c.printer).join(", ")) : t("no_printer")) : "";
+      if (none) parts.push(`<div class="box msg">${esc(none)}</div>`);
       if (this._shows("mini")) for (const p of d.printers) parts.push(this._pill(p, t));
       if (this._shows("printer") || this._shows("ams")) for (const p of d.printers) parts.push(this._printer(p, t));
-      if (this._shows("next")) parts.push(this._nexts(t));
+      if (this._shows("next") && !none) parts.push(this._nexts(t));
       if (this._shows("find")) parts.push(this._find(t));
       if (this._shows("storage")) parts.push(this._storage(t));
       if (this._shows("low")) parts.push(this._low(t));
@@ -349,7 +362,7 @@ class PixxelSpoolCard extends HTMLElement {
     }
     // while somebody types, the search field stays as it is: only what it finds is drawn again
     const fi = root.querySelector(".fi");
-    if (fi && this.shadowRoot.activeElement === fi && d.any && d.storage) { this._fresh = null; return this._found(); }
+    if (fi && this.shadowRoot.activeElement === fi && d.any && Array.isArray(d.storage?.attributes?.spools)) { this._fresh = null; return this._found(); }
     root.innerHTML = parts.join("");
     this._edge(left);
     if (foc) root.querySelector(`[data-k="${CSS_ESC(foc)}"]`)?.focus({ preventScroll: true });
@@ -360,6 +373,12 @@ class PixxelSpoolCard extends HTMLElement {
   _edge(left = this.shadowRoot.querySelector(".seg")?.scrollLeft) {
     const seg = this.shadowRoot.querySelector(".seg");
     if (seg) { const more = () => seg.classList.toggle("more", seg.scrollLeft < seg.scrollWidth - seg.clientWidth - 2); seg.scrollLeft = left || 0; more(); requestAnimationFrame(more); seg.onscroll = more; }
+  }
+
+  /** An entity this card needs is not there: switched off in PixxelSpool, or an older PixxelSpool without it. */
+  _needs(t, key) {
+    const s = this._d[key]; if (s?.state === "unavailable") return `<div class="box msg">${esc(t("gone"))}</div>`;
+    return s || !this._kind.name ? "" : `<div class="box msg">${esc(t(key === "storage" ? "e_need" : "e_off", t("e_" + key)))}</div>`;
   }
 
   _sum(t, n, free) {
@@ -373,7 +392,7 @@ class PixxelSpoolCard extends HTMLElement {
     const s = p.state?.state || "unknown", a = p.state?.attributes || {}, off = s === "offline" || s === "unavailable", busy = BUSY.has(s), pct = num(p.progress?.state), min = num(p.remaining?.state), k = "p:" + p.id;
     const ams = this._shows("ams") || this._shows("mini"), units = off || !ams ? [] : p.units.filter((u) => u.slots.some((x) => x.s.state !== "unavailable")), slots = units.flatMap((u) => u.slots), open = this._open === k && (units.length || busy);
     const line = [t(off ? "offline" : s), busy && pct != null ? `${Math.round(pct)} %` : "", busy && min ? t("until", this._clock(min, t)) : ""].filter(Boolean).join(" · ");
-    const dots = slots.length <= 8 ? balls(slots.map((x) => (NONE.has(x.s.state) ? "" : esc(paint(x.s.attributes).bg))), busy ? slots.findIndex((x) => x.s.attributes.active) : -1) : "", can = units.length || busy, el = can ? "button" : "div";
+    const dots = slots.length <= 8 ? balls(slots.map((x) => (NONE.has(x.s.state) ? "" : esc(paint(x.s.state === "occupied" ? null : x.s.attributes).bg))), busy ? slots.findIndex((x) => x.s.attributes.active) : -1) : "", can = units.length || busy, el = can ? "button" : "div";
     return `<div class="pl${busy ? " go" : ""}"><${el} class="pill" ${can ? `type="button" data-k="${esc(k)}" aria-expanded="${!!open}"` : ""} style="--p:${busy ? Math.max(0, Math.min(100, pct || 0)) : 0}%"><span class="fill"></span><span class="ci">${icon("printer")}</span><span class="n"><b>${esc(p.name)}</b><span class="q">${esc(line)}</span></span>${dots}</${el}>${
       open ? `<div class="more${this._fresh === "open" ? " fresh" : ""}">${busy && a.job ? `<span class="job" title="${esc(a.job)}">${esc(fileName(a.job))}${a.layers ? ` · ${esc(t("layer", Math.round(a.layer || 0), Math.round(a.layers)))}` : ""}</span>` : ""}${this._units(units, t, busy)}</div>` : ""}</div>`;
   }
@@ -382,13 +401,12 @@ class PixxelSpoolCard extends HTMLElement {
   _nexts(t) {
     const d = this._d, link = (text, cls = "soft") => (d.url ? `<a class="go-btn ${cls}" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(text)}</a>` : `<div class="later">${esc(text)}</div>`);
     if (!d.printers.some((p) => p.next_print)) return `<div class="box"><div class="msg">${esc(t("need_adv"))}</div>${link(t("in_app"))}</div>`;
-    const queue = d.queue?.attributes?.prints || [];
     return d.printers.filter((p) => p.next_print).map((p) => {
       const x = p.next_print, a = x.attributes, s = p.state?.state || "unknown", busy = BUSY.has(s), off = s === "offline" || s === "unavailable", min = num(p.remaining?.state), cls = s === "running" || s === "finish" ? "go" : s === "pause" ? "warn" : s === "failed" ? "bad" : "";
       const top = `<div class="prow">${icon("printer")}<span class="n"><b>${esc(p.name)}</b></span><span class="state ${cls}">${esc(t(off ? "offline" : s))}</span></div>`;
       if (NONE.has(x.state)) return `<div class="box nx">${top}<div class="q">${esc(t("queue_none"))}</div></div>`;
       const facts = [a.plate ? t("plate", a.plate) : "", num(a.grams) ? kg(this._h, num(a.grams)) : "", num(a.minutes) ? span(num(a.minutes)) : ""].filter(Boolean).join(" · "), can = p.start_next && p.start_next.state !== "unavailable";
-      const st = this._start?.id === p.id ? this._start : null, rest = queue.filter((q) => q.printer === p.name).slice(1).map((q) => fileName(q.name));
+      const st = this._start?.id === p.id ? this._start : null, rest = (a.after || []).map(fileName);
       const act = st?.on ? `<button type="button" class="go-btn" disabled>${esc(t("sending"))}</button>` : busy ? `<div class="q wait">${esc(min ? t("when_done_at", this._clock(min, t)) : t("when_done"))}</div>` : a.held ? link(t("held")) : off ? "" : !can ? link(t("in_app"))
         : this._sure === p.id ? `<button type="button" class="go-btn sure" data-k="n:${esc(p.id)}">${esc(t("sure"))}</button>` : `<button type="button" class="go-btn" data-k="n:${esc(p.id)}">${icon("play")}${esc(t("start"))}</button>`;
       return `<div class="box nx">${top}<div class="up"><span class="n"><b>${esc(x.state)}</b><span class="q">${esc(facts)}</span></span>${balls((a.colors || []).map(hex).filter(Boolean).slice(0, 6))}</div>${act}${st?.error ? `<div class="err">${esc(st.error)}</div>` : ""}${
@@ -406,7 +424,7 @@ class PixxelSpoolCard extends HTMLElement {
   }
 
   _find(t) {
-    if (!Array.isArray(this._d.storage?.attributes?.spools)) return `<div class="box msg">${esc(t("no_spools"))}</div>`;
+    if (!Array.isArray(this._d.storage?.attributes?.spools)) return this._needs(t, "storage");
     const there = new Set(this._d.storage.attributes.spools.flatMap(huesOf));
     const dots = HUES.filter((x) => there.has(x));
     return `<div class="box"><label class="sr">${icon("search")}<input class="fi" type="search" data-k="f" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(this._q || "")}" placeholder="${esc(t("search"))}" aria-label="${esc(t("search"))}"><button type="button" class="cl" data-k="fx" aria-label="${esc(t("close"))}"${this._q ? "" : " hidden"}>${icon("x")}</button></label>
@@ -449,9 +467,10 @@ class PixxelSpoolCard extends HTMLElement {
     const at = num(this._c.below) ?? LOW;
     return (this._d.storage?.attributes?.spools || []).filter((x) => num(x.remaining_pct) != null && x.remaining_pct <= at).sort((a, b) => (a.remaining_g ?? a.remaining_pct * 10) - (b.remaining_g ?? b.remaining_pct * 10));
   }
-  _low(t) { const xs = this._lows(); return `<div class="box${xs.length ? "" : " msg"}">${xs.length ? this._rows(xs, t, 12) : esc(t("none_low"))}</div>`; }
+  _low(t) { const xs = this._lows(); return this._needs(t, "storage") || `<div class="box${xs.length ? "" : " msg"}">${xs.length ? this._rows(xs, t, 12) : esc(t("none_low"))}</div>`; }
 
   _usage(t) {
+    const none = this._needs(t, "used"); if (none) return none;
     const d = this._d, a = d.used?.attributes || {}, l = this._h.locale?.language || "en", cur = a.currency || { EUR: "€", USD: "$", GBP: "£" }[d.cost?.attributes?.unit_of_measurement] || d.cost?.attributes?.unit_of_measurement || "";
     const fix = (v, k) => Number(v).toLocaleString(l, { minimumFractionDigits: k, maximumFractionDigits: k }), money = (v) => (v == null ? "–" : /^[$£]$/.test(cur) ? cur + fix(v, 2) : `${fix(v, 2)} ${cur}`.trim()), power = (v) => (v == null ? "–" : `${fix(v, v < 10 ? 2 : 1)} kWh`);
     const days = Array.isArray(a.days) && a.days.length ? a.days : null, now = { prints: num(a.prints) || 0, grams: num(d.used?.state) || 0, cost: num(d.cost?.state) };
@@ -497,7 +516,7 @@ class PixxelSpoolCard extends HTMLElement {
 
   _slot(x, t, busy) {
     const a = x.s.attributes, on = busy && a.active, k = "s:" + x.id;
-    if (NONE.has(x.s.state)) return `<div class="slot none"><span class="k">${x.n}</span><span class="m">${esc(t("empty"))}</span></div>`;
+    if (NONE.has(x.s.state) || x.s.state === "occupied") return `<div class="slot none"><span class="k">${x.n}</span><span class="m">${esc(t(x.s.state === "occupied" ? "occupied" : "empty"))}</span></div>`;
     const p = paint(a), pct = num(a.remaining_pct), line = a.line || a.material || "", name = a.color_name || (a.spool_id ? x.s.state : "");
     return `<button type="button" class="slot${on ? " on" : ""}${p.many ? " many" : ""}" data-k="${esc(k)}" style="${style(a)};--sh:${p.fg === "#fff" ? "rgba(0,0,0,.7)" : "rgba(255,255,255,.7)"}" aria-label="${esc([t("slot", x.n), line, name, on ? t("now") : ""].filter(Boolean).join(", "))}">
       <span class="k">${x.n}</span>${pct != null ? `<span class="pc">${Math.round(pct)} %</span>` : ""}<span class="m">${esc(line)}</span>${name ? `<span class="c" lang="${lang(this._h)}">${esc(name)}</span>` : ""}${pct != null ? `<span class="lv"><i style="width:${Math.min(100, pct)}%"></i></span>` : ""}</button>`;
@@ -505,7 +524,7 @@ class PixxelSpoolCard extends HTMLElement {
 
   _storage(t, hits) {
     const s = this._d.storage, all = s?.attributes?.spools;
-    if (!Array.isArray(all)) return "";
+    if (!Array.isArray(all)) return this._needs(t, "storage");
     if (!all.length) return `<div class="box msg">${esc(t("no_spools"))}</div>`;
     const by = new Map(); for (const x of all) if (x.storage_slot) (by.get(x.storage_slot) || by.set(x.storage_slot, []).get(x.storage_slot)).push(x);
     const given = Array.isArray(s.attributes.shelves) ? s.attributes.shelves : [], tabs = [];
@@ -546,7 +565,7 @@ class PixxelSpoolCard extends HTMLElement {
   }
 
   _shopping(t) {
-    const all = this._d.shopping?.attributes?.colors; if (!Array.isArray(all) || !all.length) return this._kind.name ? `<div class="box msg">${esc(t("nothing"))}</div>` : "";
+    const all = this._d.shopping?.attributes?.colors; if (!Array.isArray(all) || !all.length) return this._needs(t, "shopping") || (this._kind.name ? `<div class="box msg">${esc(t("nothing"))}</div>` : "");
     // a color can be there for two reasons (below the minimum and noted): once; what is ordered needs no buying
     const way = all.filter((x) => x.why === "ordered"), had = new Set(way.map((x) => x.name)), buy = all.filter((x) => x.why !== "ordered" && !had.has(x.name) && had.add(x.name));
     const qty = way.reduce((a, x) => a + (x.qty || 1), 0), sets = [["buy", "list", buy, t("colors", buy.length)], ["way", "truck", way, t("spools", qty)]].filter((x) => x[2].length);
@@ -571,7 +590,7 @@ class PixxelSpoolCard extends HTMLElement {
     this._sel = this._sel === k ? null : k; this._draw("sel");
   }
 }
-const CSS_ESC = (s) => (window.CSS?.escape ? CSS.escape(s) : s.replace(/["\\]/g, "\\$&"));
+const CSS_ESC = (s) => (window.CSS?.escape ? window.CSS.escape(s) : s.replace(/["\\]/g, "\\$&"));
 
 /** The visual editor: Home Assistant's own form. */
 class PixxelSpoolCardEditor extends HTMLElement {
@@ -594,11 +613,11 @@ class PixxelSpoolCardEditor extends HTMLElement {
       this.append(this._f);
     }
     this._f.hass = this._h;
-    const sig = lang(this._h) + names.join("|") + shelves.join("|");
+    const sig = lang(this._h) + names.join("|") + shelves.join("|") + !!this._c.printer;
     if (this._sig !== sig) {
       this._sig = sig;
       this._f.schema = [{ name: "title", selector: { text: {} } },
-        ...(names.length > 1 && parts.some((x) => PER_PRINTER.includes(x)) ? [{ name: "printer", selector: { select: { mode: "dropdown", options: [opt("", t("all")), ...names.map((x) => opt(x, x))] } } }] : []),
+        ...((names.length > 1 || this._c.printer) && parts.some((x) => PER_PRINTER.includes(x)) ? [{ name: "printer", selector: { select: { mode: "dropdown", options: [opt("", t("all")), ...names.map((x) => opt(x, x))] } } }] : []),
         ...(shelves.length > 1 ? [{ name: "shelf", selector: { select: { mode: "dropdown", options: [opt("", t("shelves")), ...shelves.map((x) => opt(x, x))] } } }] : []),
         ...(parts.includes("low") ? [{ name: "below", selector: { number: { min: 1, max: 50, step: 1, mode: "slider", unit_of_measurement: "%" } } }] : []),
         { type: "grid", name: "", schema: ["title", ...(parts.length < 2 ? [] : parts)].map((p) => ({ name: `show_${p}`, selector: { boolean: {} } })) },
