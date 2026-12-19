@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 – Cards for your dashboard
 
 - **Cards for your dashboard:** printers with progress, AMS slots in the color of their spool, your storage as a shelf of
   colors, what to buy and what is on the way. All on one card or each on its own: *Add card* → **PixxelSpool**, with a
