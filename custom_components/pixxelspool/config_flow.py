@@ -1,7 +1,8 @@
-"""Set up PixxelSpool: its address, and the pairing code from its options (PixxelSpool › Options › PixxelSpool → Home Assistant)."""
+"""Set up PixxelSpool: its address, and the pairing code from its options (PixxelSpool › Options › Devices and connections › Home Assistant › In Home Assistant)."""
 from __future__ import annotations
 
 import logging
+import re
 from typing import Any
 
 import voluptuous as vol
@@ -39,7 +40,7 @@ class PixxelSpoolConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
-            url = user_input[CONF_URL].strip().rstrip("/")
+            url = re.split(r"[?#]", user_input[CONF_URL].strip())[0].rstrip("/")      # copied from the browser: without #… and ?…
             if "://" not in url:
                 url = "http://" + url
             await self.async_set_unique_id(url.lower())
@@ -51,7 +52,9 @@ class PixxelSpoolConfigFlow(ConfigFlow, domain=DOMAIN):
                 return self.async_create_entry(title="PixxelSpool", data={CONF_URL: url, CONF_KEY: key})
         schema = vol.Schema({vol.Required(CONF_URL, default=(user_input or {}).get(CONF_URL, "http://homeassistant.local:8000")): str,
                              vol.Required(CONF_CODE): str})
-        return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
+        return self.async_show_form(step_id="user", data_schema=schema, errors=errors,
+                                    description_placeholders={"example_ha": "http://homeassistant.local:8000",
+                                                              "example_ip": "http://192.168.1.20:8000"})
 
     async def async_step_reauth(self, entry_data: dict[str, Any]) -> ConfigFlowResult:
         return await self.async_step_reauth_confirm()

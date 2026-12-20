@@ -3,32 +3,32 @@
     "step": {
       "user": {
         "title": "PixxelSpool",
-        "description": "Verbindet PixxelSpool mit Home Assistant. PixxelSpool muss dafür schon laufen: als Home-Assistant-App, mit Docker, auf einem Raspberry Pi oder auf einem Windows-PC oder Mac (dort nur, solange der Rechner an ist).\n\nSo koppelst du: Öffne in PixxelSpool Optionen › PixxelSpool → Home Assistant und tippe auf „Home Assistant koppeln“. Trag hier die Adresse von PixxelSpool und den angezeigten Code ein.\n\nGut zu wissen: Drucke starten („Nächsten Druck starten“), die Druckwarteschlange sowie Pause, Fortsetzen, Stopp, Referenzfahrt, Bett und Geschwindigkeit gibt es erst mit eingeschalteter erweiterter Steuerung in PixxelSpool (Optionen › Drucker). Alles andere geht auch ohne. Welche Entitäten Home Assistant bekommt, wählst du in PixxelSpool: Optionen › PixxelSpool → Home Assistant › Entitäten. Was du dort ausschaltest, verschwindet aus Home Assistant.",
+        "description": "Verbindet PixxelSpool mit Home Assistant. PixxelSpool muss dafür schon laufen: als Home-Assistant-App, mit Docker, auf einem Raspberry Pi oder auf einem Windows-PC oder Mac (dort nur, solange der Rechner an ist).\n\nSo koppelst du: Öffne in PixxelSpool Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant und tippe auf „Home Assistant koppeln“. Trag hier die Adresse von PixxelSpool und den angezeigten Code ein.\n\nGut zu wissen: Drucke starten („Nächsten Druck starten“), die Druckwarteschlange sowie Pause, Fortsetzen, Stopp, Referenzfahrt, Bett und Geschwindigkeit gibt es erst mit eingeschalteter erweiterter Steuerung in PixxelSpool (Optionen › Erweiterte Steuerung). Alles andere geht auch ohne. Welche Entitäten Home Assistant bekommt, wählst du in PixxelSpool: Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant › Entitäten. Was du dort ausschaltest, verschwindet aus Home Assistant.",
         "data": {
           "url": "Adresse",
           "code": "Kopplungscode"
         },
         "data_description": {
-          "url": "Wo PixxelSpool läuft, z. B. http://homeassistant.local:8000 oder http://192.168.1.20:8000",
-          "code": "Die 6 Ziffern aus PixxelSpool (Optionen › PixxelSpool → Home Assistant › Koppeln). Sie gelten 10 Minuten."
+          "url": "Wo PixxelSpool läuft, z. B. {example_ha} oder {example_ip}",
+          "code": "Die 6 Ziffern aus PixxelSpool (Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant › Koppeln). Sie gelten 10 Minuten."
         }
       },
       "reauth_confirm": {
         "title": "PixxelSpool",
-        "description": "PixxelSpool neu koppeln: Öffne in PixxelSpool Optionen › PixxelSpool → Home Assistant, tippe auf „Home Assistant koppeln“ und gib den Code hier ein.",
+        "description": "PixxelSpool neu koppeln: Öffne in PixxelSpool Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant, tippe auf „Home Assistant koppeln“ und gib den Code hier ein.",
         "data": {
           "code": "Kopplungscode"
         },
         "data_description": {
-          "code": "Die 6 Ziffern aus PixxelSpool (Optionen › PixxelSpool → Home Assistant › Koppeln). Sie gelten 10 Minuten."
+          "code": "Die 6 Ziffern aus PixxelSpool (Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant › Koppeln). Sie gelten 10 Minuten."
         }
       }
     },
     "error": {
       "cannot_connect": "PixxelSpool ist unter dieser Adresse nicht erreichbar. Läuft der PixxelSpool-Server?",
       "invalid_code": "Der Code ist falsch oder nicht mehr gültig. Erzeuge in PixxelSpool einen neuen.",
-      "too_old": "Dieses PixxelSpool ist zu alt zum Koppeln. Bitte aktualisiere PixxelSpool.",
-      "too_many_links": "PixxelSpool ist mit zu vielen Home-Assistant-Installationen gekoppelt. Entkopple in PixxelSpool eine alte (Optionen › PixxelSpool → Home Assistant) und versuch es noch mal."
+      "too_old": "Unter dieser Adresse antwortet kein PixxelSpool, das sich koppeln lässt. Prüf die Adresse oder aktualisiere PixxelSpool.",
+      "too_many_links": "PixxelSpool ist mit zu vielen Home-Assistant-Installationen gekoppelt. Entkopple in PixxelSpool eine alte (Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant) und versuch es noch mal."
     },
     "abort": {
       "already_configured": "Dieses PixxelSpool ist schon eingerichtet.",
@@ -82,6 +82,15 @@
           },
           "ready": {
             "name": "Startbereit"
+          },
+          "colors": {
+            "name": "Farben"
+          },
+          "held": {
+            "name": "Farben zuordnen"
+          },
+          "after": {
+            "name": "Danach"
           }
         }
       },
@@ -106,6 +115,18 @@
           },
           "without_tag": {
             "name": "Ohne Etikett"
+          }
+        }
+      },
+      "storage": {
+        "name": "Rollen im Lager",
+        "unit_of_measurement": "Rollen",
+        "state_attributes": {
+          "spools": {
+            "name": "Rollen"
+          },
+          "shelves": {
+            "name": "Regale"
           }
         }
       },
@@ -135,6 +156,12 @@
         "state_attributes": {
           "prints": {
             "name": "Drucke"
+          },
+          "days": {
+            "name": "Tage"
+          },
+          "currency": {
+            "name": "Währung"
           }
         }
       },
@@ -145,10 +172,24 @@
         "name": "Aktuelle Rolle"
       },
       "ams_slot": {
-        "name": "AMS {ams} Platz {slot}"
+        "name": "AMS {ams} Platz {slot}",
+        "state": {
+          "empty": "Leer",
+          "occupied": "Belegt"
+        }
+      },
+      "ams_ht": {
+        "name": "AMS HT {n}",
+        "state": {
+          "empty": "Leer",
+          "occupied": "Belegt"
+        }
       },
       "external_spool": {
-        "name": "Externe Rolle{n}"
+        "name": "Externe Rolle{n}",
+        "state": {
+          "empty": "Leer"
+        }
       }
     },
     "button": {

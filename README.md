@@ -23,25 +23,78 @@ Always, also without advanced control in PixxelSpool:
 - **Each printer:** its light
 - **Events** for automations: print finished, print failed, not enough filament, spool almost empty, spool empty, below the minimum stock
 
-Only with advanced control on in PixxelSpool (Options › Printer), else these entities are not created:
+Only with advanced control on in PixxelSpool (Options › Advanced control), else these entities are not created:
 
 - **The print queue**, and for each printer the next print from it and *Ready for the next print*, plus the event *next print waits*
 - **Each printer:** a button **Start next print**. Pressing it says the build plate is empty: put it on a wireless button or into an automation.
 - **Each printer:** pause, resume, stop, home, move the bed, print speed
 
-Which entities are created you choose in PixxelSpool: Options › PixxelSpool → Home Assistant › Entities. What you switch off there disappears from Home Assistant.
+Which entities are created you choose in PixxelSpool: Options › Devices and connections › Home Assistant › In Home Assistant › Entities. What you switch off there disappears from Home Assistant.
 
 Entity ids are always English (`sensor.pixxelspool_h2c_progress`); the names follow the language of your Home Assistant.
 
 Changes come at once: the integration listens to PixxelSpool's live channel and asks every 30 seconds as well.
 
+## Dashboard cards
+
+The integration brings its own cards. There is nothing to install or set up:
+
+1. Open a dashboard, tap the pencil and choose *Add card*.
+2. Search for **PixxelSpool**. Every card shows a preview with your own spools.
+3. Tap the one you like and save.
+
+| Card | Shows |
+| --- | --- |
+| **PixxelSpool** | Everything on one card |
+| **PixxelSpool: Printers & AMS** | What is printing, when it is ready, and every AMS slot in the color of its spool |
+| **PixxelSpool: Storage** | Your shelf, slot by slot: tap a color to see what is left and where it lies |
+| **PixxelSpool: Shopping** | The colors to buy and the ones on the way |
+| **PixxelSpool: Mini** | One line per printer, for a phone or a wall panel: tap it for the AMS |
+| **PixxelSpool: Next print** | What comes next in the print queue, with the button *Plate is empty, start* |
+| **PixxelSpool: Find a spool** | Type or tap a color and its slot lights up on the shelf |
+| **PixxelSpool: Nearly empty** | The spools that run out soon, with what is left |
+| **PixxelSpool: Usage** | Filament, cost and electricity of the last 7 days |
+
+*Next print* needs advanced control in PixxelSpool. Starting takes two taps, so nobody starts a print by accident.
+
+In the editor of a card you can pick one printer or one shelf, hide parts and choose the look: PixxelSpool, the colors of your
+Home Assistant theme, or *Bubble style*, which goes with dashboards made with Bubble Card and takes over the colors and corners
+you set for it (own code, not connected with the Bubble Card project). In YAML:
+
+```yaml
+type: custom:pixxelspool-card   # or pixxelspool-printer-card, -storage-card, -shopping-card,
+                                # -mini-card, -next-card, -find-card, -low-card, -usage-card
+title: Workshop          # instead of PixxelSpool
+printer: H2C             # only this printer
+shelf: Left              # only this shelf
+show_title: true
+show_printer: true       # also show_ams, show_storage, show_shopping
+below: 15                # pixxelspool-low-card: from how many percent on
+style: pixxelspool       # or bubble, theme
+```
+
+The storage and the last 7 days need PixxelSpool 1.4.0-beta.1 or newer. The idea and the first version of the cards come from
+[@mohoel](https://github.com/mohoel), thank you!
+
+### The storage in templates
+
+`sensor.pixxelspool_storage` counts the spools and lists them in its attribute `spools`, each with `name`, `line`, `brand`,
+`material`, `color_name`, `color`, `bambu_no`, `remaining_pct`, `remaining_g`, `storage_slot`, `cabinet`, `location` (`storage`,
+`overflow`, `ams` or `none`) and `spool_id`. The list is not kept in the history, only the number.
+
+```jinja
+{{ state_attr("sensor.pixxelspool_storage", "spools") | selectattr("material", "eq", "PETG") | map(attribute="name") | join(", ") }}
+```
+
 ## Install
 
-1. In HACS: ⋮ › Custom repositories › add this repository as *Integration*.
-2. Install **PixxelSpool** and restart Home Assistant.
-3. In PixxelSpool: Options › PixxelSpool → Home Assistant › **Pair Home Assistant**. A 6-digit code appears (valid for 10 minutes).
-4. Settings › Devices & services › Add integration › **PixxelSpool**, enter the address of your PixxelSpool server
+1. In PixxelSpool: Options › Devices and connections › Home Assistant › In Home Assistant › **Pair Home Assistant**. A 6-digit code appears (valid for 10 minutes).
+2. In Home Assistant: Settings › Marketplace › **Add from link**: `https://github.com/pixxelhoff/pixxelspool-hacs`
+3. Install **PixxelSpool** there. Its setup opens by itself: enter the address of your PixxelSpool server
    (e.g. `http://homeassistant.local:8000` for the app) and the code.
+
+Home Assistant before 2026.11 has no Marketplace yet: add this repository in HACS as a custom repository
+(*Integration*), install it, restart Home Assistant and add **PixxelSpool** under Settings › Devices & services.
 
 Home Assistant gets its own key in exchange for the code. Your app password never goes into Home Assistant, and
 PixxelSpool lists the paired Home Assistant installations: unpair one there and its key stops working at once.

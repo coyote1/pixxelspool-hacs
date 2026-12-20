@@ -30,7 +30,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, 
             + [SlotSensor(coordinator, pid, s["key"], s.get("name"), s.get("external")) for s in p.get("slots") or [] if s.get("key")]
 
     def make(data):
-        return [QueueCount(coordinator), Spools(coordinator), FreeSlots(coordinator), Shopping(coordinator),
+        return [QueueCount(coordinator), Spools(coordinator)] + ([Storage(coordinator)] if "storage" in data else []) + [FreeSlots(coordinator), Shopping(coordinator),
                 UsedToday(coordinator), CostToday(coordinator)] + each_printer(data, printer)
 
     entry.async_on_unload(sync_platform(coordinator, add, make))
@@ -55,7 +55,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, 
 def spool_attrs(sp: dict | None) -> dict:
     sp = sp or {}
     return {"color": sp.get("hex"), "line": sp.get("line"), "color_name": sp.get("color_name"), "remaining_g": sp.get("remain_g"),
-            "remaining_pct": sp.get("remain_pct"), "storage_slot": sp.get("slot"), "spool_id": sp.get("id"), "bambu_no": sp.get("bambu_no")}
+            "remaining_pct": sp.get("remain_pct"), "storage_slot": sp.get("slot"), "spool_id": sp.get("id"), "bambu_no": sp.get("bambu_no"),
+            **({"colors": sp["colors"]} if sp.get("colors") else {})}
 
 
 # ------------------------------------------------------------ PixxelSpool
@@ -103,6 +104,28 @@ class Spools(HubSensor):
         return {"in_ams": s.get("in_ams"), "overflow": s.get("overflow"), "without_tag": s.get("unscanned")}
 
 
+class Storage(HubSensor):
+    """Every spool in storage as a list, with the shelves it lies in: for the dashboard card and templates. Too long for
+    the recorder (16 KB per state, a spool has about 300 bytes), so only the number goes into the history.
+    Not there with a PixxelSpool that does not send it yet (idea and first version: mohoel)."""
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _unrecorded_attributes = frozenset({"spools", "shelves"})
+
+    def __init__(self, coordinator):
+        super().__init__(coordinator, "storage")
+
+    @property
+    def native_value(self):
+        return len(self.d.get("storage") or [])
+
+    @property
+    def extra_state_attributes(self):
+        return {"spools": [{"name": s.get("name"), **spool_attrs(s), "brand": s.get("brand"), "material": s.get("material"),
+                            "cabinet": s.get("cabinet"), "location": s.get("location"), **({"refill": True} if s.get("refill") else {})}
+                           for s in self.d.get("storage") or []],
+                "shelves": self.d.get("shelves") or []}
+
+
 class FreeSlots(HubSensor):
     _attr_state_class = SensorStateClass.MEASUREMENT
 
@@ -128,7 +151,8 @@ class Shopping(HubSensor):
 
     @property
     def native_value(self):
-        return len(self.d.get("shopping") or [])
+        # what is on the way already is not to buy any more (the card still needs it in "colors")
+        return len({x.get("product") or x.get("name") for x in self.d.get("shopping") or [] if x.get("why") != "ordered"})
 
     @property
     def extra_state_attributes(self):
@@ -141,6 +165,7 @@ class UsedToday(HubSensor):
     _attr_device_class = SensorDeviceClass.WEIGHT
     _attr_native_unit_of_measurement = UnitOfMass.GRAMS
     _attr_state_class = SensorStateClass.TOTAL
+    _unrecorded_attributes = frozenset({"days", "currency"})
 
     def __init__(self, coordinator):
         super().__init__(coordinator, "used_today")
@@ -155,7 +180,8 @@ class UsedToday(HubSensor):
 
     @property
     def extra_state_attributes(self):
-        return {"prints": (self.d.get("today") or {}).get("prints")}
+        return {"prints": (self.d.get("today") or {}).get("prints"),
+                **({"days": self.d["days"], "currency": self.d.get("currency")} if self.d.get("days") else {})}
 
 
 class CostToday(HubSensor):
@@ -234,6 +260,7 @@ class PrinterRemaining(PrinterEntity, SensorEntity):
 class PrinterNext(PrinterEntity, SensorEntity):
     """The print of the queue that comes next on this printer (only with advanced control, as the queue)."""
     needs_advanced = True
+    _unrecorded_attributes = frozenset({"after"})
 
     def __init__(self, coordinator, pid):
         super().__init__(coordinator, pid, "next_print")
@@ -246,7 +273,11 @@ class PrinterNext(PrinterEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         e = (self.printer or {}).get("next") or {}
-        return {"plate": e.get("plate"), "grams": e.get("grams"), "minutes": e.get("minutes"), "ready": bool((self.printer or {}).get("ready"))}
+        # the rest of the queue on this printer: its own prints and those any free printer takes, as PixxelSpool plans them
+        after = [x.get("name") for x in (self.coordinator.data or {}).get("queue") or []
+                 if (x.get("printer_now") or x.get("printer")) == self.printer_id and x.get("id") != e.get("id")] if e else []
+        return {"plate": e.get("plate"), "grams": e.get("grams"), "minutes": e.get("minutes"), "ready": bool((self.printer or {}).get("ready")),
+                **({"colors": e["colors"]} if e.get("colors") else {}), **({"held": True} if e.get("held") else {}), "after": after}
 
 
 class CurrentSpool(PrinterEntity, SensorEntity):
@@ -279,10 +310,12 @@ class SlotSensor(PrinterEntity, SensorEntity):
         self.key = key
         self._attr_unique_id = f"{self._attr_unique_id}_{key}"
         self._attr_icon = "mdi:printer-3d-nozzle"
-        # PixxelSpool names them in English ("AMS 1 · Slot 2", "External spool 2"): translated here
+        # PixxelSpool names them in English ("AMS 1 · Slot 2", "AMS HT 1", "External spool 2"): translated here
         name = name or key
         if m := re.fullmatch(r"AMS (\S+) · Slot (\d+)", name):
             self._attr_translation_key, self._attr_translation_placeholders = "ams_slot", {"ams": m[1], "slot": m[2]}
+        elif m := re.fullmatch(r"AMS HT (\d+)", name):      # one slot each
+            self._attr_translation_key, self._attr_translation_placeholders = "ams_ht", {"n": m[1]}
         elif m := re.fullmatch(r"External spool( \d+)?", name):
             self._attr_translation_key, self._attr_translation_placeholders = "external_spool", {"n": m[1] or ""}
         else:
@@ -303,12 +336,12 @@ class SlotSensor(PrinterEntity, SensorEntity):
     @property
     def native_value(self):
         s = self._slot or {}
-        return (s.get("spool") or {}).get("name") or s.get("type") or "empty"
+        return (s.get("spool") or {}).get("name") or s.get("type") or ("occupied" if s.get("occupied") else "empty")
 
     @property
     def extra_state_attributes(self):
         s = self._slot or {}
-        return {**spool_attrs(s.get("spool")), "color": (s.get("spool") or {}).get("hex") or s.get("color"),
+        return {"slot": s.get("name"), **spool_attrs(s.get("spool")), "color": (s.get("spool") or {}).get("hex") or s.get("color"),
                 "material": s.get("type"), "active": s.get("active")}
 
 
