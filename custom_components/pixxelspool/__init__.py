@@ -11,6 +11,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_create_clientsession, async_get_clientsession
 
 from .api import PixxelSpoolApi
+from .card import async_add_card
 from .const import CONF_KEY, CONF_PASSWORD, CONF_URL, DOMAIN
 from .coordinator import PixxelSpoolCoordinator
 from .entity import hub_fields
@@ -21,6 +22,7 @@ type PixxelSpoolConfigEntry = ConfigEntry[PixxelSpoolCoordinator]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) -> bool:
+    await async_add_card(hass)      # before the first connection: a dashboard keeps its cards while PixxelSpool is off
     if entry.data.get(CONF_KEY):
         session = async_get_clientsession(hass)      # the key goes in a header: no cookies needed
     else:

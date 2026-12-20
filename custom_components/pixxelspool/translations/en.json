@@ -3,32 +3,32 @@
     "step": {
       "user": {
         "title": "PixxelSpool",
-        "description": "Connects PixxelSpool to Home Assistant. PixxelSpool has to be running already: as the Home Assistant app, with Docker, on a Raspberry Pi, or on a Windows PC or Mac (there only while the computer is on).\n\nTo pair: in PixxelSpool, open Options › PixxelSpool → Home Assistant and tap “Pair Home Assistant”. Enter PixxelSpool's address and the code it shows here.\n\nGood to know: starting prints (“Start next print”), the print queue and pause, resume, stop, home, bed and speed only come with advanced control on in PixxelSpool (Options › Printer). Everything else works without it. Which entities Home Assistant gets you choose in PixxelSpool: Options › PixxelSpool → Home Assistant › Entities. What you switch off there disappears from Home Assistant.",
+        "description": "Connects PixxelSpool to Home Assistant. PixxelSpool has to be running already: as the Home Assistant app, with Docker, on a Raspberry Pi, or on a Windows PC or Mac (there only while the computer is on).\n\nTo pair: in PixxelSpool, open Options › Devices and connections › Home Assistant › In Home Assistant and tap “Pair Home Assistant”. Enter PixxelSpool's address and the code it shows here.\n\nGood to know: starting prints (“Start next print”), the print queue and pause, resume, stop, home, bed and speed only come with advanced control on in PixxelSpool (Options › Advanced control). Everything else works without it. Which entities Home Assistant gets you choose in PixxelSpool: Options › Devices and connections › Home Assistant › In Home Assistant › Entities. What you switch off there disappears from Home Assistant.",
         "data": {
           "url": "Address",
           "code": "Pairing code"
         },
         "data_description": {
-          "url": "Where PixxelSpool runs, e.g. http://homeassistant.local:8000 or http://192.168.1.20:8000",
-          "code": "The 6 digits from PixxelSpool (Options › PixxelSpool → Home Assistant › Pair). They are valid for 10 minutes."
+          "url": "Where PixxelSpool runs, e.g. {example_ha} or {example_ip}",
+          "code": "The 6 digits from PixxelSpool (Options › Devices and connections › Home Assistant › In Home Assistant › Pair). They are valid for 10 minutes."
         }
       },
       "reauth_confirm": {
         "title": "PixxelSpool",
-        "description": "Pair PixxelSpool again: in PixxelSpool open Options › PixxelSpool → Home Assistant, tap “Pair Home Assistant” and enter the code here.",
+        "description": "Pair PixxelSpool again: in PixxelSpool open Options › Devices and connections › Home Assistant › In Home Assistant, tap “Pair Home Assistant” and enter the code here.",
         "data": {
           "code": "Pairing code"
         },
         "data_description": {
-          "code": "The 6 digits from PixxelSpool (Options › PixxelSpool → Home Assistant › Pair). They are valid for 10 minutes."
+          "code": "The 6 digits from PixxelSpool (Options › Devices and connections › Home Assistant › In Home Assistant › Pair). They are valid for 10 minutes."
         }
       }
     },
     "error": {
       "cannot_connect": "PixxelSpool cannot be reached at this address. Is the PixxelSpool server running?",
       "invalid_code": "The code is wrong or no longer valid. Make a new one in PixxelSpool.",
-      "too_old": "This PixxelSpool is too old for pairing. Please update PixxelSpool.",
-      "too_many_links": "PixxelSpool is paired with too many Home Assistant installations. Unpair an old one in PixxelSpool (Options › PixxelSpool → Home Assistant) and try again."
+      "too_old": "No PixxelSpool that can be paired answers at this address. Check the address or update PixxelSpool.",
+      "too_many_links": "PixxelSpool is paired with too many Home Assistant installations. Unpair an old one in PixxelSpool (Options › Devices and connections › Home Assistant › In Home Assistant) and try again."
     },
     "abort": {
       "already_configured": "This PixxelSpool is set up already.",
@@ -82,6 +82,15 @@
           },
           "ready": {
             "name": "Ready to start"
+          },
+          "colors": {
+            "name": "Colors"
+          },
+          "held": {
+            "name": "Colors to assign"
+          },
+          "after": {
+            "name": "After that"
           }
         }
       },
@@ -106,6 +115,18 @@
           },
           "without_tag": {
             "name": "Without tag"
+          }
+        }
+      },
+      "storage": {
+        "name": "Spools in storage",
+        "unit_of_measurement": "spools",
+        "state_attributes": {
+          "spools": {
+            "name": "Spools"
+          },
+          "shelves": {
+            "name": "Shelves"
           }
         }
       },
@@ -135,6 +156,12 @@
         "state_attributes": {
           "prints": {
             "name": "Prints"
+          },
+          "days": {
+            "name": "Days"
+          },
+          "currency": {
+            "name": "Currency"
           }
         }
       },
@@ -145,10 +172,24 @@
         "name": "Current spool"
       },
       "ams_slot": {
-        "name": "AMS {ams} slot {slot}"
+        "name": "AMS {ams} slot {slot}",
+        "state": {
+          "empty": "Empty",
+          "occupied": "Occupied"
+        }
+      },
+      "ams_ht": {
+        "name": "AMS HT {n}",
+        "state": {
+          "empty": "Empty",
+          "occupied": "Occupied"
+        }
       },
       "external_spool": {
-        "name": "External spool{n}"
+        "name": "External spool{n}",
+        "state": {
+          "empty": "Empty"
+        }
       }
     },
     "button": {
