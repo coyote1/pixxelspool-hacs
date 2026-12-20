@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 – A sensor for each spool
+
+- **A sensor for each spool:** what is left in grams, with color, material, brand, its place in your storage and the printer and AMS slot
+  it is in. For automations and cards of your own. Off at first, as a full storage quickly makes a hundred of them: switch it on in
+  PixxelSpool under Options › Devices and connections › Home Assistant › In Home Assistant › Entities, *One sensor for each spool*.
+  A spool that is used up disappears from Home Assistant by itself. Needs PixxelSpool 1.4.1 or newer.
+
 ## 0.5.1 – Spools in the AMS
 
 - **Fixed:** on the storage card, spools in the AMS whose slot was given free no longer count as *Without a slot*. They have a tab of

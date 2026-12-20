@@ -86,6 +86,16 @@ The storage and the last 7 days need PixxelSpool 1.4.0-beta.1 or newer. The idea
 {{ state_attr("sensor.pixxelspool_storage", "spools") | selectattr("material", "eq", "PETG") | map(attribute="name") | join(", ") }}
 ```
 
+### A sensor for each spool
+
+Off at first, because a full storage quickly makes a hundred of them. Switch on *One sensor for each spool* in PixxelSpool
+(Options › Devices and connections › Home Assistant › In Home Assistant › Entities), from PixxelSpool 1.4.1 on. They get a device of
+their own, *PixxelSpool Spools*.
+
+`sensor.pixxelspool_spool_12` is the spool with the number 12 in PixxelSpool. Its state is what is left in grams, its attributes are
+`color`, `colors`, `color_name`, `line`, `material`, `brand`, `bambu_no`, `remaining_pct`, `storage_slot`, `cabinet`, `location`, `printer`,
+`ams_slot`, `refill` and `spool_id`. When a spool is used up, its sensor disappears from Home Assistant.
+
 ## Install
 
 1. In PixxelSpool: Options › Devices and connections › Home Assistant › In Home Assistant › **Pair Home Assistant**. A 6-digit code appears (valid for 10 minutes).

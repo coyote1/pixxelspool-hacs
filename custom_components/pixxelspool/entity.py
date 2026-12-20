@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from homeassistant.const import MAJOR_VERSION, MINOR_VERSION
+from homeassistant.core import callback
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import slugify
@@ -46,6 +48,68 @@ def hub_fields(coordinator: PixxelSpoolCoordinator) -> dict:
 
 def hub_device(coordinator: PixxelSpoolCoordinator) -> DeviceInfo:
     return DeviceInfo(**hub_fields(coordinator))
+
+
+def spools_device(coordinator: PixxelSpoolCoordinator) -> tuple[str, str]:
+    """The device the sensors of the single spools belong to: a hundred of them would bury PixxelSpool's own entities."""
+    return DOMAIN, f"{coordinator.config_entry.entry_id}_spools"
+
+
+class SpoolEntity(CoordinatorEntity[PixxelSpoolCoordinator]):
+    """An entity of one spool, by its number in PixxelSpool. It lives as long as the spool is not used up."""
+    _attr_has_entity_name = True
+
+    def __init__(self, coordinator: PixxelSpoolCoordinator, spool: dict) -> None:
+        super().__init__(coordinator)
+        entry_id = coordinator.config_entry.entry_id
+        self.spool_id = spool["id"]
+        self.spool = spool
+        self._attr_unique_id = f"{spool_prefix(coordinator)}{self.spool_id}"
+        want_id(self, "spool", str(self.spool_id))
+        via = {"via_device_id": coordinator.hub_id} if VIA_ID else {"via_device": (DOMAIN, entry_id)}
+        self._attr_device_info = DeviceInfo(identifiers={spools_device(coordinator)}, translation_key="spools",
+                                            manufacturer="pixxelhoff", model="PixxelSpool", **via)
+
+    def wanted(self, data: dict) -> bool:
+        return True         # each_spool() only gives the ones that are
+
+    @property
+    def name(self) -> str:
+        """With the number, as PixxelSpool shows it: several spools of one color have the same name."""
+        return f"{self.spool.get('name') or ''} #{self.spool_id}".strip()
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        self.spool = next((s for s in each_spool(self.coordinator.data or {}) if s["id"] == self.spool_id), self.spool)
+        super()._handle_coordinator_update()
+
+
+def spool_prefix(coordinator: PixxelSpoolCoordinator) -> str:
+    return f"{coordinator.config_entry.entry_id}_spool_"
+
+
+def each_spool(data: dict) -> list:
+    """The spools that get a sensor: none unless switched on in PixxelSpool (Options › Entities in Home Assistant)."""
+    return [s for s in data.get("storage") or [] if s.get("id") is not None] if "each_spool" in (data.get("extra") or []) else []
+
+
+def forget_spools(coordinator: PixxelSpoolCoordinator) -> None:
+    """Remove the sensors of spools that are used up or deleted, all of them with their device once the switch is off.
+    Goes by the registry, so it also finds what changed while Home Assistant was not running. Has to run before
+    sync_platform: a spool that comes back then gets a new sensor."""
+    from homeassistant.helpers import entity_registry as er
+    data = coordinator.data or {}
+    if "storage" not in data:       # an older PixxelSpool, e.g. after going back: says nothing about the spools
+        return
+    reg, prefix = er.async_get(coordinator.hass), spool_prefix(coordinator)
+    here = {f"{prefix}{s['id']}" for s in each_spool(data)}
+    for ent in er.async_entries_for_config_entry(reg, coordinator.config_entry.entry_id):
+        if ent.unique_id.startswith(prefix) and ent.unique_id not in here:
+            reg.async_remove(ent.entity_id)
+    if not here:
+        devices = dr.async_get(coordinator.hass)
+        if dev := devices.async_get_device(identifiers={spools_device(coordinator)}):
+            devices.async_remove_device(dev.id)
 
 
 class PixxelSpoolEntity(Switchable, CoordinatorEntity[PixxelSpoolCoordinator]):

@@ -13,7 +13,7 @@ import re
 
 from homeassistant.util import slugify
 
-from .entity import PixxelSpoolEntity, PrinterEntity, each_printer, sync_platform, want_id
+from .entity import PixxelSpoolEntity, PrinterEntity, SpoolEntity, each_printer, each_spool, forget_spools, sync_platform, want_id
 
 STATES = ["idle", "prepare", "running", "pause", "finish", "failed", "slicing", "offline", "unknown"]
 # PixxelSpool keeps the currency as the symbol people know (Options): Home Assistant wants the ISO 4217 code
@@ -30,8 +30,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, 
 
     def make(data):
         return [QueueCount(coordinator), Spools(coordinator)] + ([Storage(coordinator)] if "storage" in data else []) + [FreeSlots(coordinator), Shopping(coordinator),
-                UsedToday(coordinator), CostToday(coordinator)] + each_printer(data, printer)
+                UsedToday(coordinator), CostToday(coordinator)] + each_printer(data, printer) + [SpoolLeft(coordinator, s) for s in each_spool(data)]
 
+    forget_spools(coordinator)
+    entry.async_on_unload(coordinator.async_add_listener(lambda: forget_spools(coordinator)))
     entry.async_on_unload(sync_platform(coordinator, add, make))
 
 
@@ -190,6 +192,27 @@ class CostToday(HubSensor):
     @property
     def native_value(self):
         return (self.d.get("today") or {}).get("cost")
+
+
+# ------------------------------------------------------------ spools
+class SpoolLeft(SpoolEntity, SensorEntity):
+    """What is left on one spool. No state class: long-term statistics would stay behind when the spool is used up."""
+    _attr_device_class = SensorDeviceClass.WEIGHT
+    _attr_native_unit_of_measurement = UnitOfMass.GRAMS
+    _attr_suggested_display_precision = 0
+    _attr_translation_key = "spool_left"
+
+    @property
+    def native_value(self):
+        return self.spool.get("remain_g")
+
+    @property
+    def extra_state_attributes(self):
+        s = self.spool
+        attrs = spool_attrs(s)
+        attrs.pop("remaining_g")       # the state
+        return {**attrs, "material": s.get("material"), "brand": s.get("brand"), "cabinet": s.get("cabinet"),
+                "location": s.get("location"), "printer": s.get("printer"), "ams_slot": s.get("tray"), "refill": bool(s.get("refill"))}
 
 
 # ------------------------------------------------------------ printers

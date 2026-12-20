@@ -35,6 +35,11 @@
       "reauth_successful": "Neu gekoppelt."
     }
   },
+  "device": {
+    "spools": {
+      "name": "PixxelSpool Rollen"
+    }
+  },
   "entity": {
     "sensor": {
       "state": {
@@ -189,6 +194,55 @@
         "name": "Externe Rolle{n}",
         "state": {
           "empty": "Leer"
+        }
+      },
+      "spool_left": {
+        "state_attributes": {
+          "color": {
+            "name": "Farbe"
+          },
+          "colors": {
+            "name": "Farben"
+          },
+          "color_name": {
+            "name": "Farbname"
+          },
+          "line": {
+            "name": "Linie"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "brand": {
+            "name": "Hersteller"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Lagerplatz"
+          },
+          "cabinet": {
+            "name": "Lager"
+          },
+          "location": {
+            "name": "Ort"
+          },
+          "printer": {
+            "name": "Drucker"
+          },
+          "ams_slot": {
+            "name": "AMS-Platz"
+          },
+          "refill": {
+            "name": "Refill"
+          },
+          "spool_id": {
+            "name": "Rollennummer"
+          },
+          "bambu_no": {
+            "name": "Bambu-Lab-Nummer"
+          }
         }
       }
     },

@@ -35,6 +35,11 @@
       "reauth_successful": "Paired again."
     }
   },
+  "device": {
+    "spools": {
+      "name": "PixxelSpool Spools"
+    }
+  },
   "entity": {
     "sensor": {
       "state": {
@@ -189,6 +194,55 @@
         "name": "External spool{n}",
         "state": {
           "empty": "Empty"
+        }
+      },
+      "spool_left": {
+        "state_attributes": {
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colors"
+          },
+          "color_name": {
+            "name": "Color name"
+          },
+          "line": {
+            "name": "Line"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "brand": {
+            "name": "Brand"
+          },
+          "remaining_pct": {
+            "name": "Remaining (%)"
+          },
+          "storage_slot": {
+            "name": "Storage slot"
+          },
+          "cabinet": {
+            "name": "Storage"
+          },
+          "location": {
+            "name": "Location"
+          },
+          "printer": {
+            "name": "Printer"
+          },
+          "ams_slot": {
+            "name": "AMS slot"
+          },
+          "refill": {
+            "name": "Refill"
+          },
+          "spool_id": {
+            "name": "Spool number"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab number"
+          }
         }
       }
     },

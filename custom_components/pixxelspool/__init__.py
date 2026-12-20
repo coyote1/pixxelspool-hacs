@@ -14,7 +14,7 @@ from .api import PixxelSpoolApi
 from .card import async_add_card
 from .const import CONF_KEY, CONF_PASSWORD, CONF_URL, DOMAIN
 from .coordinator import PixxelSpoolCoordinator
-from .entity import hub_fields
+from .entity import each_spool, hub_fields
 
 PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SWITCH, Platform.SELECT, Platform.EVENT]
 
@@ -74,6 +74,8 @@ async def async_remove_config_entry_device(hass: HomeAssistant, entry: PixxelSpo
     for domain, ident in device.identifiers:
         if domain != DOMAIN:
             continue
+        if ident == f"{prefix}spools" and each_spool(coordinator.data or {} if coordinator else {}):
+            return False        # it goes by itself once the sensors for each spool are switched off
         if ident == entry.entry_id or (ident.startswith(prefix) and ident[len(prefix):] in printers):
             return False
     return True
