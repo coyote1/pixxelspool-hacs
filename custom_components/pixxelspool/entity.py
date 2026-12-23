@@ -1,6 +1,8 @@
 """Shared parts of PixxelSpool's entities: one device for PixxelSpool, one for each printer."""
 from __future__ import annotations
 
+from yarl import URL
+
 from homeassistant.const import MAJOR_VERSION, MINOR_VERSION
 from homeassistant.core import callback
 from homeassistant.helpers import device_registry as dr
@@ -38,12 +40,18 @@ def want_id(entity, *parts: str) -> None:
     entity.coordinator.wanted[entity._attr_unique_id] = entity.entity_id
 
 
+def link(url: str) -> str:
+    """The address for a browser: 127.0.0.1 is right for Home Assistant only, on a phone or computer it is that device."""
+    u = URL(url)
+    return str(u.with_host("homeassistant.local")).rstrip("/") if u.host in ("127.0.0.1", "localhost", "::1") else url
+
+
 def hub_fields(coordinator: PixxelSpoolCoordinator) -> dict:
     """The PixxelSpool device, as keyword arguments (for the device registry and DeviceInfo alike)."""
     entry = coordinator.config_entry
     ver = (coordinator.data or {}).get("version")
     return {"identifiers": {(DOMAIN, entry.entry_id)}, "name": "PixxelSpool", "manufacturer": "pixxelhoff",
-            "model": "PixxelSpool", "configuration_url": entry.data["url"], **({"sw_version": str(ver)} if ver else {})}
+            "model": "PixxelSpool", "configuration_url": link(entry.data["url"]), **({"sw_version": str(ver)} if ver else {})}
 
 
 def hub_device(coordinator: PixxelSpoolCoordinator) -> DeviceInfo:

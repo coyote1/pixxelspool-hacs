@@ -10,6 +10,9 @@
   restarted, as `homeassistant.local` led to the wrong address for a while. The connection now takes the direct way on the same machine
   then, and new setups suggest it right away. Found by @mohoel, thank you!
 - **Change the address:** Settings › Devices & services › PixxelSpool › ⋮ › *Reconfigure*. The pairing and all entities stay.
+- **Planned prints:** a print that starts by itself at its time now shows as the next print, with the attribute `start_at` and the time on
+  the card. Before, the card said there was nothing in the queue. Needs PixxelSpool 1.4.2 or newer.
+- **Fixed:** a printer renamed in PixxelSpool gets its new name in Home Assistant right away.
 
 ## 0.5.1 – Spools in the AMS
 

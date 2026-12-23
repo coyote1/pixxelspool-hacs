@@ -264,7 +264,8 @@ class PrinterRemaining(PrinterEntity, SensorEntity):
 
 
 class PrinterNext(PrinterEntity, SensorEntity):
-    """The print of the queue that comes next on this printer (only with advanced control, as the queue)."""
+    """The print of the queue that comes next on this printer (only with advanced control, as the queue). Without one: the
+    next that starts by itself at its time (start_at)."""
     needs_advanced = True
     _unrecorded_attributes = frozenset({"after"})
 
@@ -272,18 +273,25 @@ class PrinterNext(PrinterEntity, SensorEntity):
         super().__init__(coordinator, pid, "next_print")
 
     @property
+    def _entry(self) -> dict | None:
+        timed = [x for x in (self.coordinator.data or {}).get("queue") or []
+                 if x.get("start_at") and (x.get("printer") or x.get("printer_now")) == self.printer_id]
+        return (self.printer or {}).get("next") or min(timed, key=lambda x: x["start_at"], default=None)
+
+    @property
     def native_value(self):
-        e = (self.printer or {}).get("next")
+        e = self._entry
         return (e.get("name") or "").removesuffix(".gcode.3mf") or None if e else None
 
     @property
     def extra_state_attributes(self):
-        e = (self.printer or {}).get("next") or {}
+        e = self._entry or {}
         # the rest of the queue on this printer: its own prints and those any free printer takes, as PixxelSpool plans them
         after = [x.get("name") for x in (self.coordinator.data or {}).get("queue") or []
-                 if (x.get("printer_now") or x.get("printer")) == self.printer_id and x.get("id") != e.get("id")] if e else []
+                 if (x.get("printer_now") or x.get("printer")) == self.printer_id and x.get("id") != e.get("id") and not x.get("start_at")] if e else []
         return {"plate": e.get("plate"), "grams": e.get("grams"), "minutes": e.get("minutes"), "ready": bool((self.printer or {}).get("ready")),
-                **({"colors": e["colors"]} if e.get("colors") else {}), **({"held": True} if e.get("held") else {}), "after": after}
+                **({"colors": e["colors"]} if e.get("colors") else {}), **({"held": True} if e.get("held") else {}),
+                **({"start_at": dt_util.utc_from_timestamp(e["start_at"]).isoformat()} if e.get("start_at") else {}), "after": after}
 
 
 class CurrentSpool(PrinterEntity, SensorEntity):
