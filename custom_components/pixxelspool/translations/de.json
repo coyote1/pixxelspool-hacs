@@ -22,17 +22,29 @@
         "data_description": {
           "code": "Die 6 Ziffern aus PixxelSpool (Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant › Koppeln). Sie gelten 10 Minuten."
         }
+      },
+      "reconfigure": {
+        "title": "PixxelSpool",
+        "description": "Die neue Adresse deines PixxelSpool. Die Kopplung und alle Entitäten bleiben, wie sie sind.",
+        "data": {
+          "url": "Adresse"
+        },
+        "data_description": {
+          "url": "{example_ha}, wenn PixxelSpool als App auf diesem Home Assistant läuft, sonst z. B. {example_ip}"
+        }
       }
     },
     "error": {
       "cannot_connect": "PixxelSpool ist unter dieser Adresse nicht erreichbar. Läuft der PixxelSpool-Server?",
       "invalid_code": "Der Code ist falsch oder nicht mehr gültig. Erzeuge in PixxelSpool einen neuen.",
       "too_old": "Unter dieser Adresse antwortet kein PixxelSpool, das sich koppeln lässt. Prüf die Adresse oder aktualisiere PixxelSpool.",
-      "too_many_links": "PixxelSpool ist mit zu vielen Home-Assistant-Installationen gekoppelt. Entkopple in PixxelSpool eine alte (Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant) und versuch es noch mal."
+      "too_many_links": "PixxelSpool ist mit zu vielen Home-Assistant-Installationen gekoppelt. Entkopple in PixxelSpool eine alte (Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant) und versuch es noch mal.",
+      "not_this_one": "Das PixxelSpool unter dieser Adresse kennt diese Kopplung nicht. Ein anderes PixxelSpool fügst du neu hinzu."
     },
     "abort": {
       "already_configured": "Dieses PixxelSpool ist schon eingerichtet.",
-      "reauth_successful": "Neu gekoppelt."
+      "reauth_successful": "Neu gekoppelt.",
+      "reconfigure_successful": "Adresse geändert."
     }
   },
   "device": {

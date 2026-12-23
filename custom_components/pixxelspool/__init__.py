@@ -10,7 +10,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_create_clientsession, async_get_clientsession
 
-from .api import PixxelSpoolApi
+from .api import PixxelSpoolApi, same_machine
 from .card import async_add_card
 from .const import CONF_KEY, CONF_PASSWORD, CONF_URL, DOMAIN
 from .coordinator import PixxelSpoolCoordinator
@@ -30,7 +30,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) 
         # also for an address like 192.168.x.x
         session = async_create_clientsession(hass, cookie_jar=CookieJar(unsafe=True))
         entry.async_on_unload(session.close)
-    api = PixxelSpoolApi(session, entry.data[CONF_URL], entry.data.get(CONF_PASSWORD, ""), entry.data.get(CONF_KEY, ""))
+    api = PixxelSpoolApi(session, entry.data[CONF_URL], entry.data.get(CONF_PASSWORD, ""), entry.data.get(CONF_KEY, ""),
+                         other=same_machine(entry.data[CONF_URL]) if "hassio" in hass.config.components else "")
     coordinator = PixxelSpoolCoordinator(hass, entry, api)
     await coordinator.async_config_entry_first_refresh()
     # the PixxelSpool device first: the printers' devices point to it

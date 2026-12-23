@@ -101,7 +101,8 @@ their own, *PixxelSpool Spools*.
 1. In PixxelSpool: Options › Devices and connections › Home Assistant › In Home Assistant › **Pair Home Assistant**. A 6-digit code appears (valid for 10 minutes).
 2. In Home Assistant: Settings › Marketplace › **Add from link**: `https://github.com/pixxelhoff/pixxelspool-hacs`
 3. Install **PixxelSpool** there. Its setup opens by itself: enter the address of your PixxelSpool server
-   (e.g. `http://homeassistant.local:8000` for the app) and the code.
+   (`http://127.0.0.1:8000` if it runs as an app on this Home Assistant, otherwise e.g. `http://192.168.1.20:8000`) and the code.
+   Its address has changed? Settings › Devices & services › PixxelSpool › ⋮ › *Reconfigure*.
 
 Home Assistant before 2026.11 has no Marketplace yet: add this repository in HACS as a custom repository
 (*Integration*), install it, restart Home Assistant and add **PixxelSpool** under Settings › Devices & services.
