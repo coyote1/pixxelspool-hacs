@@ -16,7 +16,8 @@ from .const import CONF_KEY, CONF_PASSWORD, CONF_URL, DOMAIN
 from .coordinator import PixxelSpoolCoordinator
 from .entity import each_spool, hub_fields
 
-PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SWITCH, Platform.SELECT, Platform.EVENT]
+PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SWITCH,
+             Platform.SELECT, Platform.EVENT, Platform.CAMERA, Platform.IMAGE]
 
 type PixxelSpoolConfigEntry = ConfigEntry[PixxelSpoolCoordinator]
 

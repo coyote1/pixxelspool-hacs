@@ -1,7 +1,13 @@
 # Changelog
 
-## 0.6.0 – A sensor for each spool
+## 0.6.0 – The camera and a sensor for each spool
 
+- **The camera of each printer** as an entity, live. It appears when the camera is switched on in PixxelSpool, and PixxelSpool connects to it
+  only while somebody looks. Needs PixxelSpool 1.4.2 or newer.
+- **The picture of the print** as an entity: the build plate of the running or last print, for cards, icons and messages. Needs PixxelSpool
+  1.4.2 or newer.
+- **Both on the dashboard cards:** while it prints, the printer shows its print instead of an icon. The new button opens the camera on the card,
+  a tap on the picture opens it large. *Always show the camera* is in the editor.
 - **A sensor for each spool:** what is left in grams, with color, material, brand, its place in your storage and the printer and AMS slot
   it is in. For automations and cards of your own. Off at first, as a full storage quickly makes a hundred of them: switch it on in
   PixxelSpool under Options › Devices and connections › Home Assistant › In Home Assistant › Entities, *One sensor for each spool*.

@@ -21,6 +21,7 @@ Always, also without advanced control in PixxelSpool:
 - **PixxelSpool:** spools, free storage slots, colors to buy again, filament used and its cost today
 - **Each printer:** status, progress, time left, the current spool, each AMS slot with its spool, *Not enough filament*
 - **Each printer:** its light
+- **Each printer:** its camera, live, when it is switched on in PixxelSpool (from 1.4.2 on), and the picture of the print: the build plate of the running or last one
 - **Events** for automations: print finished, print failed, not enough filament, spool almost empty, spool empty, below the minimum stock
 
 Only with advanced control on in PixxelSpool (Options › Advanced control), else these entities are not created:
@@ -57,6 +58,8 @@ The integration brings its own cards. There is nothing to install or set up:
 
 *Next print* needs advanced control in PixxelSpool. Starting takes two taps, so nobody starts a print by accident.
 
+The button with the camera opens the live picture on the card, a tap on it opens it large. *Always show the camera* keeps it open.
+
 In the editor of a card you can pick one printer or one shelf, hide parts and choose the look: PixxelSpool, the colors of your
 Home Assistant theme, or *Bubble style*, which goes with dashboards made with Bubble Card and takes over the colors and corners
 you set for it (own code, not connected with the Bubble Card project). In YAML:
@@ -69,12 +72,25 @@ printer: H2C             # only this printer
 shelf: Left              # only this shelf
 show_title: true
 show_printer: true       # also show_ams, show_storage, show_shopping
+show_camera: false       # true: the live picture is always open
 below: 15                # pixxelspool-low-card: from how many percent on
 style: pixxelspool       # or bubble, theme
 ```
 
 The storage and the last 7 days need PixxelSpool 1.4.0-beta.1 or newer. The idea and the first version of the cards come from
 [@mohoel](https://github.com/mohoel), thank you!
+
+### The picture of the print
+
+`image.pixxelspool_h2c_print_picture` changes with every print. As a tile, with the print as its icon:
+
+```yaml
+type: tile
+entity: image.pixxelspool_h2c_print_picture
+show_entity_picture: true
+```
+
+In a message to your phone it is the picture: `image: /api/image_proxy/image.pixxelspool_h2c_print_picture`.
 
 ### The storage in templates
 

@@ -26,7 +26,7 @@ const PER_PRINTER = ["printer", "mini", "next"];      // parts that show printer
 const tagOf = (kind) => (kind ? `pixxelspool-${kind}-card` : CARD);
 
 const TEXT = {
-  en: { mini: "Mini", d_mini: "One line per printer: progress, time and the colors in the AMS", next: "Next print", d_next: "What comes next in the print queue, and the button to start it", find: "Find a spool", d_find: "Type or tap a color and its slot lights up on the shelf", lows: "Nearly empty", d_low: "The spools that run out soon, with what is left", usage: "Usage", d_usage: "Filament, cost and electricity of the last 7 days",
+  en: { camera: "Camera", show_camera: "Always show the camera", no_cam: "No picture from the camera.", mini: "Mini", d_mini: "One line per printer: progress, time and the colors in the AMS", next: "Next print", d_next: "What comes next in the print queue, and the button to start it", find: "Find a spool", d_find: "Type or tap a color and its slot lights up on the shelf", lows: "Nearly empty", d_low: "The spools that run out soon, with what is left", usage: "Usage", d_usage: "Filament, cost and electricity of the last 7 days",
     bubble: "Bubble style", show_title: "Show the title", below: "Nearly empty from", until: "until {0}", plate: "Plate {0}", start: "Plate is empty, start", sure: "Really start?", sending: "Starting …", after: "Then: {0}", more: "{0} more", queue_none: "Nothing in the print queue", timed: "Starts by itself: {0}", when_done: "Its turn when the print is finished", when_done_at: "Its turn when the print is finished: {0}", held: "Assign the colors in PixxelSpool", in_app: "Open PixxelSpool", need_adv: "Needs “Advanced control” in PixxelSpool (Options).",
     search: "Color, number or material", hits: ["{0} match", "{0} matches"], no_hits: "Nothing found.", none_low: "All good, nothing is running low.", today: "Today", filament: "Filament", cost: "Cost", power: "Electricity", prints: ["{0} print", "{0} prints"], week: "7 days: {0}", no_days: "The last 7 days need PixxelSpool 1.4.0-beta.1 or newer.",
     h_white: "White", h_gray: "Gray", h_black: "Black", h_brown: "Brown beige", h_red: "Red", h_orange: "Orange", h_yellow: "Yellow gold", h_green: "Green", h_cyan: "Turquoise cyan", h_blue: "Blue", h_purple: "Purple violet", h_pink: "Pink magenta",
@@ -41,7 +41,7 @@ const TEXT = {
     untagged: "Spool not assigned", refill: "Refill", tomorrow: "tomorrow", now: "printing",
     title: "Title", only: "Printer", all: "All printers", show_printer: "Show the print status", show_ams: "Show the AMS", show_storage: "Show the storage", show_shopping: "Show what to buy",
     style: "Look", pixxelspool: "PixxelSpool", theme: "Home Assistant theme" },
-  de: { mini: "Mini", d_mini: "Eine Zeile je Drucker: Fortschritt, Uhrzeit und die Farben im AMS", next: "Nächster Druck", d_next: "Was in der Warteschlange als Nächstes dran ist, mit Knopf zum Starten", find: "Rolle finden", d_find: "Farbe eintippen oder antippen, und das Fach leuchtet im Regal auf", lows: "Fast leer", d_low: "Die Rollen, die bald ausgehen, mit Restgewicht", usage: "Verbrauch", d_usage: "Filament, Kosten und Strom der letzten 7 Tage",
+  de: { camera: "Kamera", show_camera: "Kamera immer zeigen", no_cam: "Kein Bild von der Kamera.", mini: "Mini", d_mini: "Eine Zeile je Drucker: Fortschritt, Uhrzeit und die Farben im AMS", next: "Nächster Druck", d_next: "Was in der Warteschlange als Nächstes dran ist, mit Knopf zum Starten", find: "Rolle finden", d_find: "Farbe eintippen oder antippen, und das Fach leuchtet im Regal auf", lows: "Fast leer", d_low: "Die Rollen, die bald ausgehen, mit Restgewicht", usage: "Verbrauch", d_usage: "Filament, Kosten und Strom der letzten 7 Tage",
     bubble: "Bubble-Stil", show_title: "Titel zeigen", below: "Fast leer ab", until: "bis {0}", plate: "Platte {0}", start: "Platte ist leer, starten", sure: "Wirklich starten?", sending: "Wird gestartet …", after: "Danach: {0}", more: "{0} weitere", queue_none: "Nichts in der Warteschlange", timed: "Startet von selbst: {0}", when_done: "Dran, wenn der Druck fertig ist", when_done_at: "Dran, wenn der Druck fertig ist: {0}", held: "Farben in PixxelSpool zuordnen", in_app: "PixxelSpool öffnen", need_adv: "Dafür muss in PixxelSpool „Erweiterte Steuerung“ an sein (Optionen).",
     search: "Farbe, Nummer oder Material", hits: ["{0} Treffer", "{0} Treffer"], no_hits: "Nichts gefunden.", none_low: "Alles im grünen Bereich.", today: "Heute", filament: "Filament", cost: "Kosten", power: "Strom", prints: ["{0} Druck", "{0} Drucke"], week: "7 Tage: {0}", no_days: "Die letzten 7 Tage gibt es ab PixxelSpool 1.4.0-beta.1.",
     h_white: "Weiß", h_gray: "Grau", h_black: "Schwarz", h_brown: "Braun Beige", h_red: "Rot", h_orange: "Orange", h_yellow: "Gelb Gold", h_green: "Grün", h_cyan: "Türkis Cyan", h_blue: "Blau", h_purple: "Lila Violett", h_pink: "Rosa Pink Magenta",
@@ -56,7 +56,7 @@ const TEXT = {
     untagged: "Rolle nicht zugeordnet", refill: "Refill", tomorrow: "morgen", now: "druckt",
     title: "Titel", only: "Drucker", all: "Alle Drucker", show_printer: "Druckstatus zeigen", show_ams: "AMS zeigen", show_storage: "Lager zeigen", show_shopping: "Einkauf zeigen",
     style: "Aussehen", pixxelspool: "PixxelSpool", theme: "Home-Assistant-Theme" },
-  es: { mini: "Mini", d_mini: "Una línea por impresora: progreso, hora y los colores del AMS", next: "Siguiente impresión", d_next: "Lo siguiente en la cola de impresión, con el botón para iniciarlo", find: "Buscar una bobina", d_find: "Escribe o toca un color y su hueco se ilumina en el estante", lows: "Casi vacías", d_low: "Las bobinas que se acaban pronto, con lo que queda", usage: "Consumo", d_usage: "Filamento, coste y electricidad de los últimos 7 días",
+  es: { camera: "Cámara", show_camera: "Mostrar siempre la cámara", no_cam: "No llega imagen de la cámara.", mini: "Mini", d_mini: "Una línea por impresora: progreso, hora y los colores del AMS", next: "Siguiente impresión", d_next: "Lo siguiente en la cola de impresión, con el botón para iniciarlo", find: "Buscar una bobina", d_find: "Escribe o toca un color y su hueco se ilumina en el estante", lows: "Casi vacías", d_low: "Las bobinas que se acaban pronto, con lo que queda", usage: "Consumo", d_usage: "Filamento, coste y electricidad de los últimos 7 días",
     bubble: "Estilo Bubble", show_title: "Mostrar el título", below: "Casi vacía desde", until: "hasta {0}", plate: "Placa {0}", start: "Placa vacía, iniciar", sure: "¿Iniciar de verdad?", sending: "Iniciando …", after: "Después: {0}", more: "{0} más", queue_none: "Nada en la cola de impresión", timed: "Empieza solo: {0}", when_done: "Le toca cuando termine la impresión", when_done_at: "Le toca cuando termine la impresión: {0}", held: "Asigna los colores en PixxelSpool", in_app: "Abrir PixxelSpool", need_adv: "Necesita el «Control avanzado» en PixxelSpool (Opciones).",
     search: "Color, número o material", hits: ["{0} resultado", "{0} resultados"], no_hits: "Nada encontrado.", none_low: "Todo bien, no se acaba ninguna.", today: "Hoy", filament: "Filamento", cost: "Coste", power: "Energía", prints: ["{0} impresión", "{0} impresiones"], week: "7 días: {0}", no_days: "Los últimos 7 días necesitan PixxelSpool 1.4.0-beta.1 o posterior.",
     h_white: "Blanco", h_gray: "Gris", h_black: "Negro", h_brown: "Marrón Beige", h_red: "Rojo", h_orange: "Naranja", h_yellow: "Amarillo Dorado", h_green: "Verde", h_cyan: "Turquesa Cian", h_blue: "Azul", h_purple: "Morado Violeta", h_pink: "Rosa Magenta",
@@ -71,7 +71,7 @@ const TEXT = {
     untagged: "Bobina sin asignar", refill: "Recarga", tomorrow: "mañana", now: "imprime",
     title: "Título", only: "Impresora", all: "Todas las impresoras", show_printer: "Mostrar el estado", show_ams: "Mostrar el AMS", show_storage: "Mostrar el almacén", show_shopping: "Mostrar las compras",
     style: "Aspecto", pixxelspool: "PixxelSpool", theme: "Tema de Home Assistant" },
-  fr: { mini: "Mini", d_mini: "Une ligne par imprimante : progression, heure et couleurs de l'AMS", next: "Impression suivante", d_next: "La suite de la file d'impression, avec le bouton pour la lancer", find: "Trouver une bobine", d_find: "Tape ou touche une couleur : son emplacement s'allume sur l'étagère", lows: "Presque vides", d_low: "Les bobines bientôt finies, avec ce qu'il reste", usage: "Consommation", d_usage: "Filament, coût et électricité des 7 derniers jours",
+  fr: { camera: "Caméra", show_camera: "Toujours afficher la caméra", no_cam: "Pas d’image de la caméra.", mini: "Mini", d_mini: "Une ligne par imprimante : progression, heure et couleurs de l'AMS", next: "Impression suivante", d_next: "La suite de la file d'impression, avec le bouton pour la lancer", find: "Trouver une bobine", d_find: "Tape ou touche une couleur : son emplacement s'allume sur l'étagère", lows: "Presque vides", d_low: "Les bobines bientôt finies, avec ce qu'il reste", usage: "Consommation", d_usage: "Filament, coût et électricité des 7 derniers jours",
     bubble: "Style Bubble", show_title: "Afficher le titre", below: "Presque vide dès", until: "jusqu'à {0}", plate: "Plateau {0}", start: "Plateau vide, lancer", sure: "Vraiment lancer ?", sending: "Lancement …", after: "Ensuite : {0}", more: "{0} de plus", queue_none: "Rien dans la file d'impression", timed: "Démarre tout seul : {0}", when_done: "À son tour quand l'impression est finie", when_done_at: "À son tour quand l'impression est finie : {0}", held: "Attribue les couleurs dans PixxelSpool", in_app: "Ouvrir PixxelSpool", need_adv: "Nécessite le « Contrôle avancé » dans PixxelSpool (Options).",
     search: "Couleur, numéro ou matière", hits: ["{0} résultat", "{0} résultats"], no_hits: "Rien trouvé.", none_low: "Tout va bien, rien ne manque.", today: "Aujourd'hui", filament: "Filament", cost: "Coût", power: "Courant", prints: ["{0} impression", "{0} impressions"], week: "7 jours : {0}", no_days: "Les 7 derniers jours nécessitent PixxelSpool 1.4.0-beta.1 ou plus récent.",
     h_white: "Blanc", h_gray: "Gris", h_black: "Noir", h_brown: "Marron Beige", h_red: "Rouge", h_orange: "Orange", h_yellow: "Jaune Or", h_green: "Vert", h_cyan: "Turquoise Cyan", h_blue: "Bleu", h_purple: "Violet", h_pink: "Rose Magenta",
@@ -86,7 +86,7 @@ const TEXT = {
     untagged: "Bobine non attribuée", refill: "Recharge", tomorrow: "demain", now: "imprime",
     title: "Titre", only: "Imprimante", all: "Toutes les imprimantes", show_printer: "Afficher l'état", show_ams: "Afficher l'AMS", show_storage: "Afficher le stock", show_shopping: "Afficher les achats",
     style: "Apparence", pixxelspool: "PixxelSpool", theme: "Thème de Home Assistant" },
-  nl: { mini: "Mini", d_mini: "Eén regel per printer: voortgang, tijd en de kleuren in de AMS", next: "Volgende print", d_next: "Wat er als volgende in de wachtrij staat, met de knop om te starten", find: "Spoel vinden", d_find: "Typ of tik op een kleur en de plek licht op in het rek", lows: "Bijna leeg", d_low: "De spoelen die bijna op zijn, met wat er over is", usage: "Verbruik", d_usage: "Filament, kosten en stroom van de laatste 7 dagen",
+  nl: { camera: "Camera", show_camera: "Camera altijd tonen", no_cam: "Geen beeld van de camera.", mini: "Mini", d_mini: "Eén regel per printer: voortgang, tijd en de kleuren in de AMS", next: "Volgende print", d_next: "Wat er als volgende in de wachtrij staat, met de knop om te starten", find: "Spoel vinden", d_find: "Typ of tik op een kleur en de plek licht op in het rek", lows: "Bijna leeg", d_low: "De spoelen die bijna op zijn, met wat er over is", usage: "Verbruik", d_usage: "Filament, kosten en stroom van de laatste 7 dagen",
     bubble: "Bubble-stijl", show_title: "Titel tonen", below: "Bijna leeg vanaf", until: "tot {0}", plate: "Plaat {0}", start: "Plaat is leeg, starten", sure: "Echt starten?", sending: "Wordt gestart …", after: "Daarna: {0}", more: "nog {0}", queue_none: "Niets in de wachtrij", timed: "Start vanzelf: {0}", when_done: "Aan de beurt als de print klaar is", when_done_at: "Aan de beurt als de print klaar is: {0}", held: "Wijs de kleuren toe in PixxelSpool", in_app: "PixxelSpool openen", need_adv: "Hiervoor moet in PixxelSpool ‘Geavanceerde bediening’ aanstaan (Opties).",
     search: "Kleur, nummer of materiaal", hits: ["{0} resultaat", "{0} resultaten"], no_hits: "Niets gevonden.", none_low: "Alles in orde, er raakt niets op.", today: "Vandaag", filament: "Filament", cost: "Kosten", power: "Stroom", prints: ["{0} print", "{0} prints"], week: "7 dagen: {0}", no_days: "De laatste 7 dagen vereisen PixxelSpool 1.4.0-beta.1 of nieuwer.",
     h_white: "Wit", h_gray: "Grijs", h_black: "Zwart", h_brown: "Bruin Beige", h_red: "Rood", h_orange: "Oranje", h_yellow: "Geel Goud", h_green: "Groen", h_cyan: "Turquoise Cyaan", h_blue: "Blauw", h_purple: "Paars Violet", h_pink: "Roze Magenta",
@@ -146,6 +146,7 @@ const SVG = {
   list: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
   truck: '<path d="M2.5 6.5h11v10h-11zM13.5 10h4l3.5 3.5v3h-7.5z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  camera: '<rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="m15.5 11 6-3.2v8.4l-6-3.2z"/>',
 };
 const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${SVG[k]}</svg>`;
 
@@ -162,7 +163,7 @@ function collect(h, c) {
   const st = (e) => (e ? h.states[e.entity_id] : null), hub = (key) => st(ours.find((e) => e.translation_key === key));
   const printers = new Map();
   for (const e of ours) {
-    if (!["state", "progress", "remaining", "ams_slot", "ams_ht", "external_spool", "next_print", "start_next"].includes(e.translation_key) || !e.device_id) continue;
+    if (!["state", "progress", "remaining", "ams_slot", "ams_ht", "external_spool", "next_print", "start_next", "camera", "print_picture"].includes(e.translation_key) || !e.device_id) continue;
     const d = h.devices?.[e.device_id], p = printers.get(e.device_id) || { id: e.device_id, name: d?.name_by_user || d?.name || "", units: new Map() };
     printers.set(e.device_id, p);
     if (["ams_slot", "ams_ht", "external_spool"].includes(e.translation_key)) {
@@ -220,6 +221,16 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 .prow { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .prow .ic { width: 24px; height: 24px; color: var(--quiet); }
 .prow .n { min-width: 0; flex: 1; } .prow b { display: block; font-size: 15px; line-height: 1.25; }
+.pic { width: 40px; height: 40px; flex: none; object-fit: contain; border-radius: 11px; background: var(--track); padding: 2px; }
+.pill .pic { width: 34px; height: 34px; border-radius: 50%; }
+.cbtn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 36px; height: 36px; margin: -4px 0; border-radius: 18px; background: var(--track); font-size: 13px; font-weight: 600; transition: background .2s, color .2s, transform .2s; }
+.cbtn .ic { width: 20px; height: 20px; color: inherit; } .cbtn span { padding-right: 4px; } .cbtn:has(span) { padding: 0 12px; margin: 0; } .cbtn:active { transform: scale(.94); } .cbtn.on { background: var(--accent); color: #fff; }
+.cl { display: flex; justify-content: flex-end; margin-top: 10px; }
+.cam { position: relative; display: block; width: 100%; margin-top: 10px; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #101011; }
+.cam img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cam::before { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border-radius: 50%; border: 2px solid rgba(255,255,255,.2); border-top-color: rgba(255,255,255,.8); animation: spin .9s linear infinite; }
+.cam .q { position: absolute; inset: 0; display: none; place-items: center; color: rgba(255,255,255,.7); font-size: 13px; padding: 0 16px; text-align: center; }
+.cam.no::before, .cam.no img { display: none; } .cam.no .q { display: grid; } @keyframes spin { to { transform: rotate(1turn); } }
 .job { display: block; font-size: 12.5px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .state { flex: none; align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--quiet); }
 .state.go { color: var(--good); } .state.warn { color: var(--warn); } .state.bad { color: var(--bad); }
@@ -317,14 +328,15 @@ class PixxelSpoolCard extends HTMLElement {
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" }).innerHTML = `<style>${CSS}</style><ha-card><div class="in"></div></ha-card>`;
       this.shadowRoot.addEventListener("click", (e) => this._click(e));
+      this.shadowRoot.addEventListener("error", (e) => { if (e.target.classList?.contains("pic")) e.target.outerHTML = icon("printer"); }, true);
       this.shadowRoot.addEventListener("input", (e) => { if (e.target.classList?.contains("fi")) { this._q = e.target.value; this._hue = null; this._sel = null; this._found(); } });
     }
     if (this._h) this._update();
   }
 
   set hass(h) { this._h = h; if (this._c) this._update(); }
-  connectedCallback() { if (this._d) requestAnimationFrame(() => this._edge()); this._tick = setInterval(() => { if (this._busy) { this._sig = null; this._update(); } }, 30000); }      // "Ready at" moves on
-  disconnectedCallback() { clearInterval(this._tick); clearTimeout(this._sureT); this._sure = null; }
+  connectedCallback() { if (this._d) requestAnimationFrame(() => { this._edge(); this._cams(); }); document.addEventListener("visibilitychange", this._eye ||= () => this._cams()); this._tick = setInterval(() => { if (this._busy) { this._sig = null; this._update(); } }, 30000); }      // "Ready at" moves on
+  disconnectedCallback() { clearInterval(this._tick); clearTimeout(this._sureT); this._sure = null; document.removeEventListener("visibilitychange", this._eye); this._cams(); }
   getCardSize() { return this.constructor.kind === "mini" ? 1 : 3 + (this._shows("storage") ? 6 : 0) + (this._shows("ams") ? 3 : 0); }
   getGridOptions() { return { columns: 12, min_columns: 6 }; }      // as high as its content
   get _kind() { return KINDS[this.constructor.kind]; }
@@ -334,7 +346,7 @@ class PixxelSpoolCard extends HTMLElement {
     const d = this._d = collect(this._h, this._c), dark = !!this._h.themes?.darkMode;
     this.toggleAttribute("data-dark", dark); this.dataset.style = LOOKS.includes(this._c.style) ? this._c.style : "pixxelspool";
     // Home Assistant gives a new object for every state that changed: only what this card shows makes it draw again
-    const seen = [d.storage, d.spools, d.free, d.shopping, d.queue, d.used, d.cost, ...d.printers.flatMap((p) => [p.next_print, p.start_next, p.state, p.progress, p.remaining, ...p.units.flatMap((u) => u.slots.map((s) => s.s))])];
+    const seen = [d.storage, d.spools, d.free, d.shopping, d.queue, d.used, d.cost, ...d.printers.flatMap((p) => [p.next_print, p.start_next, p.state, p.progress, p.remaining, p.camera, p.print_picture, ...p.units.flatMap((u) => u.slots.map((s) => s.s))])];
     const sig = lang(this._h) + d.printers.length + d.url;
     if (this._sig === sig && this._seen?.length === seen.length && seen.every((x, i) => x === this._seen[i])) return;
     this._sig = sig; this._seen = seen; this._draw();
@@ -365,7 +377,7 @@ class PixxelSpoolCard extends HTMLElement {
     const fi = root.querySelector(".fi");
     if (fi && this.shadowRoot.activeElement === fi && d.any && Array.isArray(d.storage?.attributes?.spools)) { this._fresh = null; return this._found(); }
     root.innerHTML = parts.join("");
-    this._edge(left);
+    this._edge(left); this._cams();
     if (foc) root.querySelector(`[data-k="${CSS_ESC(foc)}"]`)?.focus({ preventScroll: true });
     this._fresh = null;
   }
@@ -388,14 +400,45 @@ class PixxelSpoolCard extends HTMLElement {
     return x ? `<span class="sum">${x}</span>` : "";
   }
 
+  /** In front of the printer's name: the picture of the print while there is one, else the icon. */
+  _mark(p, busy) {
+    const s = p.print_picture, src = s?.attributes.entity_picture;
+    return busy && src && s.state !== "unavailable" ? `<img class="pic" src="${esc(src + (src.includes("?") ? "&" : "?") + "state=" + encodeURIComponent(s.state))}" alt="">` : icon("printer");
+  }
+
+  /** The moving picture of the camera, open by a tap (or always, show_camera). The <img> itself comes in _cams. */
+  _camOf(p) { return p.camera && p.camera.state !== "unavailable" ? p.camera.entity_id : null; }
+  _camOn(p) { return !!this._camOf(p) && (this._cam?.[p.id] ?? this._c.show_camera === true); }
+  _camera(p, t) { return this._camOn(p) ? `<button type="button" class="cam" data-k="v:${esc(this._camOf(p))}" data-cam="${esc(this._camOf(p))}" aria-label="${esc(`${t("camera")}, ${p.name}`)}"><span class="q">${esc(t("no_cam"))}</span></button>` : ""; }
+  _camBtn(p, t, text) { return this._camOf(p) ? `<button type="button" class="cbtn${this._camOn(p) ? " on" : ""}" data-k="c:${esc(p.id)}" aria-pressed="${this._camOn(p)}" aria-label="${esc(`${t("camera")}, ${p.name}`)}">${icon("camera")}${text ? `<span>${esc(t("camera"))}</span>` : ""}</button>` : ""; }
+
+  /** One <img> per open camera, kept while the card draws itself again, and let go as soon as nobody can see it. */
+  _cams() {
+    const all = this._live || (this._live = new Map()), boxes = this.isConnected && !document.hidden ? [...this.shadowRoot.querySelectorAll(".cam")] : [];
+    for (const [id, img] of all) if (!boxes.some((b) => b.dataset.cam === id)) { clearTimeout(img._t); img.onerror = null; img.src = "data:,"; img.remove(); all.delete(id); }
+    for (const b of boxes) {
+      const id = b.dataset.cam; let img = all.get(id);
+      if (!img) {
+        img = document.createElement("img"); img.alt = ""; all.set(id, img);
+        const go = () => { const tok = this._h.states[id]?.attributes.access_token; if (tok) img.src = `/api/camera_proxy_stream/${id}?token=${tok}&t=${Date.now()}`; img._t = setTimeout(late, 15000); };
+        const late = () => { if (!img.naturalWidth) img.parentElement?.classList.add("no"); };
+        img.onload = () => { const p = img.parentElement; if (p && img.naturalWidth) { p.classList.remove("no"); p.style.aspectRatio = img._r = `${img.naturalWidth} / ${img.naturalHeight}`; } };
+        img.onerror = () => { late(); clearTimeout(img._t); img._t = setTimeout(go, 5000); };
+        go();
+      }
+      if (img._r) b.style.aspectRatio = img._r;
+      if (img.parentElement !== b) b.append(img);
+    }
+  }
+
   /** One line per printer, filled as far as the print is: a tap shows the AMS. Also the printers in the Bubble style. */
   _pill(p, t) {
     const s = p.state?.state || "unknown", a = p.state?.attributes || {}, off = s === "offline" || s === "unavailable", busy = BUSY.has(s), pct = num(p.progress?.state), min = num(p.remaining?.state), k = "p:" + p.id;
-    const ams = this._shows("ams") || this._shows("mini"), units = off || !ams ? [] : p.units.filter((u) => u.slots.some((x) => x.s.state !== "unavailable")), slots = units.flatMap((u) => u.slots), open = this._open === k && (units.length || busy);
+    const ams = this._shows("ams") || this._shows("mini"), units = off || !ams ? [] : p.units.filter((u) => u.slots.some((x) => x.s.state !== "unavailable")), slots = units.flatMap((u) => u.slots), cam = this._camOf(p), open = this._open === k && (units.length || busy || cam);
     const line = [t(off ? "offline" : s), busy && pct != null ? `${Math.round(pct)} %` : "", busy && min ? t("until", this._clock(min, t)) : ""].filter(Boolean).join(" · ");
-    const dots = slots.length <= 8 ? balls(slots.map((x) => (NONE.has(x.s.state) ? "" : esc(paint(x.s.state === "occupied" ? null : x.s.attributes).bg))), busy ? slots.findIndex((x) => x.s.attributes.active) : -1) : "", can = units.length || busy, el = can ? "button" : "div";
-    return `<div class="pl${busy ? " go" : ""}"><${el} class="pill" ${can ? `type="button" data-k="${esc(k)}" aria-expanded="${!!open}"` : ""} style="--p:${busy ? Math.max(0, Math.min(100, pct || 0)) : 0}%"><span class="fill"></span><span class="ci">${icon("printer")}</span><span class="n"><b>${esc(p.name)}</b><span class="q">${esc(line)}</span></span>${dots}</${el}>${
-      open ? `<div class="more${this._fresh === "open" ? " fresh" : ""}">${busy && a.job ? `<span class="job" title="${esc(a.job)}">${esc(fileName(a.job))}${a.layers ? ` · ${esc(t("layer", Math.round(a.layer || 0), Math.round(a.layers)))}` : ""}</span>` : ""}${this._units(units, t, busy)}</div>` : ""}</div>`;
+    const dots = slots.length <= 8 ? balls(slots.map((x) => (NONE.has(x.s.state) ? "" : esc(paint(x.s.state === "occupied" ? null : x.s.attributes).bg))), busy ? slots.findIndex((x) => x.s.attributes.active) : -1) : "", can = units.length || busy || cam, el = can ? "button" : "div";
+    return `<div class="pl${busy ? " go" : ""}"><${el} class="pill" ${can ? `type="button" data-k="${esc(k)}" aria-expanded="${!!open}"` : ""} style="--p:${busy ? Math.max(0, Math.min(100, pct || 0)) : 0}%"><span class="fill"></span><span class="ci">${this._mark(p, busy)}</span><span class="n"><b>${esc(p.name)}</b><span class="q">${esc(line)}</span></span>${dots}</${el}>${
+      open ? `<div class="more${this._fresh === "open" ? " fresh" : ""}">${busy && a.job ? `<span class="job" title="${esc(a.job)}">${esc(fileName(a.job))}${a.layers ? ` · ${esc(t("layer", Math.round(a.layer || 0), Math.round(a.layers)))}` : ""}</span>` : ""}${this._camera(p, t)}${this._units(units, t, busy)}${cam ? `<div class="cl">${this._camBtn(p, t, true)}</div>` : ""}</div>` : ""}</div>`;
   }
 
   /** What comes next on each printer. Starting takes two taps: it really prints. */
@@ -493,7 +536,7 @@ class PixxelSpoolCard extends HTMLElement {
     let h = "";
     if (showP || this._d.printers.length > 1) {
       const pct = num(p.progress?.state), min = num(p.remaining?.state), cls = s === "running" || s === "finish" ? "go" : s === "pause" ? "warn" : s === "failed" ? "bad" : "";
-      h += `<div class="prow">${icon("printer")}<span class="n"><b>${esc(p.name)}</b>${busy && a.job && showP ? `<span class="job" title="${esc(a.job)}">${esc(fileName(a.job))}</span>` : ""}</span><span class="state ${cls}">${esc(t(off ? "offline" : s))}</span></div>`;
+      h += `<div class="prow">${this._mark(p, busy && showP)}<span class="n"><b>${esc(p.name)}</b>${busy && a.job && showP ? `<span class="job" title="${esc(a.job)}">${esc(fileName(a.job))}</span>` : ""}</span><span class="state ${cls}">${esc(t(off ? "offline" : s))}</span>${showP ? this._camBtn(p, t) : ""}</div>${showP ? this._camera(p, t) : ""}`;
       if (showP && busy) h += `<div class="tiles2"><div class="dt"><span>${esc(t("progress"))}${a.layers ? " · " + esc(t("layer", Math.round(a.layer || 0), Math.round(a.layers))) : ""}</span><b>${pct != null ? Math.round(pct) + " %" : "–"}</b><div class="pb"><i style="width:${Math.max(0, Math.min(100, pct || 0))}%"></i></div></div>
         <div class="dt"><span>${esc(t("ready"))}</span><b>${min ? esc(this._clock(min, t)) : "–"}</b><span>${min ? esc(t("left", span(min))) : "&nbsp;"}</span></div></div>`;
     }
@@ -583,6 +626,8 @@ class PixxelSpoolCard extends HTMLElement {
     if (!k) { if (this._sel && !e.target.closest?.(".det, a")) { this._sel = null; this._draw(); } return; }      // a tap beside it closes the spool
     if (k === "fx") { this._q = ""; this._sel = null; const fi = this.shadowRoot.querySelector(".fi"); fi.value = ""; fi.focus(); return this._found(); }
     if (k[0] === "h") { this._hue = this._hue === k.slice(2) ? null : k.slice(2); this._sel = null; return this._found(); }
+    if (k[0] === "c") { const p = this._d.printers.find((x) => x.id === k.slice(2)); if (p) this._cam = { ...this._cam, [p.id]: !this._camOn(p) }; return this._draw("cam"); }
+    if (k[0] === "v") return this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: k.slice(2) }, bubbles: true, composed: true }));      // large, in Home Assistant's own window
     if (k[0] === "n") return this._press(k.slice(2));
     if (k[0] === "m") { this._met = k.slice(2); return this._draw(); }
     if (k[0] === "d") { this._day = Number(k.slice(2)); return this._draw(); }
@@ -602,31 +647,31 @@ class PixxelSpoolCardEditor extends HTMLElement {
 
   _draw() {
     if (!this._h || !this._c) return;
-    const t = (k) => tx(this._h, k), d = collect(this._h, {}), names = d.names, parts = KINDS[this.kind || ""].parts,
+    const t = (k) => tx(this._h, k), d = collect(this._h, {}), names = d.names, parts = KINDS[this.kind || ""].parts, cams = parts.some((x) => x === "printer" || x === "mini") && (d.printers.some((p) => p.camera) || this._c.show_camera != null),
       shelves = parts.includes("storage") || parts.includes("find") ? (d.storage?.attributes?.shelves || []).map((x) => x.name).filter(Boolean) : [], opt = (v, l) => ({ value: v, label: l });
     if (!this._f) {
       this._f = document.createElement("ha-form");
       this._f.computeLabel = (s) => tx(this._h, s.name === "printer" ? "only" : s.name);      // the rest has its own name
       this._f.computeHelper = (s) => (s.name === "title" ? tx(this._h, "hint_title") : undefined);
       this._f.addEventListener("value-changed", (ev) => {
-        const keep = Object.entries(ev.detail.value).filter(([k, v]) => v !== "" && v != null && !(k.startsWith("show_") && v === (k !== "show_title" || this.kind !== "mini")) && !(k === "style" && v === "pixxelspool") && !(k === "below" && v === LOW));      // only what differs goes into the YAML
+        const keep = Object.entries(ev.detail.value).filter(([k, v]) => v !== "" && v != null && !(k.startsWith("show_") && v === (k !== "show_camera" && (k !== "show_title" || this.kind !== "mini"))) && !(k === "style" && v === "pixxelspool") && !(k === "below" && v === LOW));      // only what differs goes into the YAML
         this._c = Object.fromEntries(keep);
         this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this._c }, bubbles: true, composed: true }));
       });
       this.append(this._f);
     }
     this._f.hass = this._h;
-    const sig = lang(this._h) + names.join("|") + shelves.join("|") + !!this._c.printer;
+    const sig = lang(this._h) + names.join("|") + shelves.join("|") + !!this._c.printer + cams;
     if (this._sig !== sig) {
       this._sig = sig;
       this._f.schema = [{ name: "title", selector: { text: {} } },
         ...((names.length > 1 || this._c.printer) && parts.some((x) => PER_PRINTER.includes(x)) ? [{ name: "printer", selector: { select: { mode: "dropdown", options: [opt("", t("all")), ...names.map((x) => opt(x, x))] } } }] : []),
         ...(shelves.length > 1 ? [{ name: "shelf", selector: { select: { mode: "dropdown", options: [opt("", t("shelves")), ...shelves.map((x) => opt(x, x))] } } }] : []),
         ...(parts.includes("low") ? [{ name: "below", selector: { number: { min: 1, max: 50, step: 1, mode: "slider", unit_of_measurement: "%" } } }] : []),
-        { type: "grid", name: "", schema: ["title", ...(parts.length < 2 ? [] : parts)].map((p) => ({ name: `show_${p}`, selector: { boolean: {} } })) },
+        { type: "grid", name: "", schema: ["title", ...(parts.length < 2 ? [] : parts), ...(cams ? ["camera"] : [])].map((p) => ({ name: `show_${p}`, selector: { boolean: {} } })) },
         { name: "style", selector: { select: { mode: "dropdown", options: LOOKS.map((x) => opt(x, t(x))) } } }];
     }
-    this._f.data = { style: "pixxelspool", printer: "", shelf: "", show_title: this.kind !== "mini", ...(parts.includes("low") ? { below: LOW } : {}), ...Object.fromEntries(parts.map((p) => [`show_${p}`, true])), ...this._c };
+    this._f.data = { style: "pixxelspool", printer: "", shelf: "", show_title: this.kind !== "mini", show_camera: false, ...(parts.includes("low") ? { below: LOW } : {}), ...Object.fromEntries(parts.map((p) => [`show_${p}`, true])), ...this._c };
   }
 }
 

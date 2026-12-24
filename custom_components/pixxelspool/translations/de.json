@@ -328,6 +328,16 @@
           }
         }
       }
+    },
+    "camera": {
+      "camera": {
+        "name": "Kamera"
+      }
+    },
+    "image": {
+      "print_picture": {
+        "name": "Bild des Drucks"
+      }
     }
   }
 }

@@ -149,6 +149,26 @@ class PixxelSpoolApi:
         """Everything the entities show, in one answer (PixxelSpool 1.3 and later)."""
         return await self._request("GET", "/api/ha/state")
 
+    async def picture(self, path: str, printer: str) -> bytes:
+        """A picture (camera, print) of a printer."""
+        parts = [part async for part in self.stream(path, printer, total=TIMEOUT)]
+        if not parts:
+            raise PixxelSpoolError("empty picture")
+        return b"".join(parts)
+
+    async def stream(self, path: str, printer: str, total: int | None = None):
+        """The bytes of a picture or of a moving one, piece by piece. While PixxelSpool is reached at its other address
+        only, _request (the state every 30 s) has already changed to that one."""
+        try:
+            async with self._session.get(self._url + path, params={"printer": printer}, headers=self._headers(),
+                                         timeout=aiohttp.ClientTimeout(total=total, sock_connect=CONNECT_TIMEOUT, sock_read=30)) as resp:
+                if resp.status != 200:
+                    raise PixxelSpoolError(_message(await _json(resp), resp.status), resp.status)
+                async for part in resp.content.iter_any():
+                    yield part
+        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+            raise PixxelSpoolError(str(err) or type(err).__name__) from err
+
     async def events(self):
         """PixxelSpool's live channel: yields each message ({"type": …}) as it comes. Ends when the connection does."""
         async with self._session.get(self._url + "/api/events", headers=self._headers(),
