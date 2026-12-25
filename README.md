@@ -19,16 +19,17 @@ This integration connects [PixxelSpool](https://github.com/pixxelhoff/PixxelSpoo
 Always, also without advanced control in PixxelSpool:
 
 - **PixxelSpool:** spools, free storage slots, colors to buy again, filament used and its cost today
-- **Each printer:** status, progress, time left, the current spool, each AMS slot with its spool, *Not enough filament*
-- **Each printer:** its light, its camera, live, when it is switched on in PixxelSpool, and the picture of the print: the build plate of the
-  running or last one (camera and picture need PixxelSpool 1.5 or newer)
+- **Each printer:** status, progress, time left, the current spool, each AMS slot and external spool, *Not enough filament*, its light
+- **Each printer:** its camera, live, when it is switched on in PixxelSpool, and the picture of the print: the build plate of the
+  running or last one (both need PixxelSpool 1.5 or newer)
 - **Events** for automations: print finished, print failed, not enough filament, spool almost empty, spool empty, below the minimum stock
 
-Only with advanced control on in PixxelSpool (Options › Advanced control), else these entities are not created:
+Only with advanced control on in PixxelSpool (Options › Devices and connections › Advanced control), else these entities are not created:
 
-- **The print queue**, and for each printer the next print from it and *Ready for the next print*, plus the event *next print waits*
+- **The print queue**, and for each printer the next print from it and *Ready for the next print*, plus the event *next print waits*.
+  A print that starts by itself shows as the next print, with its time in the attribute `start_at` (PixxelSpool 1.5 or newer)
 - **Each printer:** a button **Start next print**. Pressing it says the build plate is empty: put it on a wireless button or into an automation.
-- **Each printer:** pause, resume, stop, home, move the bed, print speed
+- **Each printer:** pause, resume, stop, home, move the bed or, on the A1 series, the print head, print speed
 
 Which entities are created you choose in PixxelSpool: Options › Devices and connections › Home Assistant › In Home Assistant › Entities. What you switch off there disappears from Home Assistant.
 
@@ -112,6 +113,22 @@ their own, *PixxelSpool Spools*.
 `sensor.pixxelspool_spool_12` is the spool with the number 12 in PixxelSpool. Its state is what is left in grams, its attributes are
 `color`, `colors`, `color_name`, `line`, `material`, `brand`, `bambu_no`, `remaining_pct`, `storage_slot`, `cabinet`, `location`, `printer`,
 `ams_slot`, `refill` and `spool_id`. When a spool is used up, its sensor disappears from Home Assistant.
+
+## Blueprints
+
+Ready-made automations. Tap *Import blueprint*, choose your phone or light and save. They need this integration from 0.6.0 on
+and Home Assistant 2024.12 or newer.
+
+| Blueprint | What it does | |
+| --- | --- | --- |
+| **Message when a print is finished** | On your phone and watch, with what the printer's camera sees, or the picture of the print. Also for failed prints, for all printers or only some. | [![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fpixxelhoff%2Fpixxelspool-hacs%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fpixxelspool%2Fprint_message.yaml) |
+| **Light off after a print** | Switches the printer's light off some time after the print, once the bed has had time to cool down. Stays on when the next print begins. | [![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fpixxelhoff%2Fpixxelspool-hacs%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fpixxelspool%2Flight_off.yaml) |
+| **Message when filament runs low** | Not enough filament for the running print, a spool almost empty or empty, a color below its minimum stock. You choose which. | [![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fpixxelhoff%2Fpixxelspool-hacs%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fpixxelspool%2Ffilament_message.yaml) |
+
+The messages come in English, German, Spanish, French or Dutch. Make one automation for each phone.
+
+PixxelSpool can also send messages through the Home Assistant app by itself, without an automation: Options › Alerts › Push
+notifications. Those have buttons, for example *Back in its slot*. Use one way or the other, else messages arrive twice.
 
 ## Install
 
