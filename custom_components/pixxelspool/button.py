@@ -19,15 +19,16 @@ CONTROLS = [
     ("bed_up", "mdi:arrow-up-bold", lambda api, pid: api.move_bed(pid, -10), False),
     ("bed_down", "mdi:arrow-down-bold", lambda api, pid: api.move_bed(pid, 10), False),
 ]
-# on the A1 the bed does not go up and down, the print head does (minus is still "nozzle closer to the bed")
+# on the A1 the bed does not go up and down, the print head does. Minus is up there, too: PixxelSpool turns the direction
+# round for these printers, as Bambu Studio does
 BED_SLINGER = ("A1", "A1 mini")
-HEAD = {"bed_up": ("head_down", "mdi:arrow-down-bold"), "bed_down": ("head_up", "mdi:arrow-up-bold")}
+HEAD = {"bed_up": "head_up", "bed_down": "head_down"}
 
 
 def controls(p: dict) -> list:
     """All there could be, the last one of each: whether this printer has it."""
     head = p.get("model") in BED_SLINGER
-    return [(*c, c[0] not in HEAD or not head) for c in CONTROLS] + [(*HEAD[k], run, printing, head) for k, _, run, printing in CONTROLS if k in HEAD]
+    return [(*c, c[0] not in HEAD or not head) for c in CONTROLS] + [(HEAD[k], icon, run, printing, head) for k, icon, run, printing in CONTROLS if k in HEAD]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, add: AddEntitiesCallback) -> None:

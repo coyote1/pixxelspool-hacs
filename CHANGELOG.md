@@ -31,6 +31,8 @@
   for it.
 - **Fixed:** the end of a print is also told when PixxelSpool could not be reached right before, for example during an update. When an event
   comes, the status and the camera of the printer are already the new ones.
+- **Fixed:** *Print head up* and *Print head down* of the A1 and A1 mini were the wrong way round: up moved the nozzle towards the build
+  plate. Please do not use these two buttons before this version.
 - **Fixed:** another printer model at the same place in PixxelSpool gets its own buttons (print head or bed), and its device the right model.
 - **Fixed:** the light and the other controls show their new state at once. Used twice in a row, the switch jumped back for up to 10 seconds.
 - **Fixed:** warnings in Home Assistant's log. Ready for Home Assistant 2027.8.
