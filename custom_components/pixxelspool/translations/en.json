@@ -108,6 +108,9 @@
           },
           "after": {
             "name": "After that"
+          },
+          "start_at": {
+            "name": "Starts at"
           }
         }
       },
@@ -186,13 +189,83 @@
         "name": "Filament cost today"
       },
       "current_spool": {
-        "name": "Current spool"
+        "name": "Current spool",
+        "state_attributes": {
+          "slot": {
+            "name": "AMS slot"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colors"
+          },
+          "color_name": {
+            "name": "Color name"
+          },
+          "line": {
+            "name": "Line"
+          },
+          "remaining_g": {
+            "name": "Remaining (g)"
+          },
+          "remaining_pct": {
+            "name": "Remaining (%)"
+          },
+          "storage_slot": {
+            "name": "Storage slot"
+          },
+          "spool_id": {
+            "name": "Spool number"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab number"
+          }
+        }
       },
       "ams_slot": {
         "name": "AMS {ams} slot {slot}",
         "state": {
           "empty": "Empty",
           "occupied": "Occupied"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "AMS slot"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colors"
+          },
+          "color_name": {
+            "name": "Color name"
+          },
+          "line": {
+            "name": "Line"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Remaining (g)"
+          },
+          "remaining_pct": {
+            "name": "Remaining (%)"
+          },
+          "storage_slot": {
+            "name": "Storage slot"
+          },
+          "spool_id": {
+            "name": "Spool number"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab number"
+          },
+          "active": {
+            "name": "In use"
+          }
         }
       },
       "ams_ht": {
@@ -200,12 +273,89 @@
         "state": {
           "empty": "Empty",
           "occupied": "Occupied"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "AMS slot"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colors"
+          },
+          "color_name": {
+            "name": "Color name"
+          },
+          "line": {
+            "name": "Line"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Remaining (g)"
+          },
+          "remaining_pct": {
+            "name": "Remaining (%)"
+          },
+          "storage_slot": {
+            "name": "Storage slot"
+          },
+          "spool_id": {
+            "name": "Spool number"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab number"
+          },
+          "active": {
+            "name": "In use"
+          }
         }
       },
       "external_spool": {
         "name": "External spool{n}",
         "state": {
-          "empty": "Empty"
+          "empty": "Empty",
+          "occupied": "Occupied"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Slot"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colors"
+          },
+          "color_name": {
+            "name": "Color name"
+          },
+          "line": {
+            "name": "Line"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Remaining (g)"
+          },
+          "remaining_pct": {
+            "name": "Remaining (%)"
+          },
+          "storage_slot": {
+            "name": "Storage slot"
+          },
+          "spool_id": {
+            "name": "Spool number"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab number"
+          },
+          "active": {
+            "name": "In use"
+          }
         }
       },
       "spool_left": {
@@ -292,7 +442,12 @@
         "name": "Ready for the next print"
       },
       "short": {
-        "name": "Not enough filament"
+        "name": "Not enough filament",
+        "state_attributes": {
+          "missing": {
+            "name": "Missing"
+          }
+        }
       }
     },
     "switch": {

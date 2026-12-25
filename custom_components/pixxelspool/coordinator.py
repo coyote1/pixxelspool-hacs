@@ -24,6 +24,7 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
         self.api = api
         self.hub_id: str | None = None      # the PixxelSpool device in the device registry
         self._event_listeners: list[Callable[[str, dict], None]] = []
+        self._news: list[tuple[str, dict]] = []      # noticed in the state just fetched, told once all entities show it
         self.wanted: dict[str, str] = {}      # unique id → English entity id (entity.want_id)
         # printer id → event → what it was last fired for, so a printer reconnecting or PixxelSpool restarting does not
         # fire the same waiting print or the same short print again
@@ -41,9 +42,21 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
                 raise UpdateFailed("PixxelSpool is too old for this integration: please update PixxelSpool") from err
             raise UpdateFailed(str(err)) from err
         data = {**st, "printers": {p["id"]: p for p in st.get("printers") or [] if p.get("id")}}
+        self._news = []
         if self.data:
             self._notice(self.data, data)
         return data
+
+    @callback
+    def async_update_listeners(self) -> None:
+        """Events come after the entities: after a gap the event entity is available again by then (automations do not see
+        what is told before), and the camera and the status an automation asks for are the new ones."""
+        super().async_update_listeners()
+        if self.last_update_success:
+            news, self._news = self._news, []
+            for kind, data in news:
+                for fn in list(self._event_listeners):
+                    fn(kind, data)
 
     # ------------------------------------------------------------ events for automations (event.pixxelspool)
     @callback
@@ -52,10 +65,7 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
         return lambda: self._event_listeners.remove(fn)
 
     def _fire(self, kind: str, data: dict) -> None:
-        if f"event_{kind}" in ((self.data or {}).get("off") or []):     # switched off in PixxelSpool
-            return
-        for fn in list(self._event_listeners):
-            fn(kind, data)
+        self._news.append((kind, data))
 
     def _notice(self, old: dict, new: dict) -> None:
         """Compare the last state with the new one: what happened in between becomes an event."""
@@ -98,6 +108,7 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
         for x in new.get("shopping") or []:
             if x.get("why") in ("low", "below_min") and not had & {(x.get("product"), x["why"]), (x.get("name"), x["why"])}:     # not what was put on the list by hand
                 self._fire("spool_low" if x.get("why") == "low" else "below_min", {"color": x.get("name"), "hex": x.get("hex")})
+        self._news = [x for x in self._news if f"event_{x[0]}" not in (new.get("off") or [])]      # switched off in PixxelSpool
 
     # ------------------------------------------------------------ live channel
     async def listen(self) -> None:

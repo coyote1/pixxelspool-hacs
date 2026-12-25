@@ -43,6 +43,20 @@ blueprint:
       default: false
       selector:
         boolean:
+    more:
+      name: More settings
+      icon: mdi:cog
+      collapsed: true
+      input:
+        events:
+          name: Events of PixxelSpool
+          description: Only to change when you renamed this entity.
+          default: event.pixxelspool_events
+          selector:
+            entity:
+              filter:
+                - integration: pixxelspool
+                  domain: event
 
 mode: restart
 
@@ -59,6 +73,11 @@ triggers:
       - finish
       - failed
     id: over
+  # the same print may have ended while the printer or PixxelSpool was out of sight: the status then comes back as
+  # finished, which alone says nothing new, but PixxelSpool tells the end as an event
+  - trigger: state
+    entity_id: !input events
+    id: told
   - trigger: state
     entity_id: !input status
     to:
@@ -72,12 +91,32 @@ triggers:
 
 variables:
   start: !input start
+  status: !input status
+
+conditions:
+  # an event only when it is a new one (not the last one shown again after a restart), the end of a print, and of this
+  # printer: its device in Home Assistant ends with the printer's id in PixxelSpool
+  - condition: template
+    value_template: >-
+      {% if trigger.id != 'told' %}true
+      {% elif trigger.from_state is none or trigger.to_state is none or trigger.from_state.state == 'unavailable'
+              or trigger.to_state.state in ('unavailable', 'unknown') or trigger.from_state.state == trigger.to_state.state
+              or trigger.to_state.attributes.get('event_type') not in ('print_finished', 'print_failed') %}false
+      {% else %}
+        {% set ns = namespace(mine=false) %}
+        {% for i in device_attr(device_id(status), 'identifiers') or [] if (i | list)[1].endswith('_' ~ trigger.to_state.attributes.get('printer_id')) %}
+          {% set ns.mine = true %}
+        {% endfor %}
+        {{ ns.mine }}
+      {% endif %}
 
 actions:
   - choose:
       - conditions:
           - condition: trigger
-            id: over
+            id:
+              - over
+              - told
         sequence:
           - delay:
               minutes: !input minutes

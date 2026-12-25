@@ -108,6 +108,9 @@
           },
           "after": {
             "name": "Danach"
+          },
+          "start_at": {
+            "name": "Startet um"
           }
         }
       },
@@ -186,13 +189,83 @@
         "name": "Filamentkosten heute"
       },
       "current_spool": {
-        "name": "Aktuelle Rolle"
+        "name": "Aktuelle Rolle",
+        "state_attributes": {
+          "slot": {
+            "name": "AMS-Platz"
+          },
+          "color": {
+            "name": "Farbe"
+          },
+          "colors": {
+            "name": "Farben"
+          },
+          "color_name": {
+            "name": "Farbname"
+          },
+          "line": {
+            "name": "Linie"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Lagerplatz"
+          },
+          "spool_id": {
+            "name": "Rollennummer"
+          },
+          "bambu_no": {
+            "name": "Bambu-Lab-Nummer"
+          }
+        }
       },
       "ams_slot": {
         "name": "AMS {ams} Platz {slot}",
         "state": {
           "empty": "Leer",
           "occupied": "Belegt"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "AMS-Platz"
+          },
+          "color": {
+            "name": "Farbe"
+          },
+          "colors": {
+            "name": "Farben"
+          },
+          "color_name": {
+            "name": "Farbname"
+          },
+          "line": {
+            "name": "Linie"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Lagerplatz"
+          },
+          "spool_id": {
+            "name": "Rollennummer"
+          },
+          "bambu_no": {
+            "name": "Bambu-Lab-Nummer"
+          },
+          "active": {
+            "name": "In Gebrauch"
+          }
         }
       },
       "ams_ht": {
@@ -200,12 +273,89 @@
         "state": {
           "empty": "Leer",
           "occupied": "Belegt"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "AMS-Platz"
+          },
+          "color": {
+            "name": "Farbe"
+          },
+          "colors": {
+            "name": "Farben"
+          },
+          "color_name": {
+            "name": "Farbname"
+          },
+          "line": {
+            "name": "Linie"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Lagerplatz"
+          },
+          "spool_id": {
+            "name": "Rollennummer"
+          },
+          "bambu_no": {
+            "name": "Bambu-Lab-Nummer"
+          },
+          "active": {
+            "name": "In Gebrauch"
+          }
         }
       },
       "external_spool": {
         "name": "Externe Rolle{n}",
         "state": {
-          "empty": "Leer"
+          "empty": "Leer",
+          "occupied": "Belegt"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Platz"
+          },
+          "color": {
+            "name": "Farbe"
+          },
+          "colors": {
+            "name": "Farben"
+          },
+          "color_name": {
+            "name": "Farbname"
+          },
+          "line": {
+            "name": "Linie"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Lagerplatz"
+          },
+          "spool_id": {
+            "name": "Rollennummer"
+          },
+          "bambu_no": {
+            "name": "Bambu-Lab-Nummer"
+          },
+          "active": {
+            "name": "In Gebrauch"
+          }
         }
       },
       "spool_left": {
@@ -292,7 +442,12 @@
         "name": "Bereit für den nächsten Druck"
       },
       "short": {
-        "name": "Filament reicht nicht"
+        "name": "Filament reicht nicht",
+        "state_attributes": {
+          "missing": {
+            "name": "Es fehlt"
+          }
+        }
       }
     },
     "switch": {

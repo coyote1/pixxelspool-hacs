@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+import re
 
 from homeassistant.components.image import ImageEntity
 from homeassistant.core import HomeAssistant, callback
@@ -40,7 +41,9 @@ class PrintPicture(PrinterEntity, ImageEntity):
         now = (self.printer or {}).get("picture")
         if now and now != self._shown:
             self._shown, self._png = now, None
-            self._attr_image_last_updated: datetime | None = dt_util.utcnow()
+            # the time in PixxelSpool's id of the picture ("name-1766700000"): the same after a restart, so only another picture is new
+            at = re.search(r"-(\d{9,11})$", str(now))
+            self._attr_image_last_updated: datetime | None = dt_util.utc_from_timestamp(int(at[1])) if at else dt_util.utcnow()
 
     @callback
     def _handle_coordinator_update(self) -> None:

@@ -108,6 +108,9 @@
           },
           "after": {
             "name": "Daarna"
+          },
+          "start_at": {
+            "name": "Start om"
           }
         }
       },
@@ -186,13 +189,83 @@
         "name": "Filamentkosten vandaag"
       },
       "current_spool": {
-        "name": "Huidige spoel"
+        "name": "Huidige spoel",
+        "state_attributes": {
+          "slot": {
+            "name": "AMS-plek"
+          },
+          "color": {
+            "name": "Kleur"
+          },
+          "colors": {
+            "name": "Kleuren"
+          },
+          "color_name": {
+            "name": "Kleurnaam"
+          },
+          "line": {
+            "name": "Lijn"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Plek"
+          },
+          "spool_id": {
+            "name": "Spoelnummer"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab-nummer"
+          }
+        }
       },
       "ams_slot": {
         "name": "AMS {ams} plek {slot}",
         "state": {
           "empty": "Leeg",
           "occupied": "Bezet"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "AMS-plek"
+          },
+          "color": {
+            "name": "Kleur"
+          },
+          "colors": {
+            "name": "Kleuren"
+          },
+          "color_name": {
+            "name": "Kleurnaam"
+          },
+          "line": {
+            "name": "Lijn"
+          },
+          "material": {
+            "name": "Materiaal"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Plek"
+          },
+          "spool_id": {
+            "name": "Spoelnummer"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab-nummer"
+          },
+          "active": {
+            "name": "In gebruik"
+          }
         }
       },
       "ams_ht": {
@@ -200,12 +273,89 @@
         "state": {
           "empty": "Leeg",
           "occupied": "Bezet"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "AMS-plek"
+          },
+          "color": {
+            "name": "Kleur"
+          },
+          "colors": {
+            "name": "Kleuren"
+          },
+          "color_name": {
+            "name": "Kleurnaam"
+          },
+          "line": {
+            "name": "Lijn"
+          },
+          "material": {
+            "name": "Materiaal"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Plek"
+          },
+          "spool_id": {
+            "name": "Spoelnummer"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab-nummer"
+          },
+          "active": {
+            "name": "In gebruik"
+          }
         }
       },
       "external_spool": {
         "name": "Externe spoel{n}",
         "state": {
-          "empty": "Leeg"
+          "empty": "Leeg",
+          "occupied": "Bezet"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Plek"
+          },
+          "color": {
+            "name": "Kleur"
+          },
+          "colors": {
+            "name": "Kleuren"
+          },
+          "color_name": {
+            "name": "Kleurnaam"
+          },
+          "line": {
+            "name": "Lijn"
+          },
+          "material": {
+            "name": "Materiaal"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Plek"
+          },
+          "spool_id": {
+            "name": "Spoelnummer"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab-nummer"
+          },
+          "active": {
+            "name": "In gebruik"
+          }
         }
       },
       "spool_left": {
@@ -292,7 +442,12 @@
         "name": "Klaar voor de volgende print"
       },
       "short": {
-        "name": "Niet genoeg filament"
+        "name": "Niet genoeg filament",
+        "state_attributes": {
+          "missing": {
+            "name": "Ontbreekt"
+          }
+        }
       }
     },
     "switch": {

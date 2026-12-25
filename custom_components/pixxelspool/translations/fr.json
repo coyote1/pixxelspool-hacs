@@ -108,6 +108,9 @@
           },
           "after": {
             "name": "Ensuite"
+          },
+          "start_at": {
+            "name": "Démarre à"
           }
         }
       },
@@ -186,13 +189,83 @@
         "name": "Coût du filament aujourd’hui"
       },
       "current_spool": {
-        "name": "Bobine actuelle"
+        "name": "Bobine actuelle",
+        "state_attributes": {
+          "slot": {
+            "name": "Emplacement AMS"
+          },
+          "color": {
+            "name": "Couleur"
+          },
+          "colors": {
+            "name": "Couleurs"
+          },
+          "color_name": {
+            "name": "Nom de la couleur"
+          },
+          "line": {
+            "name": "Gamme"
+          },
+          "remaining_g": {
+            "name": "Reste (g)"
+          },
+          "remaining_pct": {
+            "name": "Reste (%)"
+          },
+          "storage_slot": {
+            "name": "Emplacement"
+          },
+          "spool_id": {
+            "name": "Numéro de bobine"
+          },
+          "bambu_no": {
+            "name": "Numéro Bambu Lab"
+          }
+        }
       },
       "ams_slot": {
         "name": "AMS {ams} emplacement {slot}",
         "state": {
           "empty": "Vide",
           "occupied": "Occupé"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Emplacement AMS"
+          },
+          "color": {
+            "name": "Couleur"
+          },
+          "colors": {
+            "name": "Couleurs"
+          },
+          "color_name": {
+            "name": "Nom de la couleur"
+          },
+          "line": {
+            "name": "Gamme"
+          },
+          "material": {
+            "name": "Matériau"
+          },
+          "remaining_g": {
+            "name": "Reste (g)"
+          },
+          "remaining_pct": {
+            "name": "Reste (%)"
+          },
+          "storage_slot": {
+            "name": "Emplacement"
+          },
+          "spool_id": {
+            "name": "Numéro de bobine"
+          },
+          "bambu_no": {
+            "name": "Numéro Bambu Lab"
+          },
+          "active": {
+            "name": "Utilisée"
+          }
         }
       },
       "ams_ht": {
@@ -200,12 +273,89 @@
         "state": {
           "empty": "Vide",
           "occupied": "Occupé"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Emplacement AMS"
+          },
+          "color": {
+            "name": "Couleur"
+          },
+          "colors": {
+            "name": "Couleurs"
+          },
+          "color_name": {
+            "name": "Nom de la couleur"
+          },
+          "line": {
+            "name": "Gamme"
+          },
+          "material": {
+            "name": "Matériau"
+          },
+          "remaining_g": {
+            "name": "Reste (g)"
+          },
+          "remaining_pct": {
+            "name": "Reste (%)"
+          },
+          "storage_slot": {
+            "name": "Emplacement"
+          },
+          "spool_id": {
+            "name": "Numéro de bobine"
+          },
+          "bambu_no": {
+            "name": "Numéro Bambu Lab"
+          },
+          "active": {
+            "name": "Utilisée"
+          }
         }
       },
       "external_spool": {
         "name": "Bobine externe{n}",
         "state": {
-          "empty": "Vide"
+          "empty": "Vide",
+          "occupied": "Occupé"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Emplacement"
+          },
+          "color": {
+            "name": "Couleur"
+          },
+          "colors": {
+            "name": "Couleurs"
+          },
+          "color_name": {
+            "name": "Nom de la couleur"
+          },
+          "line": {
+            "name": "Gamme"
+          },
+          "material": {
+            "name": "Matériau"
+          },
+          "remaining_g": {
+            "name": "Reste (g)"
+          },
+          "remaining_pct": {
+            "name": "Reste (%)"
+          },
+          "storage_slot": {
+            "name": "Emplacement"
+          },
+          "spool_id": {
+            "name": "Numéro de bobine"
+          },
+          "bambu_no": {
+            "name": "Numéro Bambu Lab"
+          },
+          "active": {
+            "name": "Utilisée"
+          }
         }
       },
       "spool_left": {
@@ -292,7 +442,12 @@
         "name": "Prête pour l’impression suivante"
       },
       "short": {
-        "name": "Pas assez de filament"
+        "name": "Pas assez de filament",
+        "state_attributes": {
+          "missing": {
+            "name": "Il manque"
+          }
+        }
       }
     },
     "switch": {

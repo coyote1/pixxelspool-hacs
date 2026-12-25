@@ -108,6 +108,9 @@
           },
           "after": {
             "name": "Después"
+          },
+          "start_at": {
+            "name": "Empieza a las"
           }
         }
       },
@@ -186,13 +189,83 @@
         "name": "Coste de filamento hoy"
       },
       "current_spool": {
-        "name": "Bobina actual"
+        "name": "Bobina actual",
+        "state_attributes": {
+          "slot": {
+            "name": "Ranura AMS"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colores"
+          },
+          "color_name": {
+            "name": "Nombre del color"
+          },
+          "line": {
+            "name": "Línea"
+          },
+          "remaining_g": {
+            "name": "Restante (g)"
+          },
+          "remaining_pct": {
+            "name": "Restante (%)"
+          },
+          "storage_slot": {
+            "name": "Hueco"
+          },
+          "spool_id": {
+            "name": "Número de bobina"
+          },
+          "bambu_no": {
+            "name": "Número de Bambu Lab"
+          }
+        }
       },
       "ams_slot": {
         "name": "AMS {ams} ranura {slot}",
         "state": {
           "empty": "Vacía",
           "occupied": "Ocupada"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Ranura AMS"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colores"
+          },
+          "color_name": {
+            "name": "Nombre del color"
+          },
+          "line": {
+            "name": "Línea"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Restante (g)"
+          },
+          "remaining_pct": {
+            "name": "Restante (%)"
+          },
+          "storage_slot": {
+            "name": "Hueco"
+          },
+          "spool_id": {
+            "name": "Número de bobina"
+          },
+          "bambu_no": {
+            "name": "Número de Bambu Lab"
+          },
+          "active": {
+            "name": "En uso"
+          }
         }
       },
       "ams_ht": {
@@ -200,12 +273,89 @@
         "state": {
           "empty": "Vacía",
           "occupied": "Ocupada"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Ranura AMS"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colores"
+          },
+          "color_name": {
+            "name": "Nombre del color"
+          },
+          "line": {
+            "name": "Línea"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Restante (g)"
+          },
+          "remaining_pct": {
+            "name": "Restante (%)"
+          },
+          "storage_slot": {
+            "name": "Hueco"
+          },
+          "spool_id": {
+            "name": "Número de bobina"
+          },
+          "bambu_no": {
+            "name": "Número de Bambu Lab"
+          },
+          "active": {
+            "name": "En uso"
+          }
         }
       },
       "external_spool": {
         "name": "Bobina externa{n}",
         "state": {
-          "empty": "Vacía"
+          "empty": "Vacía",
+          "occupied": "Ocupada"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Ranura"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colores"
+          },
+          "color_name": {
+            "name": "Nombre del color"
+          },
+          "line": {
+            "name": "Línea"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Restante (g)"
+          },
+          "remaining_pct": {
+            "name": "Restante (%)"
+          },
+          "storage_slot": {
+            "name": "Hueco"
+          },
+          "spool_id": {
+            "name": "Número de bobina"
+          },
+          "bambu_no": {
+            "name": "Número de Bambu Lab"
+          },
+          "active": {
+            "name": "En uso"
+          }
         }
       },
       "spool_left": {
@@ -292,7 +442,12 @@
         "name": "Lista para la siguiente impresión"
       },
       "short": {
-        "name": "Filamento insuficiente"
+        "name": "Filamento insuficiente",
+        "state_attributes": {
+          "missing": {
+            "name": "Falta"
+          }
+        }
       }
     },
     "switch": {

@@ -41,7 +41,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) 
     entry.runtime_data = coordinator
 
     def version() -> None:
-        """Keep the devices in step: PixxelSpool's version and the names of the printers."""
+        """Keep the devices in step: PixxelSpool's version and the names and models of the printers."""
         ver = str((coordinator.data or {}).get("version") or "")
         if ver and (dev := devices.async_get(hub.id)) and dev.sw_version != ver:
             devices.async_update_device(hub.id, sw_version=ver)
@@ -49,6 +49,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) 
             dev = find_device(devices, entry.entry_id, (DOMAIN, f"{entry.entry_id}_{pid}"))
             if dev and p.get("name") and dev.name != p["name"]:
                 devices.async_update_device(dev.id, name=p["name"])
+            if dev and p.get("model") and dev.model != p["model"]:
+                devices.async_update_device(dev.id, model=p["model"])
     entry.async_on_unload(coordinator.async_add_listener(version))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_create_background_task(hass, coordinator.listen(), "pixxelspool live channel")

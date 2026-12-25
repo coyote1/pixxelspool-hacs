@@ -25,9 +25,9 @@ HEAD = {"bed_up": ("head_down", "mdi:arrow-down-bold"), "bed_down": ("head_up", 
 
 
 def controls(p: dict) -> list:
-    if p.get("model") not in BED_SLINGER:
-        return CONTROLS
-    return [(*HEAD[k], run, printing) if k in HEAD else (k, icon, run, printing) for k, icon, run, printing in CONTROLS]
+    """All there could be, the last one of each: whether this printer has it."""
+    head = p.get("model") in BED_SLINGER
+    return [(*c, c[0] not in HEAD or not head) for c in CONTROLS] + [(*HEAD[k], run, printing, head) for k, _, run, printing in CONTROLS if k in HEAD]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry, add: AddEntitiesCallback) -> None:
@@ -57,9 +57,13 @@ class Control(PrinterEntity, ButtonEntity):
     """A command of advanced control (unavailable while it does not fit: pause only while printing …)."""
     needs_advanced = True
 
-    def __init__(self, coordinator, pid, key, icon, run, printing):
+    def __init__(self, coordinator, pid, key, icon, run, printing, fits):
         super().__init__(coordinator, pid, key)
-        self._attr_icon, self._run, self._printing = icon, run, printing
+        self._attr_icon, self._run, self._printing, self._fits = icon, run, printing, fits
+
+    def wanted(self, data: dict) -> bool:
+        """Another model at the same place in PixxelSpool: the buttons for the head go, those for the bed come."""
+        return super().wanted(data) and self._fits
 
     @property
     def available(self) -> bool:

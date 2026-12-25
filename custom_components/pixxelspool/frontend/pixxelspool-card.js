@@ -475,7 +475,8 @@ class PixxelSpoolCard extends HTMLElement {
       const x = p.next_print, a = x.attributes, s = p.state?.state || "unknown", busy = BUSY.has(s), off = s === "offline" || s === "unavailable", min = num(p.remaining?.state), cls = s === "running" || s === "finish" ? "go" : s === "pause" ? "warn" : s === "failed" ? "bad" : "";
       const top = `<div class="prow">${icon("printer")}<span class="n"><b>${esc(p.name)}</b></span><span class="state ${cls}">${esc(t(off ? "offline" : s))}</span></div>`;
       if (NONE.has(x.state)) return `<div class="box nx">${top}<div class="q">${esc(t("queue_none"))}</div></div>`;
-      const facts = [a.plate ? t("plate", a.plate) : "", num(a.grams) ? kg(this._h, num(a.grams)) : "", num(a.minutes) ? span(num(a.minutes)) : ""].filter(Boolean).join(" · "), can = p.start_next && p.start_next.state !== "unavailable";
+      const said = / · \D*(\d+)$/.exec(x.state)?.[1] === String(a.plate);      // PixxelSpool 1.5 names the plate of a file with several: once is enough
+      const facts = [a.plate && !said ? t("plate", a.plate) : "", num(a.grams) ? kg(this._h, num(a.grams)) : "", num(a.minutes) ? span(num(a.minutes)) : ""].filter(Boolean).join(" · "), can = p.start_next && p.start_next.state !== "unavailable";
       const at = a.start_at ? new Date(a.start_at) : null, when = at && this._clock((at - Date.now()) / 60000, t);
       const st = this._start?.id === p.id ? this._start : null, rest = (a.after || []).map(fileName);
       const act = st?.on ? `<button type="button" class="go-btn" disabled>${esc(t("sending"))}</button>` : at ? `<div class="q wait">${esc(t("timed", when))}</div>` : busy ? `<div class="q wait">${esc(min ? t("when_done_at", this._clock(min, t)) : t("when_done"))}</div>` : a.held ? link(t("held")) : off ? "" : !can ? link(t("in_app"))
