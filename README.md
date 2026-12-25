@@ -127,8 +127,8 @@ and Home Assistant 2024.12 or newer.
 
 The messages come in English, German, Spanish, French or Dutch. Make one automation for each phone.
 
-PixxelSpool can also send messages through the Home Assistant app by itself, without an automation: Options › Alerts › Push
-notifications. Those have buttons, for example *Back in its slot*. Use one way or the other, else messages arrive twice.
+PixxelSpool can also send messages through the Home Assistant app by itself, without an automation: Options › Alerts and
+notifications › Push notifications. Those have buttons, for example *Back in its slot*. Use one way or the other, else messages arrive twice.
 
 ## Install
 
