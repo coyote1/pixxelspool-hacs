@@ -20,8 +20,8 @@ Always, also without advanced control in PixxelSpool:
 
 - **PixxelSpool:** spools, free storage slots, colors to buy again, filament used and its cost today
 - **Each printer:** status, progress, time left, the current spool, each AMS slot with its spool, *Not enough filament*
-- **Each printer:** its light
-- **Each printer:** its camera, live, when it is switched on in PixxelSpool (from 1.4.2 on), and the picture of the print: the build plate of the running or last one
+- **Each printer:** its light, its camera, live, when it is switched on in PixxelSpool, and the picture of the print: the build plate of the
+  running or last one (camera and picture need PixxelSpool 1.4.2 or newer)
 - **Events** for automations: print finished, print failed, not enough filament, spool almost empty, spool empty, below the minimum stock
 
 Only with advanced control on in PixxelSpool (Options › Advanced control), else these entities are not created:
@@ -32,7 +32,8 @@ Only with advanced control on in PixxelSpool (Options › Advanced control), els
 
 Which entities are created you choose in PixxelSpool: Options › Devices and connections › Home Assistant › In Home Assistant › Entities. What you switch off there disappears from Home Assistant.
 
-Entity ids are always English (`sensor.pixxelspool_h2c_progress`); the names follow the language of your Home Assistant.
+Entity ids are always English (`sensor.pixxelspool_h2c_progress`); their names, the setup and the cards follow the
+language of your Home Assistant: English, German, Spanish, French or Dutch.
 
 Changes come at once: the integration listens to PixxelSpool's live channel and asks every 30 seconds as well.
 
@@ -95,8 +96,8 @@ In a message to your phone it is the picture: `image: /api/image_proxy/image.pix
 ### The storage in templates
 
 `sensor.pixxelspool_storage` counts the spools and lists them in its attribute `spools`, each with `name`, `line`, `brand`,
-`material`, `color_name`, `color`, `bambu_no`, `remaining_pct`, `remaining_g`, `storage_slot`, `cabinet`, `location` (`storage`,
-`overflow`, `ams` or `none`) and `spool_id`. The list is not kept in the history, only the number.
+`material`, `color_name`, `color` (and `colors` with several), `bambu_no`, `remaining_pct`, `remaining_g`, `storage_slot`, `cabinet`, `location` (`storage`,
+`overflow`, `ams` or `none`), `spool_id` and `refill` if it is one. The list is not kept in the history, only the number.
 
 ```jinja
 {{ state_attr("sensor.pixxelspool_storage", "spools") | selectattr("material", "eq", "PETG") | map(attribute="name") | join(", ") }}
@@ -113,6 +114,8 @@ their own, *PixxelSpool Spools*.
 `ams_slot`, `refill` and `spool_id`. When a spool is used up, its sensor disappears from Home Assistant.
 
 ## Install
+
+Needs Home Assistant 2024.12 or newer and PixxelSpool 1.3.1 or newer.
 
 1. In PixxelSpool: Options › Devices and connections › Home Assistant › In Home Assistant › **Pair Home Assistant**. A 6-digit code appears (valid for 10 minutes).
 2. In Home Assistant: Settings › Marketplace › **Add from link**: `https://github.com/pixxelhoff/pixxelspool-hacs`

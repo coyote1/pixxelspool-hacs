@@ -1,0 +1,343 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PixxelSpool",
+        "description": "Connecte PixxelSpool à Home Assistant. PixxelSpool doit déjà être en marche : comme app Home Assistant, avec Docker, sur un Raspberry Pi, ou sur un PC Windows ou un Mac (là, seulement tant que l’ordinateur est allumé).\n\nPour appairer : dans PixxelSpool, ouvre Options › Appareils et connexions › Home Assistant › Dans Home Assistant et touche « Appairer Home Assistant ». Saisis ici l’adresse de PixxelSpool et le code affiché.\n\nBon à savoir : lancer des impressions (« Lancer l’impression suivante »), la file d’impression ainsi que la pause, la reprise, l’arrêt, le retour à l’origine, le plateau et la vitesse ne sont disponibles qu’avec le contrôle avancé activé dans PixxelSpool (Options › Contrôle avancé). Tout le reste fonctionne sans. Tu choisis dans PixxelSpool les entités que reçoit Home Assistant : Options › Appareils et connexions › Home Assistant › Dans Home Assistant › Entités. Ce que tu y désactives disparaît de Home Assistant.",
+        "data": {
+          "url": "Adresse",
+          "code": "Code d’appairage"
+        },
+        "data_description": {
+          "url": "Là où tourne PixxelSpool, p. ex. {example_ha} ou {example_ip}",
+          "code": "Les 6 chiffres de PixxelSpool (Options › Appareils et connexions › Home Assistant › Dans Home Assistant › Appairer). Ils sont valables 10 minutes."
+        }
+      },
+      "reauth_confirm": {
+        "title": "PixxelSpool",
+        "description": "Appaire de nouveau PixxelSpool : dans PixxelSpool, ouvre Options › Appareils et connexions › Home Assistant › Dans Home Assistant, touche « Appairer Home Assistant » et saisis le code ici.",
+        "data": {
+          "code": "Code d’appairage"
+        },
+        "data_description": {
+          "code": "Les 6 chiffres de PixxelSpool (Options › Appareils et connexions › Home Assistant › Dans Home Assistant › Appairer). Ils sont valables 10 minutes."
+        }
+      },
+      "reconfigure": {
+        "title": "PixxelSpool",
+        "description": "La nouvelle adresse de ton PixxelSpool. L’appairage et toutes les entités restent tels quels.",
+        "data": {
+          "url": "Adresse"
+        },
+        "data_description": {
+          "url": "{example_ha} si PixxelSpool tourne comme app sur ce Home Assistant, sinon p. ex. {example_ip}"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "PixxelSpool n’est pas joignable à cette adresse. Le serveur PixxelSpool est-il en marche ?",
+      "invalid_code": "Le code est incorrect ou n’est plus valable. Crée-en un nouveau dans PixxelSpool.",
+      "too_old": "Aucun PixxelSpool pouvant être appairé ne répond à cette adresse. Vérifie l’adresse ou mets PixxelSpool à jour.",
+      "too_many_links": "PixxelSpool est appairé à trop d’installations Home Assistant. Dissocie-en une ancienne dans PixxelSpool (Options › Appareils et connexions › Home Assistant › Dans Home Assistant) et réessaie.",
+      "not_this_one": "Le PixxelSpool à cette adresse ne connaît pas cet appairage. Pour connecter un autre PixxelSpool, ajoute-le séparément."
+    },
+    "abort": {
+      "already_configured": "Ce PixxelSpool est déjà configuré.",
+      "reauth_successful": "De nouveau appairé.",
+      "reconfigure_successful": "Adresse modifiée."
+    }
+  },
+  "device": {
+    "spools": {
+      "name": "Bobines PixxelSpool"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "state": {
+        "name": "Statut",
+        "state": {
+          "idle": "Prête",
+          "prepare": "Préparation",
+          "running": "Imprime",
+          "pause": "En pause",
+          "finish": "Terminée",
+          "failed": "Échouée",
+          "slicing": "Découpe",
+          "offline": "Hors ligne",
+          "unknown": "Inconnu"
+        },
+        "state_attributes": {
+          "job": {
+            "name": "Impression"
+          },
+          "layer": {
+            "name": "Couche"
+          },
+          "layers": {
+            "name": "Couches"
+          }
+        }
+      },
+      "progress": {
+        "name": "Progression"
+      },
+      "remaining": {
+        "name": "Temps restant"
+      },
+      "next_print": {
+        "name": "Impression suivante",
+        "state_attributes": {
+          "plate": {
+            "name": "Plateau"
+          },
+          "grams": {
+            "name": "Grammes"
+          },
+          "minutes": {
+            "name": "Minutes"
+          },
+          "ready": {
+            "name": "Prête à être lancée"
+          },
+          "colors": {
+            "name": "Couleurs"
+          },
+          "held": {
+            "name": "Couleurs à attribuer"
+          },
+          "after": {
+            "name": "Ensuite"
+          }
+        }
+      },
+      "queue": {
+        "name": "File d’impression",
+        "unit_of_measurement": "impressions",
+        "state_attributes": {
+          "prints": {
+            "name": "Impressions"
+          }
+        }
+      },
+      "spools": {
+        "name": "Bobines",
+        "unit_of_measurement": "bobines",
+        "state_attributes": {
+          "in_ams": {
+            "name": "Dans l’AMS"
+          },
+          "overflow": {
+            "name": "Réserve"
+          },
+          "without_tag": {
+            "name": "Sans tag"
+          }
+        }
+      },
+      "storage": {
+        "name": "Bobines en stock",
+        "unit_of_measurement": "bobines",
+        "state_attributes": {
+          "spools": {
+            "name": "Bobines"
+          },
+          "shelves": {
+            "name": "Étagères"
+          }
+        }
+      },
+      "free_slots": {
+        "name": "Emplacements libres",
+        "unit_of_measurement": "emplacements",
+        "state_attributes": {
+          "slots": {
+            "name": "Emplacements"
+          },
+          "used": {
+            "name": "Occupés"
+          }
+        }
+      },
+      "shopping": {
+        "name": "À racheter",
+        "unit_of_measurement": "couleurs",
+        "state_attributes": {
+          "colors": {
+            "name": "Couleurs"
+          }
+        }
+      },
+      "used_today": {
+        "name": "Filament aujourd’hui",
+        "state_attributes": {
+          "prints": {
+            "name": "Impressions"
+          },
+          "days": {
+            "name": "Jours"
+          },
+          "currency": {
+            "name": "Devise"
+          }
+        }
+      },
+      "cost_today": {
+        "name": "Coût du filament aujourd’hui"
+      },
+      "current_spool": {
+        "name": "Bobine actuelle"
+      },
+      "ams_slot": {
+        "name": "AMS {ams} emplacement {slot}",
+        "state": {
+          "empty": "Vide",
+          "occupied": "Occupé"
+        }
+      },
+      "ams_ht": {
+        "name": "AMS HT {n}",
+        "state": {
+          "empty": "Vide",
+          "occupied": "Occupé"
+        }
+      },
+      "external_spool": {
+        "name": "Bobine externe{n}",
+        "state": {
+          "empty": "Vide"
+        }
+      },
+      "spool_left": {
+        "state_attributes": {
+          "color": {
+            "name": "Couleur"
+          },
+          "colors": {
+            "name": "Couleurs"
+          },
+          "color_name": {
+            "name": "Nom de la couleur"
+          },
+          "line": {
+            "name": "Gamme"
+          },
+          "material": {
+            "name": "Matériau"
+          },
+          "brand": {
+            "name": "Marque"
+          },
+          "remaining_pct": {
+            "name": "Reste (%)"
+          },
+          "storage_slot": {
+            "name": "Emplacement"
+          },
+          "cabinet": {
+            "name": "Stockage"
+          },
+          "location": {
+            "name": "Lieu"
+          },
+          "printer": {
+            "name": "Imprimante"
+          },
+          "ams_slot": {
+            "name": "Emplacement AMS"
+          },
+          "refill": {
+            "name": "Recharge"
+          },
+          "spool_id": {
+            "name": "Numéro de bobine"
+          },
+          "bambu_no": {
+            "name": "Numéro Bambu Lab"
+          }
+        }
+      }
+    },
+    "button": {
+      "start_next": {
+        "name": "Lancer l’impression suivante"
+      },
+      "pause": {
+        "name": "Mettre en pause"
+      },
+      "resume": {
+        "name": "Reprendre"
+      },
+      "stop": {
+        "name": "Arrêter"
+      },
+      "home": {
+        "name": "Retour à l’origine"
+      },
+      "bed_up": {
+        "name": "Monter le plateau de 10 mm"
+      },
+      "bed_down": {
+        "name": "Descendre le plateau de 10 mm"
+      },
+      "head_up": {
+        "name": "Monter la tête de 10 mm"
+      },
+      "head_down": {
+        "name": "Descendre la tête de 10 mm"
+      }
+    },
+    "binary_sensor": {
+      "ready": {
+        "name": "Prête pour l’impression suivante"
+      },
+      "short": {
+        "name": "Pas assez de filament"
+      }
+    },
+    "switch": {
+      "light": {
+        "name": "Lampe"
+      }
+    },
+    "select": {
+      "speed": {
+        "name": "Vitesse d’impression",
+        "state": {
+          "silent": "Silencieux",
+          "standard": "Standard",
+          "sport": "Sport",
+          "ludicrous": "Turbo"
+        }
+      }
+    },
+    "event": {
+      "events": {
+        "name": "Événements",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "print_finished": "Impression terminée",
+              "print_failed": "Impression échouée",
+              "queue_ready": "L’impression suivante attend",
+              "not_enough_filament": "Pas assez de filament",
+              "spool_low": "Bobine presque vide",
+              "below_min": "Sous le stock minimum",
+              "spool_empty": "Bobine vide"
+            }
+          }
+        }
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Caméra"
+      }
+    },
+    "image": {
+      "print_picture": {
+        "name": "Image de l’impression"
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ from .api import PixxelSpoolApi, same_machine
 from .card import async_add_card
 from .const import CONF_KEY, CONF_PASSWORD, CONF_URL, DOMAIN
 from .coordinator import PixxelSpoolCoordinator
-from .entity import each_spool, hub_fields
+from .entity import each_spool, find_device, hub_fields
 
 PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SWITCH,
              Platform.SELECT, Platform.EVENT, Platform.CAMERA, Platform.IMAGE]
@@ -28,9 +28,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) 
         session = async_get_clientsession(hass)      # the key goes in a header: no cookies needed
     else:
         # setups from before pairing: an own cookie jar for the login cookie of PixxelSpool (with an app password),
-        # also for an address like 192.168.x.x
+        # also for an address like 192.168.x.x. Home Assistant lets go of it by itself when the entry is unloaded
         session = async_create_clientsession(hass, cookie_jar=CookieJar(unsafe=True))
-        entry.async_on_unload(session.close)
     api = PixxelSpoolApi(session, entry.data[CONF_URL], entry.data.get(CONF_PASSWORD, ""), entry.data.get(CONF_KEY, ""),
                          other=same_machine(entry.data[CONF_URL]) if "hassio" in hass.config.components else "")
     coordinator = PixxelSpoolCoordinator(hass, entry, api)
@@ -47,7 +46,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) 
         if ver and (dev := devices.async_get(hub.id)) and dev.sw_version != ver:
             devices.async_update_device(hub.id, sw_version=ver)
         for pid, p in ((coordinator.data or {}).get("printers") or {}).items():       # renamed in PixxelSpool
-            dev = devices.async_get_device(identifiers={(DOMAIN, f"{entry.entry_id}_{pid}")})
+            dev = find_device(devices, entry.entry_id, (DOMAIN, f"{entry.entry_id}_{pid}"))
             if dev and p.get("name") and dev.name != p["name"]:
                 devices.async_update_device(dev.id, name=p["name"])
     entry.async_on_unload(coordinator.async_add_listener(version))

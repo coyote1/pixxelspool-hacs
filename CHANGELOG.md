@@ -19,6 +19,13 @@
 - **Planned prints:** a print that starts by itself at its time now shows as the next print, with the attribute `start_at` and the time on
   the card. Before, the card said there was nothing in the queue. Needs PixxelSpool 1.4.2 or newer.
 - **Fixed:** a printer renamed in PixxelSpool gets its new name in Home Assistant right away.
+- **Setup and entities also in Spanish, French and Dutch**, following your Home Assistant. The entity ids stay as they are.
+- **Calmer cards:** an update only moves what has changed. Larger touch targets, better on narrow cards, and the keyboard focus is always
+  visible.
+- **Fixed:** a double tap on *Plate is empty, start* no longer starts the print. It really takes two taps.
+- **Fixed:** when the camera is switched off in PixxelSpool while somebody is watching, the picture ends and Home Assistant stops asking
+  for it.
+- **Fixed:** warnings in Home Assistant's log. Ready for Home Assistant 2027.8.
 
 ## 0.5.1 – Spools in the AMS
 

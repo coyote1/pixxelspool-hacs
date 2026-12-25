@@ -35,7 +35,7 @@ const TEXT = {
     spools: ["{0} spool", "{0} spools"], free: "{0} free", slot: "Slot {0}", empty: "Empty", progress: "Progress", ready: "Ready at", left: "{0} left", layer: "Layer {0}/{1}",
     idle: "Ready", prepare: "Preparing", running: "Printing", pause: "Paused", finish: "Finished", failed: "Failed", slicing: "Slicing", offline: "Off", unknown: "Unknown",
     storage: "Storage", in_ams: "in the AMS", no_slot: "Without a slot", buy: "To buy", way: "On the way", colors: ["{0} color", "{0} colors"], open: "Show in PixxelSpool", close: "Close",
-    e_need: "Needs “{0}” in PixxelSpool 1.4.0-beta.1 or newer (Options › Entities in Home Assistant).", e_off: "Switched off in PixxelSpool: “{0}” (Options › Entities in Home Assistant).",
+    e_need: "Needs “{0}” in PixxelSpool 1.4.0-beta.1 or newer (Options › Home Assistant › Entities).", e_off: "Switched off in PixxelSpool: “{0}” (Options › Home Assistant › Entities).",
     e_storage: "Spools in storage (list)", e_shopping: "To buy", e_used: "Filament today", no_printer: "No printer found.", no_such: "Printer “{0}” not found.", occupied: "Occupied",
     no_spools: "No spools in storage yet.", missing: "No PixxelSpool found. Set up the PixxelSpool integration first.", gone: "PixxelSpool can't be reached right now.",
     untagged: "Spool not assigned", refill: "Refill", tomorrow: "tomorrow", now: "printing",
@@ -50,7 +50,7 @@ const TEXT = {
     spools: ["{0} Rolle", "{0} Rollen"], free: "{0} frei", slot: "Platz {0}", empty: "Leer", progress: "Fortschritt", ready: "Fertig", left: "noch {0}", layer: "Schicht {0}/{1}",
     idle: "Bereit", prepare: "Bereitet vor", running: "Druckt", pause: "Pausiert", finish: "Fertig", failed: "Fehlgeschlagen", slicing: "Slicet", offline: "Aus", unknown: "Unbekannt",
     storage: "Lager", in_ams: "im AMS", no_slot: "Ohne Platz", buy: "Nachkaufen", way: "Unterwegs", colors: ["{0} Farbe", "{0} Farben"], open: "In PixxelSpool zeigen", close: "Schließen",
-    e_need: "Dafür muss in PixxelSpool (ab 1.4.0-beta.1) „{0}“ an sein (Optionen › Entitäten in Home Assistant).", e_off: "„{0}“ ist in PixxelSpool ausgeschaltet (Optionen › Entitäten in Home Assistant).",
+    e_need: "Dafür muss in PixxelSpool (ab 1.4.0-beta.1) „{0}“ an sein (Optionen › Home Assistant › Entitäten).", e_off: "„{0}“ ist in PixxelSpool ausgeschaltet (Optionen › Home Assistant › Entitäten).",
     e_storage: "Rollen im Lager (Liste)", e_shopping: "Nachkaufen", e_used: "Filament heute", no_printer: "Kein Drucker gefunden.", no_such: "Drucker „{0}“ nicht gefunden.", occupied: "Belegt",
     no_spools: "Noch keine Rollen im Lager.", missing: "PixxelSpool nicht gefunden. Richte zuerst die PixxelSpool-Integration ein.", gone: "PixxelSpool ist gerade nicht erreichbar.",
     untagged: "Rolle nicht zugeordnet", refill: "Refill", tomorrow: "morgen", now: "druckt",
@@ -62,10 +62,10 @@ const TEXT = {
     h_white: "Blanco", h_gray: "Gris", h_black: "Negro", h_brown: "Marrón Beige", h_red: "Rojo", h_orange: "Naranja", h_yellow: "Amarillo Dorado", h_green: "Verde", h_cyan: "Turquesa Cian", h_blue: "Azul", h_purple: "Morado Violeta", h_pink: "Rosa Magenta",
     shop: "Compras", printers: "Impresoras y AMS", nothing: "No hay nada que comprar.", shelf: "Estante", shelves: "Todos, para cambiar", hint_title: "Déjalo vacío para el nombre habitual",
     d_all: "Todo en una tarjeta: impresoras, AMS, almacén y compras", d_printer: "Qué se imprime, cuándo termina y los colores del AMS", d_storage: "Tu estante en colores: toca uno para ver cuánto queda", d_shopping: "Colores por comprar y los que están en camino",
-    spools: ["{0} bobina", "{0} bobinas"], free: "{0} libres", slot: "Lugar {0}", empty: "Vacío", progress: "Progreso", ready: "Termina", left: "quedan {0}", layer: "Capa {0}/{1}",
+    spools: ["{0} bobina", "{0} bobinas"], free: "{0} libres", slot: "Hueco {0}", empty: "Vacío", progress: "Progreso", ready: "Termina", left: "quedan {0}", layer: "Capa {0}/{1}",
     idle: "Lista", prepare: "Preparando", running: "Imprimiendo", pause: "En pausa", finish: "Terminada", failed: "Fallida", slicing: "Laminando", offline: "Apagada", unknown: "Desconocido",
-    storage: "Almacén", in_ams: "en el AMS", no_slot: "Sin lugar", buy: "Por comprar", way: "En camino", colors: ["{0} color", "{0} colores"], open: "Ver en PixxelSpool", close: "Cerrar",
-    e_need: "Necesita «{0}» en PixxelSpool 1.4.0-beta.1 o posterior (Opciones › Entidades en Home Assistant).", e_off: "«{0}» está desactivado en PixxelSpool (Opciones › Entidades en Home Assistant).",
+    storage: "Almacén", in_ams: "en el AMS", no_slot: "Sin hueco", buy: "Por comprar", way: "En camino", colors: ["{0} color", "{0} colores"], open: "Ver en PixxelSpool", close: "Cerrar",
+    e_need: "Necesita «{0}» en PixxelSpool 1.4.0-beta.1 o posterior (Opciones › Home Assistant › Entidades).", e_off: "«{0}» está desactivado en PixxelSpool (Opciones › Home Assistant › Entidades).",
     e_storage: "Bobinas en el almacén (lista)", e_shopping: "Por comprar", e_used: "Filamento hoy", no_printer: "No se encontró ninguna impresora.", no_such: "No se encontró la impresora «{0}».", occupied: "Ocupado",
     no_spools: "Aún no hay bobinas en el almacén.", missing: "No se encuentra PixxelSpool. Configura primero la integración PixxelSpool.", gone: "Ahora no se puede acceder a PixxelSpool.",
     untagged: "Bobina sin asignar", refill: "Recarga", tomorrow: "mañana", now: "imprime",
@@ -77,10 +77,10 @@ const TEXT = {
     h_white: "Blanc", h_gray: "Gris", h_black: "Noir", h_brown: "Marron Beige", h_red: "Rouge", h_orange: "Orange", h_yellow: "Jaune Or", h_green: "Vert", h_cyan: "Turquoise Cyan", h_blue: "Bleu", h_purple: "Violet", h_pink: "Rose Magenta",
     shop: "Achats", printers: "Imprimantes et AMS", nothing: "Rien à racheter.", shelf: "Étagère", shelves: "Toutes, pour basculer", hint_title: "Laisse vide pour le nom habituel",
     d_all: "Tout sur une carte : imprimantes, AMS, stock et achats", d_printer: "Ce qui s'imprime, l'heure de fin et les couleurs de l'AMS", d_storage: "Ton étagère en couleurs : touche-en une pour voir ce qu'il reste", d_shopping: "Les couleurs à racheter et celles en route",
-    spools: ["{0} bobine", "{0} bobines"], free: "{0} libres", slot: "Place {0}", empty: "Vide", progress: "Progression", ready: "Fin", left: "encore {0}", layer: "Couche {0}/{1}",
+    spools: ["{0} bobine", "{0} bobines"], free: "{0} libres", slot: "Emplacement {0}", empty: "Vide", progress: "Progression", ready: "Fin", left: "encore {0}", layer: "Couche {0}/{1}",
     idle: "Prête", prepare: "Préparation", running: "Imprime", pause: "En pause", finish: "Terminée", failed: "Échouée", slicing: "Découpe", offline: "Éteinte", unknown: "Inconnu",
-    storage: "Stock", in_ams: "dans l'AMS", no_slot: "Sans place", buy: "À racheter", way: "En route", colors: ["{0} couleur", "{0} couleurs"], open: "Voir dans PixxelSpool", close: "Fermer",
-    e_need: "Nécessite « {0} » dans PixxelSpool 1.4.0-beta.1 ou plus récent (Options › Entités dans Home Assistant).", e_off: "« {0} » est désactivé dans PixxelSpool (Options › Entités dans Home Assistant).",
+    storage: "Stock", in_ams: "dans l'AMS", no_slot: "Sans emplacement", buy: "À racheter", way: "En route", colors: ["{0} couleur", "{0} couleurs"], open: "Voir dans PixxelSpool", close: "Fermer",
+    e_need: "Nécessite « {0} » dans PixxelSpool 1.4.0-beta.1 ou plus récent (Options › Home Assistant › Entités).", e_off: "« {0} » est désactivé dans PixxelSpool (Options › Home Assistant › Entités).",
     e_storage: "Bobines en stock (liste)", e_shopping: "À racheter", e_used: "Filament aujourd'hui", no_printer: "Aucune imprimante trouvée.", no_such: "Imprimante « {0} » introuvable.", occupied: "Occupé",
     no_spools: "Pas encore de bobines en stock.", missing: "PixxelSpool introuvable. Configure d'abord l'intégration PixxelSpool.", gone: "PixxelSpool n'est pas joignable pour le moment.",
     untagged: "Bobine non attribuée", refill: "Recharge", tomorrow: "demain", now: "imprime",
@@ -95,7 +95,7 @@ const TEXT = {
     spools: ["{0} spoel", "{0} spoelen"], free: "{0} vrij", slot: "Plek {0}", empty: "Leeg", progress: "Voortgang", ready: "Klaar", left: "nog {0}", layer: "Laag {0}/{1}",
     idle: "Gereed", prepare: "Bereidt voor", running: "Print", pause: "Gepauzeerd", finish: "Klaar", failed: "Mislukt", slicing: "Slicet", offline: "Uit", unknown: "Onbekend",
     storage: "Opslag", in_ams: "in de AMS", no_slot: "Zonder plek", buy: "Bij te kopen", way: "Onderweg", colors: ["{0} kleur", "{0} kleuren"], open: "Tonen in PixxelSpool", close: "Sluiten",
-    e_need: "Hiervoor moet in PixxelSpool (vanaf 1.4.0-beta.1) ‘{0}’ aanstaan (Opties › Entiteiten in Home Assistant).", e_off: "‘{0}’ staat uit in PixxelSpool (Opties › Entiteiten in Home Assistant).",
+    e_need: "Hiervoor moet in PixxelSpool (vanaf 1.4.0-beta.1) ‘{0}’ aanstaan (Opties › Home Assistant › Entiteiten).", e_off: "‘{0}’ staat uit in PixxelSpool (Opties › Home Assistant › Entiteiten).",
     e_storage: "Spoelen in de opslag (lijst)", e_shopping: "Bij te kopen", e_used: "Filament vandaag", no_printer: "Geen printer gevonden.", no_such: "Printer ‘{0}’ niet gevonden.", occupied: "Bezet",
     no_spools: "Nog geen spoelen in de opslag.", missing: "PixxelSpool niet gevonden. Stel eerst de PixxelSpool-integratie in.", gone: "PixxelSpool is nu niet bereikbaar.",
     untagged: "Spoel niet toegewezen", refill: "Navulling", tomorrow: "morgen", now: "print",
@@ -114,10 +114,10 @@ const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 function paint(o) {
   const cs = colorsOf(o), one = hex(o?.color) || hex(o?.hex) || "#9a9890", all = cs.length > 1 ? cs : [one];
   const [r, g, b] = [0, 1, 2].map((i) => all.reduce((a, c) => a + rgb(c)[i], 0) / all.length), lum = 0.299 * r + 0.587 * g + 0.114 * b;
-  return { bg: cs.length > 1 ? `linear-gradient(135deg,${cs.join(",")})` : one, fg: lum > 150 ? "#111" : "#fff", many: cs.length > 1 };
+  return { bg: cs.length > 1 ? `linear-gradient(135deg,${cs.join(",")})` : one, fg: lum > 128 ? "#111" : "#fff", many: cs.length > 1 };
 }
 const style = (o) => { const p = paint(o); return `background:${p.bg};color:${p.fg}`; };
-const kg = (h, g) => (g == null ? "" : g < 1000 ? `${Math.round(g)} g` : `${(g / 1000).toLocaleString(h?.locale?.language || "en", { maximumFractionDigits: 2 })} kg`);
+const kg = (h, g) => (g == null ? "" : g < 1000 ? `${Math.round(g)}\u00a0g` : `${(g / 1000).toLocaleString(h?.locale?.language || "en", { maximumFractionDigits: 2 })}\u00a0kg`);
 
 // the color groups of "Find a spool"
 const HUES = ["white", "gray", "black", "brown", "red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink"];
@@ -135,7 +135,7 @@ function hueOf(c) {
 const huesOf = (o) => { const cs = colorsOf(o), one = hex(o?.color); return [...new Set((cs.length ? cs : one ? [one] : []).map(hueOf))]; };
 const plain = (v) => String(v ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
 const fileName = (v) => String(v || "").replace(/\.gcode\.3mf$|\.3mf$/i, "");
-const span = (min) => (min < 60 ? `${Math.round(min)} min` : `${Math.floor(min / 60)} h ${Math.round(min % 60)} min`);
+const span = (min) => (min < 60 ? `${Math.round(min)}\u00a0min` : `${Math.floor(min / 60)}\u00a0h\u00a0${Math.round(min % 60)}\u00a0min`);
 const balls = (cs, on) => (cs.length ? `<span class="balls">${cs.map((c, i) => `<i class="${on === i ? "on" : ""}${c ? "" : " no"}"${c ? ` style="background:${c}"` : ""}></i>`).join("")}</span>` : "");
 
 const SVG = {
@@ -149,6 +149,27 @@ const SVG = {
   camera: '<rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="m15.5 11 6-3.2v8.4l-6-3.2z"/>',
 };
 const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${SVG[k]}</svg>`;
+
+/** Make what is inside box look like html and touch only what differs: an update then moves nothing that stays the same
+ *  (the focus, the picture of the print, a bar that grows, the pulse of the slot in use). */
+function morph(box, html) {
+  const tpl = document.createElement("template"); tpl.innerHTML = html;
+  const id = (n) => `${n.nodeName} ${n.dataset?.k ?? ""} ${n.classList?.[0] ?? ""}`;
+  (function same(a, b) {
+    const old = [...a.childNodes], now = [...b.childNodes];
+    now.forEach((n, i) => {
+      const o = old[i];
+      if (!o) return a.append(n);
+      if (id(o) !== id(n) || n.classList?.contains("fresh")) return o.replaceWith(n);
+      if (n.nodeType !== 1) { if (o.data !== n.data) o.data = n.data; return; }
+      if (n.classList.contains("cam")) return;      // its picture comes from _cams
+      for (const x of [...o.attributes]) if (!n.hasAttribute(x.name)) o.removeAttribute(x.name);
+      for (const x of n.attributes) if (o.getAttribute(x.name) !== x.value) o.setAttribute(x.name, x.value);
+      same(o, n);
+    });
+    old.slice(now.length).forEach((o) => o.remove());
+  })(box, tpl.content);
+}
 
 /** The entities of the integration, by its own keys (hass.entities), so renamed ones are found too. */
 function collect(h, c) {
@@ -171,7 +192,7 @@ function collect(h, c) {
       // "AMS 1 · Slot 2" from the sensor; a slot that is not available has only its id, maybe with _2 at the end
       const m = ams && (/^AMS (\S+) · Slot (\d+)$/.exec(s.attributes.slot || "") || /_ams_([^_]+)_slot_(\d+)(?:_\d+)?$/.exec(e.entity_id)), ht = e.translation_key === "ams_ht" && (/^AMS HT (\d+)$/.exec(s.attributes.slot || "") || /_ams_ht_(\d+)(?:_\d+)?$/.exec(e.entity_id));      // a unit with one slot
       const unit = m ? `AMS ${m[1].toUpperCase()}` : ht ? `AMS HT ${ht[1]}` : "";
-      const name = m || ht ? null : s.attributes.friendly_name;
+      const name = m || ht ? null : s.attributes.friendly_name || e.name || "";
       if (!p.units.has(unit)) p.units.set(unit, []);
       p.units.get(unit).push({ id: e.entity_id, n: m ? Number(m[2]) : ht ? 1 : p.units.get(unit).length + 1, name, s });
     } else p[e.translation_key] = st(e);      // also next_print and the button start_next (only with advanced control)
@@ -193,7 +214,7 @@ const CSS = `
   --fill: rgba(255,255,255,.055); --edge: rgba(255,255,255,.08); --track: rgba(255,255,255,.09); --knob: #5b5a54; --shade: rgba(0,0,0,.25); --w1: rgba(255,95,126,.13); --w2: rgba(76,141,255,.13); --w3: rgba(255,196,80,.05); }
 :host([data-style=theme]) { --accent: var(--primary-color); --good: var(--success-color, #1a7f37); --warn: var(--warning-color, #b26b00); --bad: var(--error-color, #c62828); --ink: var(--primary-text-color); --quiet: var(--secondary-text-color);
   --line: var(--divider-color, rgba(127,127,127,.25)); --fill: color-mix(in srgb, var(--primary-text-color) 5%, transparent); --edge: transparent; --track: color-mix(in srgb, var(--primary-text-color) 9%, transparent);
-  --knob: var(--ha-card-background, var(--card-background-color, #fff)); --shade: transparent; }
+  --knob: var(--ha-card-background, var(--card-background-color, #fff)); --bg: var(--ha-card-background, var(--card-background-color, #fff)); --shade: transparent; }
 /* in the style of Bubble Card: own code, it only takes over the colors and corners set for Bubble Card (--bubble-…) */
 :host([data-style=bubble]) { --accent: var(--bubble-accent-color, var(--accent-color, var(--primary-color))); --good: var(--success-color, #1a7f37); --warn: var(--warning-color, #b26b00); --bad: var(--error-color, #c62828); --ink: var(--primary-text-color); --quiet: var(--secondary-text-color);
   --line: color-mix(in srgb, var(--primary-text-color) 10%, transparent); --fill: var(--bubble-main-background-color, var(--background-color-2, var(--secondary-background-color))); --edge: transparent; --shade: transparent; --track: color-mix(in srgb, var(--primary-text-color) 8%, transparent);
@@ -206,11 +227,11 @@ ha-card { display: block; overflow: hidden; container-type: inline-size; color: 
 .in { padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 1.35; }
 button, a { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
 button { appearance: none; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; text-align: left; }
-:is(button, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:is(button, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } :is(.pill, .seg button, .hues button):focus-visible { outline-offset: -2px; }      /* inside, where the parent cuts it off */
 .ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .q { color: var(--quiet); }
 .head { display: flex; align-items: center; gap: 9px; padding: 0 2px; min-height: 30px; }
-.brand { display: flex; align-items: center; gap: 9px; text-decoration: none; min-width: 0; border-radius: 10px; }
+.brand { display: flex; align-items: center; gap: 9px; min-height: 40px; margin: -5px 0; text-decoration: none; min-width: 0; border-radius: 10px; }
 .brand img { width: 28px; height: 28px; border-radius: 8px; flex: none; }
 .brand b { font-size: 17px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 5px 0; }
 .xx { font-weight: 800; }
@@ -220,23 +241,24 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 .box { background: var(--fill); border: 1px solid var(--edge); border-radius: 18px; padding: 12px; box-shadow: 0 6px 20px var(--shade); }
 .prow { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .prow .ic { width: 24px; height: 24px; color: var(--quiet); }
-.prow .n { min-width: 0; flex: 1; } .prow b { display: block; font-size: 15px; line-height: 1.25; }
+.prow .n { min-width: 0; flex: 1; } .prow b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font-size: 15px; line-height: 1.25; }
 .pic { width: 40px; height: 40px; flex: none; object-fit: contain; border-radius: 11px; background: var(--track); padding: 2px; }
 .pill .pic { width: 34px; height: 34px; border-radius: 50%; }
-.cbtn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 36px; height: 36px; margin: -4px 0; border-radius: 18px; background: var(--track); font-size: 13px; font-weight: 600; transition: background .2s, color .2s, transform .2s; }
+.cbtn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 40px; height: 40px; margin: -6px 0; border-radius: 20px; background: var(--track); font-size: 13px; font-weight: 600; transition: background .2s, color .2s, transform .2s; }
 .cbtn .ic { width: 20px; height: 20px; color: inherit; } .cbtn span { padding-right: 4px; } .cbtn:has(span) { padding: 0 12px; margin: 0; } .cbtn:active { transform: scale(.94); } .cbtn.on { background: var(--accent); color: #fff; }
 .cl { display: flex; justify-content: flex-end; margin-top: 10px; }
-.cam { position: relative; display: block; width: 100%; margin-top: 10px; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #101011; }
+.cam { position: relative; display: block; width: 100%; max-width: 720px; margin: 10px auto 0; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #101011; }
 .cam img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cam::before { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border-radius: 50%; border: 2px solid rgba(255,255,255,.2); border-top-color: rgba(255,255,255,.8); animation: spin .9s linear infinite; }
 .cam .q { position: absolute; inset: 0; display: none; place-items: center; color: rgba(255,255,255,.7); font-size: 13px; padding: 0 16px; text-align: center; }
 .cam.no::before, .cam.no img { display: none; } .cam.no .q { display: grid; } @keyframes spin { to { transform: rotate(1turn); } }
 .job { display: block; font-size: 12.5px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.state { flex: none; align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--quiet); }
+.state { flex: none; font-size: 13px; font-weight: 600; color: var(--quiet); }
 .state.go { color: var(--good); } .state.warn { color: var(--warn); } .state.bad { color: var(--bad); }
 .tiles2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 .dt { background: var(--track); border-radius: 13px; padding: 8px 11px 9px; min-width: 0; }
 .dt span { display: block; font-size: 12px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dt b { font-size: 20px; line-height: 1.25; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.dt .vl { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .dt .vl span { font-variant-numeric: tabular-nums; } .vl i { font-style: normal; }
 .pb { height: 4px; border-radius: 2px; background: var(--track); overflow: hidden; margin-top: 5px; } .pb i { display: block; height: 100%; border-radius: 2px; background: var(--accent); transition: width .6s; }
 .unit { margin-top: 11px; } .unit:first-child { margin-top: 0; }
 .lab { font-size: 12px; font-weight: 600; color: var(--quiet); margin: 0 2px 6px; display: flex; justify-content: space-between; gap: 8px; }
@@ -251,10 +273,10 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 .slot.on { box-shadow: 0 0 0 2px var(--card-ring, var(--bg)), 0 0 0 4px var(--accent); }
 .slot.on .k::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: currentColor; vertical-align: 1px; animation: pulse 1.8s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
-.seg { position: relative; display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: var(--track); overflow-x: auto; scrollbar-width: none; margin-bottom: 10px; } .seg::-webkit-scrollbar { display: none; }
-.seg button { flex: 1 0 auto; padding: 5px 12px; border-radius: 99px; font-size: 13px; color: var(--quiet); white-space: nowrap; text-align: center; }
+.seg { position: relative; display: flex; gap: 2px; padding: 0 3px; border-radius: 99px; background: var(--track); overflow-x: auto; scrollbar-width: none; margin-bottom: 10px; } .seg::-webkit-scrollbar { display: none; }
+.seg button { position: relative; isolation: isolate; flex: 1 0 auto; height: 40px; padding: 0 12px; border-radius: 99px; font-size: 13px; color: var(--quiet); white-space: nowrap; text-align: center; }
 .seg button span { margin-left: 4px; opacity: .7; font-variant-numeric: tabular-nums; }
-.seg button.on { background: var(--knob); color: var(--ink); font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.13); }
+.seg button.on { color: var(--ink); font-weight: 600; } .seg button.on::before { content: ""; position: absolute; z-index: -1; inset: 3px 0; border-radius: 99px; background: var(--knob); box-shadow: 0 1px 4px rgba(0,0,0,.13); }
 .shelf { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; max-width: calc(var(--n) * 62px); margin: 0 auto; }
 .sp { position: relative; aspect-ratio: 1; min-width: 0; border-radius: 22%; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255,255,255,.25); transition: transform .22s cubic-bezier(.3,1.5,.5,1), opacity .2s; }
 .sp.free { box-shadow: none; border: 1px dashed color-mix(in srgb, var(--quiet) 38%, transparent); }
@@ -266,15 +288,15 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 @media (hover: hover) { .slot:not(.none):hover { transform: translateY(-2px); } .sp:not(.free, .sel):hover { transform: scale(1.08); z-index: 1; } .brand:hover .xx i { transform: translateY(-4px); } }
 @container (min-width: 600px) { .sp .no { display: block; position: absolute; left: 10%; top: 8%; font-size: 10px; font-weight: 600; letter-spacing: -.02em; } .slot { height: 96px; } .duo { grid-template-columns: 1fr 1fr; } }
 .seg.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
-@container (max-width: 470px) { .shop .ic { display: none; } }
-@container (max-width: 330px) { .dots i:nth-child(n+2) { display: none; } }
+@container (max-width: 470px) { .shop .ic, .vl i { display: none; } }
 @container (max-width: 400px) { .slot { padding-left: 8px; padding-right: 8px; } .slot .c { font-size: 11.5px; letter-spacing: -.01em; } }
 @container (max-width: 360px) { .in { padding: 10px; } .fr { display: none; } .box { padding: 10px; } .slots { gap: 5px; } .slot { padding: 6px 5px 7px; } .slot .pc { right: 5px; font-size: 10px; } .slot:has(.pc) .k { visibility: hidden; } .slot .c { font-size: 10.5px; } .slot .m { font-size: 10px; } .shelf { gap: 3px; } .dots i:nth-child(n+4) { display: none; } }
 .det { display: flex; gap: 11px; align-items: center; margin-top: 10px; padding: 10px 11px; border-radius: 14px; background: var(--track); }
 .det .sw { width: 38px; height: 38px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px var(--line); }
 .det .t { flex: 1; min-width: 0; } .det b { display: block; line-height: 1.25; } .det .q { display: block; font-size: 12.5px; }
-.det a { display: inline-block; margin-top: 3px; font-size: 13px; color: var(--accent); text-decoration: none; font-weight: 500; }
-.det .cl { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: var(--quiet); flex: none; align-self: flex-start; } .det .cl .ic { width: 15px; height: 15px; stroke-width: 2; }
+.det a { position: relative; display: inline-block; margin-top: 3px; font-size: 13px; color: var(--accent); text-decoration: none; font-weight: 500; }
+.det a::after { content: ""; position: absolute; inset: -11px -8px; }
+.det .cl { width: 40px; height: 40px; margin: -6px -7px 0 0; display: grid; place-items: center; border-radius: 50%; color: var(--quiet); flex: none; align-self: flex-start; } .det .cl .ic { width: 15px; height: 15px; stroke-width: 2; }
 .low { color: var(--warn); font-weight: 600; }
 .duo { display: grid; grid-template-columns: repeat(var(--d, 2), minmax(0, 1fr)); gap: 10px; }
 .shop { display: flex; gap: 10px; align-items: center; min-width: 0; width: 100%; } .shop .ic { color: var(--accent); } .shop b, .shop .q { display: block; white-space: nowrap; } .shop .q { font-size: 12.5px; }
@@ -295,26 +317,30 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 .nx .up + .wait { margin-top: 5px; text-wrap: balance; } .later { font-size: 12.5px; color: var(--quiet); margin-top: 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .err { color: var(--bad); font-size: 13px; margin-top: 8px; }
 .sr { display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 99px; background: var(--track); color: var(--quiet); } .sr .ic { width: 18px; height: 18px; } .sr:focus-within { box-shadow: 0 0 0 2px var(--accent); }
 .sr input { flex: 1; min-width: 0; height: 42px; border: 0; background: none; outline: none; color: var(--ink); font: inherit; font-size: 16px; -webkit-user-select: text; user-select: text; } .sr input::placeholder { color: var(--quiet); opacity: 1; font-size: 14px; } .sr input::-webkit-search-cancel-button { display: none; }
-.sr .cl { width: 28px; height: 28px; margin-right: -6px; display: grid; place-items: center; border-radius: 50%; } .sr .cl .ic { width: 14px; height: 14px; stroke-width: 2.2; } .sr .cl[hidden] { display: none; }
-.hues { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 28px)); justify-content: space-between; gap: 6px; margin-top: 12px; padding: 0 3px; } .hues button { width: 100%; aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255,255,255,.3); transition: transform .2s cubic-bezier(.3,1.5,.5,1), opacity .2s; } .hues.has button:not(.on) { opacity: .35; } .hues button.on { transform: scale(1.15); box-shadow: 0 0 0 2px var(--accent); }
+.sr .cl { width: 40px; height: 40px; margin-right: -12px; display: grid; place-items: center; border-radius: 50%; } .sr .cl .ic { width: 14px; height: 14px; stroke-width: 2.2; } .sr .cl[hidden] { display: none; }
+.hues { display: grid; grid-template-columns: repeat(var(--m), minmax(0, 1fr)); margin: 8px 0 -6px; } .hues button { display: grid; place-items: center; height: 40px; border-radius: 12px; }      /* two rows on a phone: large enough for a finger */
+.hues i { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255,255,255,.3); transition: transform .2s cubic-bezier(.3,1.5,.5,1), opacity .2s; } .hues.has button:not(.on) i { opacity: .35; } .hues button.on i { transform: scale(1.1); box-shadow: 0 0 0 2px var(--accent); }
+@container (min-width: 520px) { .hues { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } }
 .fres { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; } .shelf.pick .sp.hit { opacity: 1; box-shadow: 0 0 0 2px var(--accent), 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent); } .shelf.pick.many .sp.hit:not(.sel) { box-shadow: 0 0 0 1.5px var(--accent); }
 .rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: -5px; } .row { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 6px 7px; border-radius: 12px; transition: background .15s; } .row.act { background: var(--track); }
 .row .sw { width: 30px; height: 30px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px var(--line); } .row .n { flex: 1; min-width: 0; } .row b, .row .q { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .row b { font-size: 14px; line-height: 1.25; } .row .q { font-size: 12.5px; }
 .row .amt { flex: none; text-align: right; font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; } .row .amt .lv { width: 46px; margin: 4px 0 0 auto; } .row .way { width: 18px; height: 18px; color: var(--accent); } .rows + .q { margin-top: 8px; font-size: 12.5px; }
 .met { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; } .met .dt { width: 100%; } .met .dt.on { box-shadow: 0 0 0 2px var(--accent); } .met .dt b { display: block; font-size: 18px; white-space: nowrap; }
-.bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 14px; } .bars button { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; font-size: 12px; color: var(--quiet); } .bars .bar { display: flex; align-items: flex-end; width: 100%; height: 74px; }
+.bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 14px -3px 0; } .bars button { padding: 0 3px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; font-size: 12px; color: var(--quiet); } .bars .bar { display: flex; align-items: flex-end; width: 100%; height: 74px; }
 .bars .bar i { display: block; width: 100%; max-width: 34px; margin: 0 auto; min-height: 3px; border-radius: 7px; background: color-mix(in srgb, var(--accent) 34%, transparent); transition: height .4s; } .bars .on .bar i { background: var(--accent); } .bars .on { color: var(--ink); font-weight: 600; }
 .sub { margin-top: 10px; font-size: 12.5px; color: var(--quiet); display: flex; justify-content: space-between; gap: 10px; }
-@media (hover: hover) { .row:hover { background: var(--track); } .hues button:hover { transform: scale(1.15); } }
+@media (hover: hover) { .row:hover { background: var(--track); } .hues button:hover i { transform: scale(1.1); } }
 @container (max-width: 400px) { .met .dt { padding-left: 8px; padding-right: 8px; } .met .dt b { font-size: 16px; } }
-@container (max-width: 330px) { .balls i { width: 14px; height: 14px; } .balls { gap: 3px; } .pill { gap: 8px; padding-right: 9px; } .met .dt b { font-size: 14.5px; } }
+@container (max-width: 340px) { .prow:has(.state) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 1px; } .prow > :is(.ic, .pic) { grid-row: 1 / 3; } .prow .state { grid-area: 2 / 2; } .prow .cbtn { grid-area: 1 / 3 / 3; }
+  .shop .dots, .go .balls, .vl span { display: none; } .dt { padding-left: 8px; padding-right: 8px; } .dt span { font-size: 11px; letter-spacing: -.02em; } .slots { gap: 4px; } .slot { padding-left: 4px; padding-right: 4px; } .slot .pc { right: 4px; } .slot .c { font-size: 10px; letter-spacing: -.03em; } .met { gap: 5px; } .met .dt { padding-left: 6px; padding-right: 6px; } }
+@container (max-width: 330px) { .balls i { width: 14px; height: 14px; } .balls { gap: 3px; } .pill { gap: 8px; padding-right: 9px; } .met .dt b { font-size: 13px; letter-spacing: -.04em; } }
 /* the style of Bubble Card: round bars on the dashboard's own background */
 :host([data-style=bubble]) .in { padding: 0; gap: 8px; } :host([data-style=bubble]) .box, :host([data-style=bubble]) .box.msg { border: 0; border-radius: var(--round); padding: 14px 16px; box-shadow: var(--bubble-box-shadow, none); } :host([data-style=bubble]) .pl { border-radius: var(--round); background: var(--fill); box-shadow: var(--bubble-box-shadow, none); }
 :host([data-style=bubble]) .head { padding: 0 8px; } :host([data-style=bubble]) .head::after { content: ""; order: 1; flex: 1; height: 6px; border-radius: 6px; background: var(--fill); } :host([data-style=bubble]) .head .sum { order: 2; margin-left: 0; } :host([data-style=bubble]) .brand img { border-radius: 50%; }
 :host([data-style=bubble]) .sp { border-radius: 50%; } :host([data-style=bubble]) .sp .no { display: none; } :host([data-style=bubble]) .sp .lv { left: 24%; right: 24%; bottom: 15%; } :host([data-style=bubble]) :is(.slot, .dt, .det) { border-radius: 20px; } :host([data-style=bubble]) .go-btn { border-radius: 99px; } :host([data-style=bubble]) .shop { min-height: 50px; padding: 6px 14px 6px 6px; } :host([data-style=bubble]) .shop .ic { display: block; box-sizing: content-box; padding: 9px; border-radius: 50%; background: var(--knob); } :host([data-style=bubble]) .bars .bar i { border-radius: 99px; } @container (max-width: 470px) { :host([data-style=bubble]) .dots i:nth-child(n+4) { display: none; } :host([data-style=bubble]) .shop { gap: 8px; padding-right: 12px; } } @container (max-width: 400px) { :host([data-style=bubble]) .shop .ic { display: none; } :host([data-style=bubble]) .shop { padding-left: 16px; } } :host([data-style=bubble]) .row { border-radius: 99px; }
 .msg { color: var(--quiet); padding: 4px 2px; } .box.msg { padding: 12px 14px; }
 .fresh { animation: up .26s cubic-bezier(.2,.9,.3,1); } @keyframes up { from { opacity: 0; transform: translateY(6px); } }
-@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 `;
 
 class PixxelSpoolCard extends HTMLElement {
@@ -328,7 +354,7 @@ class PixxelSpoolCard extends HTMLElement {
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" }).innerHTML = `<style>${CSS}</style><ha-card><div class="in"></div></ha-card>`;
       this.shadowRoot.addEventListener("click", (e) => this._click(e));
-      this.shadowRoot.addEventListener("error", (e) => { if (e.target.classList?.contains("pic")) e.target.outerHTML = icon("printer"); }, true);
+      this.shadowRoot.addEventListener("error", (e) => { if (e.target.classList?.contains("pic")) { (this._bad ||= new Set()).add(e.target.getAttribute("src")); e.target.outerHTML = icon("printer"); } }, true);
       this.shadowRoot.addEventListener("input", (e) => { if (e.target.classList?.contains("fi")) { this._q = e.target.value; this._hue = null; this._sel = null; this._found(); } });
     }
     if (this._h) this._update();
@@ -376,7 +402,7 @@ class PixxelSpoolCard extends HTMLElement {
     // while somebody types, the search field stays as it is: only what it finds is drawn again
     const fi = root.querySelector(".fi");
     if (fi && this.shadowRoot.activeElement === fi && d.any && Array.isArray(d.storage?.attributes?.spools)) { this._fresh = null; return this._found(); }
-    root.innerHTML = parts.join("");
+    morph(root, parts.join(""));
     this._edge(left); this._cams();
     if (foc) root.querySelector(`[data-k="${CSS_ESC(foc)}"]`)?.focus({ preventScroll: true });
     this._fresh = null;
@@ -402,8 +428,8 @@ class PixxelSpoolCard extends HTMLElement {
 
   /** In front of the printer's name: the picture of the print while there is one, else the icon. */
   _mark(p, busy) {
-    const s = p.print_picture, src = s?.attributes.entity_picture;
-    return busy && src && s.state !== "unavailable" ? `<img class="pic" src="${esc(src + (src.includes("?") ? "&" : "?") + "state=" + encodeURIComponent(s.state))}" alt="">` : icon("printer");
+    const s = p.print_picture, at = s?.attributes.entity_picture, src = at && at + (at.includes("?") ? "&" : "?") + "state=" + encodeURIComponent(s.state);
+    return busy && src && s.state !== "unavailable" && !this._bad?.has(src) ? `<img class="pic" src="${esc(src)}" alt="">` : icon("printer");
   }
 
   /** The moving picture of the camera, open by a tap (or always, show_camera). The <img> itself comes in _cams. */
@@ -461,8 +487,9 @@ class PixxelSpoolCard extends HTMLElement {
 
   async _press(id) {
     const p = this._d.printers.find((x) => x.id === id); if (!p?.start_next || this._start?.on) return;
+        if (this._sure === id && Date.now() - this._sureAt < 700) return;      // a double tap or a key held down is one tap
     clearTimeout(this._sureT);
-    if (this._sure !== id) { this._sure = id; this._start = null; this._sureT = setTimeout(() => { this._sure = null; this._draw(); }, 5000); return this._draw(); }
+    if (this._sure !== id) { this._sure = id; this._sureAt = Date.now(); this._start = null; this._sureT = setTimeout(() => { this._sure = null; this._draw(); }, 5000); return this._draw(); }
     this._sure = null; this._start = { id, on: true }; this._draw();
     let error = ""; try { await this._h.callService("button", "press", { entity_id: p.start_next.entity_id }); } catch (e) { error = e?.message || String(e); }
     this._start = error ? { id, error } : null; this._draw();
@@ -473,7 +500,7 @@ class PixxelSpoolCard extends HTMLElement {
     const there = new Set(this._d.storage.attributes.spools.flatMap(huesOf));
     const dots = HUES.filter((x) => there.has(x));
     return `<div class="box"><label class="sr">${icon("search")}<input class="fi" type="search" data-k="f" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(this._q || "")}" placeholder="${esc(t("search"))}" aria-label="${esc(t("search"))}"><button type="button" class="cl" data-k="fx" aria-label="${esc(t("close"))}"${this._q ? "" : " hidden"}>${icon("x")}</button></label>
-      <div class="hues${this._hue ? " has" : ""}" style="--n:${dots.length}">${dots.map((x) => `<button type="button" data-k="h:${x}" class="${this._hue === x ? "on" : ""}" aria-pressed="${this._hue === x}" style="background:${DOT[x]}" title="${esc(t("h_" + x))}" aria-label="${esc(t("h_" + x))}"></button>`).join("")}</div></div><div class="fres">${this._results(t)}</div>`;
+      <div class="hues${this._hue ? " has" : ""}" style="--n:${dots.length};--m:${dots.length > 6 ? Math.ceil(dots.length / 2) : dots.length}">${dots.map((x) => `<button type="button" data-k="h:${x}" class="${this._hue === x ? "on" : ""}" aria-pressed="${this._hue === x}" title="${esc(t("h_" + x))}" aria-label="${esc(t("h_" + x))}"><i style="background:${DOT[x]}"></i></button>`).join("")}</div></div><div class="fres">${this._results(t)}</div>`;
   }
 
   /** Every word must fit: the name, the color group in this language, the material, the brand, the number or the slot. */
@@ -495,7 +522,7 @@ class PixxelSpoolCard extends HTMLElement {
 
   _found() {
     const root = this.shadowRoot, box = root.querySelector(".fres"); if (!box) return;
-    box.innerHTML = this._results((...a) => tx(this._h, ...a)); root.querySelector(".sr .cl").hidden = !this._q;
+    morph(box, this._results((...a) => tx(this._h, ...a))); root.querySelector(".sr .cl").hidden = !this._q;
     root.querySelector(".hues").classList.toggle("has", !!this._hue); for (const b of root.querySelectorAll(".hues button")) { const on = b.dataset.k === "h:" + this._hue; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }
     this._edge(0);
   }
@@ -537,7 +564,7 @@ class PixxelSpoolCard extends HTMLElement {
     if (showP || this._d.printers.length > 1) {
       const pct = num(p.progress?.state), min = num(p.remaining?.state), cls = s === "running" || s === "finish" ? "go" : s === "pause" ? "warn" : s === "failed" ? "bad" : "";
       h += `<div class="prow">${this._mark(p, busy && showP)}<span class="n"><b>${esc(p.name)}</b>${busy && a.job && showP ? `<span class="job" title="${esc(a.job)}">${esc(fileName(a.job))}</span>` : ""}</span><span class="state ${cls}">${esc(t(off ? "offline" : s))}</span>${showP ? this._camBtn(p, t) : ""}</div>${showP ? this._camera(p, t) : ""}`;
-      if (showP && busy) h += `<div class="tiles2"><div class="dt"><span>${esc(t("progress"))}${a.layers ? " · " + esc(t("layer", Math.round(a.layer || 0), Math.round(a.layers))) : ""}</span><b>${pct != null ? Math.round(pct) + " %" : "–"}</b><div class="pb"><i style="width:${Math.max(0, Math.min(100, pct || 0))}%"></i></div></div>
+      if (showP && busy) h += `<div class="tiles2"><div class="dt"><span>${esc(t("progress"))}</span><div class="vl"><b>${pct != null ? Math.round(pct) + "\u00a0%" : "–"}</b>${a.layers ? `<span title="${esc(t("layer", Math.round(a.layer || 0), Math.round(a.layers)))}">${esc(t("layer", Math.round(a.layer || 0), Math.round(a.layers))).replace(/^\D+/, "<i>$&</i>")}</span>` : ""}</div><div class="pb"><i style="width:${Math.max(0, Math.min(100, pct || 0))}%"></i></div></div>
         <div class="dt"><span>${esc(t("ready"))}</span><b>${min ? esc(this._clock(min, t)) : "–"}</b><span>${min ? esc(t("left", span(min))) : "&nbsp;"}</span></div></div>`;
     }
     return `<div class="box">${h}${this._units(units, t, busy)}</div>`;
@@ -633,7 +660,7 @@ class PixxelSpoolCard extends HTMLElement {
     if (k[0] === "d") { this._day = Number(k.slice(2)); return this._draw(); }
     if (k[0] === "p") { this._open = this._open === k ? null : k; this._sel = null; return this._draw("open"); }
     if (k === "x") { this._sel = null; return this._draw(); }
-    if (k[0] === "t") { this._tab = Number(k.slice(2)); this._sel = null; this._draw("tab"); return this.shadowRoot.querySelector(".seg .on")?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); }
+    if (k[0] === "t") { this._tab = Number(k.slice(2)); this._sel = null; this._draw("tab"); return this.shadowRoot.querySelector(".seg .on")?.scrollIntoView({ block: "nearest", inline: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
     if (k[0] === "o") { this._open = this._open === k.slice(2) ? null : k.slice(2); return this._draw("open"); }
     this._sel = this._sel === k ? null : k; this._draw("sel");
   }

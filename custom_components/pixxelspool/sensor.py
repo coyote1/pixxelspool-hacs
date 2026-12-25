@@ -1,18 +1,15 @@
 """Sensors: stock, usage and the print queue of PixxelSpool; state, spool and AMS slots of each printer."""
 from __future__ import annotations
 
-from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from homeassistant.const import PERCENTAGE, UnitOfMass, UnitOfTime
-from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity import EntityCategory
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.util import dt as dt_util
-
-from . import PixxelSpoolConfigEntry
 import re
 
-from homeassistant.util import slugify
+from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
+from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfMass, UnitOfTime
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.util import dt as dt_util, slugify
 
+from . import PixxelSpoolConfigEntry
 from .entity import PixxelSpoolEntity, PrinterEntity, SpoolEntity, each_printer, each_spool, forget_spools, sync_platform, want_id
 
 STATES = ["idle", "prepare", "running", "pause", "finish", "failed", "slicing", "offline", "unknown"]

@@ -28,6 +28,7 @@ class PrinterCamera(PrinterEntity, Camera):
     def __init__(self, coordinator, pid):
         PrinterEntity.__init__(self, coordinator, pid, "camera")
         Camera.__init__(self)
+        self._gone = False
         self._attr_brand, self._attr_model = "Bambu Lab", (self.printer or {}).get("model") or None
 
     def wanted(self, data: dict) -> bool:
@@ -38,6 +39,10 @@ class PrinterCamera(PrinterEntity, Camera):
     def available(self) -> bool:
         return super().available and bool((self.printer or {}).get("connected"))
 
+    async def async_will_remove_from_hass(self) -> None:
+        self._gone = True       # switched off in PixxelSpool, or the entry is unloaded: open streams end
+        await super().async_will_remove_from_hass()
+
     async def async_camera_image(self, width: int | None = None, height: int | None = None) -> bytes | None:
         try:
             return await self.coordinator.api.picture("/api/camera/snapshot", self.printer_id)
@@ -47,13 +52,15 @@ class PrinterCamera(PrinterEntity, Camera):
 
     async def handle_async_mjpeg_stream(self, request: web.Request) -> web.StreamResponse | None:
         """The moving picture, passed on as it comes. PixxelSpool ends its stream after 10 minutes: it is opened again
-        as long as somebody looks."""
+        as long as somebody looks and the entity is there."""
         out = web.StreamResponse(headers={"Content-Type": "multipart/x-mixed-replace; boundary=frame", "Cache-Control": "no-store"})
         await out.prepare(request)
-        while self.available:
+        while self.available and not self._gone:
             try:
                 async for part in self.coordinator.api.stream("/api/camera/stream", self.printer_id):
                     await out.write(part)
+                    if self._gone:
+                        return out
             except (ConnectionResetError, aiohttp.ClientConnectionResetError):
                 break       # nobody looks any more
             except PixxelSpoolError as err:

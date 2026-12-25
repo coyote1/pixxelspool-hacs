@@ -46,6 +46,14 @@ def link(url: str) -> str:
     return str(u.with_host("homeassistant.local")).rstrip("/") if u.host in ("127.0.0.1", "localhost", "::1") else url
 
 
+def find_device(devices: dr.DeviceRegistry, entry_id: str, identifier: tuple[str, str]) -> dr.DeviceEntry | None:
+    """The device with this identifier. Newer versions of Home Assistant look within one entry (async_get_device is gone
+    in 2027.8), older ones only have the other call."""
+    if hasattr(devices, "async_get_device_by_identifier"):
+        return devices.async_get_device_by_identifier(identifier, entry_id)
+    return devices.async_get_device(identifiers={identifier})
+
+
 def hub_fields(coordinator: PixxelSpoolCoordinator) -> dict:
     """The PixxelSpool device, as keyword arguments (for the device registry and DeviceInfo alike)."""
     entry = coordinator.config_entry
@@ -116,7 +124,7 @@ def forget_spools(coordinator: PixxelSpoolCoordinator) -> None:
             reg.async_remove(ent.entity_id)
     if not here:
         devices = dr.async_get(coordinator.hass)
-        if dev := devices.async_get_device(identifiers={spools_device(coordinator)}):
+        if dev := find_device(devices, coordinator.config_entry.entry_id, spools_device(coordinator)):
             devices.async_remove_device(dev.id)
 
 
