@@ -114,7 +114,7 @@ const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 function paint(o) {
   const cs = colorsOf(o), one = hex(o?.color) || hex(o?.hex) || "#9a9890", all = cs.length > 1 ? cs : [one];
   const [r, g, b] = [0, 1, 2].map((i) => all.reduce((a, c) => a + rgb(c)[i], 0) / all.length), lum = 0.299 * r + 0.587 * g + 0.114 * b;
-  return { bg: cs.length > 1 ? `linear-gradient(135deg,${cs.join(",")})` : one, fg: lum > 128 ? "#111" : "#fff", many: cs.length > 1 };
+  return { bg: cs.length > 1 ? `linear-gradient(135deg,${cs.join(",")})` : one, fg: lum > 150 ? "#111" : "#fff", many: cs.length > 1 };
 }
 const style = (o) => { const p = paint(o); return `background:${p.bg};color:${p.fg}`; };
 const kg = (h, g) => (g == null ? "" : g < 1000 ? `${Math.round(g)}\u00a0g` : `${(g / 1000).toLocaleString(h?.locale?.language || "en", { maximumFractionDigits: 2 })}\u00a0kg`);
