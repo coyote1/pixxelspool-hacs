@@ -179,7 +179,8 @@ class PrinterEntity(Switchable, CoordinatorEntity[PixxelSpoolCoordinator]):
             await coro
         except PixxelSpoolError as err:
             raise HomeAssistantError(str(err)) from err
-        await self.coordinator.async_request_refresh()
+        # at once: async_request_refresh waits up to 10 s after another refresh, a switch jumps back in the dashboard until then
+        await self.coordinator.async_refresh()
 
 
 def sync_platform(coordinator: PixxelSpoolCoordinator, add, make) -> callable:

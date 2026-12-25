@@ -28,6 +28,7 @@
 - **Fixed:** a double tap on *Plate is empty, start* no longer starts the print. It really takes two taps.
 - **Fixed:** when the camera is switched off in PixxelSpool while somebody is watching, the picture ends and Home Assistant stops asking
   for it.
+- **Fixed:** the light and the other controls show their new state at once. Used twice in a row, the switch jumped back for up to 10 seconds.
 - **Fixed:** warnings in Home Assistant's log. Ready for Home Assistant 2027.8.
 
 ## 0.5.1 – Spools in the AMS
