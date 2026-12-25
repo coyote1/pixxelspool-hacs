@@ -32,7 +32,7 @@ class PrinterCamera(PrinterEntity, Camera):
         self._attr_brand, self._attr_model = "Bambu Lab", (self.printer or {}).get("model") or None
 
     def wanted(self, data: dict) -> bool:
-        """Only while the camera is switched on in PixxelSpool (1.4.2 and later say so)."""
+        """Only while the camera is switched on in PixxelSpool (1.5 and later say so)."""
         return super().wanted(data) and bool((data.get("printers", {}).get(self.printer_id) or {}).get("camera"))
 
     @property

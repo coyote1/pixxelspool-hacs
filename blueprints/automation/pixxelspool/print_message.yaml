@@ -1,0 +1,136 @@
+blueprint:
+  name: "PixxelSpool: message when a print is finished"
+  description: >-
+    A message on your phone and watch when a print is finished or has failed, with what the camera of the printer sees.
+
+
+    With the camera switched off in PixxelSpool, the picture is the one of the print. Make one automation for each phone.
+  domain: automation
+  author: pixxelhoff
+  source_url: https://github.com/pixxelhoff/pixxelspool-hacs/blob/main/blueprints/automation/pixxelspool/print_message.yaml
+  homeassistant:
+    min_version: 2024.12.0
+  input:
+    phone:
+      name: Phone
+      description: A phone or tablet with the Home Assistant app.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    printers:
+      name: Printers
+      description: Only these printers. Leave it empty for all of them.
+      default: []
+      selector:
+        device:
+          multiple: true
+          filter:
+            - integration: pixxelspool
+              manufacturer: Bambu Lab
+    failed:
+      name: Failed prints too
+      default: true
+      selector:
+        boolean:
+    picture:
+      name: Picture
+      default: camera
+      selector:
+        select:
+          options:
+            - label: Camera
+              value: camera
+            - label: The print
+              value: print
+            - label: None
+              value: "none"
+    language:
+      name: Language of the message
+      default: en
+      selector:
+        select:
+          options:
+            - label: English
+              value: en
+            - label: Deutsch
+              value: de
+            - label: Español
+              value: es
+            - label: Français
+              value: fr
+            - label: Nederlands
+              value: nl
+    more:
+      name: More settings
+      icon: mdi:cog
+      collapsed: true
+      input:
+        events:
+          name: Events of PixxelSpool
+          description: Only to change when you renamed this entity.
+          default: event.pixxelspool_events
+          selector:
+            entity:
+              filter:
+                - integration: pixxelspool
+                  domain: event
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: state
+    entity_id: !input events
+
+variables:
+  printers: !input printers
+  failed: !input failed
+  picture: !input picture
+  language: !input language
+  event: "{{ trigger.to_state.attributes.get('event_type', '') if trigger.to_state else '' }}"
+  printer_id: "{{ trigger.to_state.attributes.get('printer_id', '') if trigger.to_state else '' }}"
+  # the device of the printer the event is about: its identifier ends with the printer's id in PixxelSpool
+  device: >-
+    {% set ns = namespace(found='') %}
+    {% for d in integration_entities('pixxelspool') | map('device_id') | reject('none') | unique %}
+      {% for i in device_attr(d, 'identifiers') or [] if (i | list)[1].endswith('_' ~ printer_id) %}
+        {% set ns.found = d %}
+      {% endfor %}
+    {% endfor %}
+    {{ ns.found }}
+
+conditions:
+  # a new event, not the last one shown again after a restart
+  - condition: template
+    value_template: >-
+      {{ trigger.from_state is not none and trigger.to_state is not none
+         and trigger.from_state.state != 'unavailable' and trigger.to_state.state not in ('unavailable', 'unknown')
+         and trigger.from_state.state != trigger.to_state.state }}
+  - condition: template
+    value_template: "{{ event == 'print_finished' or (failed and event == 'print_failed') }}"
+  - condition: template
+    value_template: "{{ printers | count == 0 or device in printers }}"
+
+actions:
+  - variables:
+      job: "{{ (trigger.to_state.attributes.get('job') or '') | replace('.gcode.3mf', '') }}"
+      printer: "{{ (trigger.to_state.attributes.get('printer') or '') }}"
+      next: "{{ (trigger.to_state.attributes.get('next') or '') | replace('.gcode.3mf', '') }}"
+      words: >-
+        {{ {'en': ['Print finished', 'Print failed', 'Next'], 'de': ['Druck fertig', 'Druck fehlgeschlagen', 'Als Nächstes'],
+            'es': ['Impresión terminada', 'Impresión fallida', 'Siguiente'], 'fr': ['Impression terminée', 'Échec de l’impression', 'Ensuite'],
+            'nl': ['Print klaar', 'Print mislukt', 'Hierna']}[language] }}
+      entities: "{{ device_entities(device) if device else [] }}"
+      camera: "{{ entities | select('match', 'camera[.]') | reject('is_state', 'unavailable') | first | default('') }}"
+      plate: "{{ entities | select('match', 'image[.]') | reject('is_state', 'unavailable') | first | default('') }}"
+      image: >-
+        {% if picture == 'camera' and camera %}/api/camera_proxy/{{ camera }}
+        {% elif picture != 'none' and plate %}/api/image_proxy/{{ plate }}{% endif %}
+  - domain: mobile_app
+    type: notify
+    device_id: !input phone
+    title: "{{ words[1 if event == 'print_failed' else 0] }}"
+    message: "{{ [printer ~ ': ' ~ job if job else printer] | first }}{{ '\n' ~ words[2] ~ ': ' ~ next if next and event == 'print_finished' }}"
+    data: >-
+      {{ dict({'group': 'PixxelSpool', 'channel': 'PixxelSpool', 'tag': 'pixxelspool-ha-print-' ~ printer_id}, **({'image': image | trim} if image | trim else {})) }}

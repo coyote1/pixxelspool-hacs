@@ -29,7 +29,7 @@ class PrintPicture(PrinterEntity, ImageEntity):
         self._look()
 
     def wanted(self, data: dict) -> bool:
-        """PixxelSpool before 1.4.2 has no picture to give."""
+        """PixxelSpool before 1.5 has no picture to give."""
         return super().wanted(data) and "picture" in (data.get("printers", {}).get(self.printer_id) or {})
 
     @property

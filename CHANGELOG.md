@@ -3,9 +3,9 @@
 ## 0.6.0 – The camera and a sensor for each spool
 
 - **The camera of each printer** as an entity, live. It appears when the camera is switched on in PixxelSpool, and PixxelSpool connects to it
-  only while somebody looks. Needs PixxelSpool 1.4.2 or newer.
+  only while somebody looks. Needs PixxelSpool 1.5 or newer.
 - **The picture of the print** as an entity: the build plate of the running or last print, for cards, icons and messages. Needs PixxelSpool
-  1.4.2 or newer.
+  1.5 or newer.
 - **Both on the dashboard cards:** while it prints, the printer shows its print instead of an icon. The new button opens the camera on the card,
   a tap on the picture opens it large. *Always show the camera* is in the editor.
 - **A sensor for each spool:** what is left in grams, with color, material, brand, its place in your storage and the printer and AMS slot
@@ -15,9 +15,12 @@
 - **Fixed:** with PixxelSpool as a Home Assistant app, all entities could be unavailable for some minutes after another app had
   restarted, as `homeassistant.local` led to the wrong address for a while. The connection now takes the direct way on the same machine
   then, and new setups suggest it right away. Found by @mohoel, thank you!
+- **Three blueprints** for automations, imported with one tap from the README: a message with the camera picture when a print is finished
+  or has failed, the light off some time after the print, and a message when filament runs low. The messages in English, German, Spanish,
+  French or Dutch, on the phone and the watch.
 - **Change the address:** Settings › Devices & services › PixxelSpool › ⋮ › *Reconfigure*. The pairing and all entities stay.
 - **Planned prints:** a print that starts by itself at its time now shows as the next print, with the attribute `start_at` and the time on
-  the card. Before, the card said there was nothing in the queue. Needs PixxelSpool 1.4.2 or newer.
+  the card. Before, the card said there was nothing in the queue. Needs PixxelSpool 1.5 or newer.
 - **Fixed:** a printer renamed in PixxelSpool gets its new name in Home Assistant right away.
 - **Setup and entities also in Spanish, French and Dutch**, following your Home Assistant. The entity ids stay as they are.
 - **Calmer cards:** an update only moves what has changed. Larger touch targets, better on narrow cards, and the keyboard focus is always

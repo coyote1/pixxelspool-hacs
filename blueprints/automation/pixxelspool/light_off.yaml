@@ -1,0 +1,104 @@
+blueprint:
+  name: "PixxelSpool: light off after a print"
+  description: >-
+    Switches the light of a printer off some time after a print has finished or failed: time enough for the bed to cool down
+    and for you to take the print off. When the next print begins before that, the light stays on.
+
+
+    You can also have it switched on when a print begins.
+  domain: automation
+  author: pixxelhoff
+  source_url: https://github.com/pixxelhoff/pixxelspool-hacs/blob/main/blueprints/automation/pixxelspool/light_off.yaml
+  homeassistant:
+    min_version: 2024.12.0
+  input:
+    status:
+      name: Status of the printer
+      description: "The sensor Status of the printer, for example sensor.pixxelspool_h2c_status."
+      selector:
+        entity:
+          filter:
+            - integration: pixxelspool
+              domain: sensor
+              device_class: enum
+    light:
+      name: Light
+      description: The light of this printer, or any other light or switch.
+      selector:
+        entity:
+          filter:
+            - domain: light
+            - domain: switch
+    minutes:
+      name: Off after
+      default: 45
+      selector:
+        number:
+          min: 0
+          max: 240
+          step: 5
+          unit_of_measurement: min
+    start:
+      name: "On when a print begins"
+      default: false
+      selector:
+        boolean:
+
+mode: restart
+
+triggers:
+  - trigger: state
+    entity_id: !input status
+    to:
+      - finish
+      - failed
+    not_from:
+      - unavailable
+      - unknown
+      - "offline"
+      - finish
+      - failed
+    id: over
+  - trigger: state
+    entity_id: !input status
+    to:
+      - prepare
+      - running
+    from:
+      - idle
+      - finish
+      - failed
+    id: begins
+
+variables:
+  start: !input start
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: over
+        sequence:
+          - delay:
+              minutes: !input minutes
+          # not while the next print runs; a printer that is off or out of sight by then does not keep the light on
+          - condition: not
+            conditions:
+              - condition: state
+                entity_id: !input status
+                state:
+                  - prepare
+                  - running
+                  - pause
+                  - slicing
+          - action: homeassistant.turn_off
+            target:
+              entity_id: !input light
+      - conditions:
+          - condition: trigger
+            id: begins
+          - "{{ start }}"
+        sequence:
+          - action: homeassistant.turn_on
+            target:
+              entity_id: !input light

@@ -21,7 +21,7 @@ Always, also without advanced control in PixxelSpool:
 - **PixxelSpool:** spools, free storage slots, colors to buy again, filament used and its cost today
 - **Each printer:** status, progress, time left, the current spool, each AMS slot with its spool, *Not enough filament*
 - **Each printer:** its light, its camera, live, when it is switched on in PixxelSpool, and the picture of the print: the build plate of the
-  running or last one (camera and picture need PixxelSpool 1.4.2 or newer)
+  running or last one (camera and picture need PixxelSpool 1.5 or newer)
 - **Events** for automations: print finished, print failed, not enough filament, spool almost empty, spool empty, below the minimum stock
 
 Only with advanced control on in PixxelSpool (Options › Advanced control), else these entities are not created:
