@@ -10,6 +10,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util, slugify
 
 from . import PixxelSpoolConfigEntry
+from .const import ACTIVE
 from .entity import PixxelSpoolEntity, PrinterEntity, SpoolEntity, each_printer, each_spool, forget_spools, sync_platform, want_id
 
 STATES = ["idle", "prepare", "running", "pause", "finish", "failed", "slicing", "offline", "unknown"]
@@ -257,7 +258,10 @@ class PrinterRemaining(PrinterEntity, SensorEntity):
     @property
     def native_value(self):
         p = self.printer or {}
-        return int(p.get("remaining_min") or 0) if p.get("connected") else None
+        left = p.get("remaining_min")
+        if not p.get("connected") or (left is None and p.get("state") in ACTIVE):
+            return None                     # a print that prepares does not know it yet: that is not "0 minutes"
+        return int(left or 0)
 
 
 class PrinterNext(PrinterEntity, SensorEntity):
