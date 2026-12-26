@@ -36,6 +36,7 @@
 - **Fixed:** another printer model at the same place in PixxelSpool gets its own buttons (print head or bed), and its device the right model.
 - **Fixed:** the light and the other controls show their new state at once. Used twice in a row, the switch jumped back for up to 10 seconds.
 - **Fixed:** warnings in Home Assistant's log. Ready for Home Assistant 2027.8.
+- **Fixed:** after an update of PixxelSpool to 1.5, spools used up earlier the same day are not reported as used up once more.
 
 ## 0.5.1 – Spools in the AMS
 
