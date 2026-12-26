@@ -21,6 +21,7 @@
 - **Change the address:** Settings › Devices & services › PixxelSpool › ⋮ › *Reconfigure*. The pairing and all entities stay.
 - **Planned prints:** a print that starts by itself at its time now shows as the next print, with the attribute `start_at` and the time on
   the card. Before, the card said there was nothing in the queue. Needs PixxelSpool 1.5 or newer.
+- **Fixed:** *Time left* is unknown while a print prepares and the printer does not know it yet, instead of 0 minutes.
 - **Fixed:** a printer renamed in PixxelSpool gets its new name in Home Assistant right away.
 - **Setup and entities also in Spanish, French and Dutch**, following your Home Assistant. The entity ids stay as they are,
   and the attributes of the AMS slots, the current spool and the next print have readable names.

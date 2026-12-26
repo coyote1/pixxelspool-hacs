@@ -19,7 +19,8 @@ This integration connects [PixxelSpool](https://github.com/pixxelhoff/PixxelSpoo
 Always, also without advanced control in PixxelSpool:
 
 - **PixxelSpool:** spools, free storage slots, colors to buy again, filament used and its cost today
-- **Each printer:** status, progress, time left, the current spool, each AMS slot and external spool, *Not enough filament*, its light
+- **Each printer:** status, progress, time left, the current spool, each AMS slot, *Not enough filament*, its light. The external
+  spool holders are off at first, switch them on under *Entities* (see below)
 - **Each printer:** its camera, live, when it is switched on in PixxelSpool, and the picture of the print: the build plate of the
   running or last one (both need PixxelSpool 1.5 or newer)
 - **Events** for automations: print finished, print failed, not enough filament, spool almost empty, spool empty, below the minimum stock
