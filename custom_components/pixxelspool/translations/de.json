@@ -131,10 +131,10 @@
             "name": "Im AMS"
           },
           "overflow": {
-            "name": "Überlauf"
+            "name": "Reserve"
           },
           "without_tag": {
-            "name": "Ohne Etikett"
+            "name": "Ohne Bambu-Tag"
           }
         }
       },
@@ -314,7 +314,7 @@
         }
       },
       "external_spool": {
-        "name": "Externe Rolle{n}",
+        "name": "Externe Spule{n}",
         "state": {
           "empty": "Leer",
           "occupied": "Belegt"

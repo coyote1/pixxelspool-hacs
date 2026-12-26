@@ -131,10 +131,10 @@
             "name": "In the AMS"
           },
           "overflow": {
-            "name": "Overflow"
+            "name": "Reserve"
           },
           "without_tag": {
-            "name": "Without tag"
+            "name": "Without Bambu tag"
           }
         }
       },

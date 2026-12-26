@@ -15,6 +15,7 @@ from .const import ACTIVE, DOMAIN, SCAN_INTERVAL
 
 _LOGGER = logging.getLogger(__name__)
 QUIET = {"reader", "readerror", "testscan", "toast", "wreaders", "halinks"}     # live messages that change nothing shown here
+SENT_BEFORE = 10      # PixxelSpool before 1.5 sends only the last spools used up, this many
 AUTH_RETRY = 600      # seconds: the live channel after its key was not accepted (the regular poll starts the re-pairing)
 
 
@@ -99,8 +100,11 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
                 fired["not_enough_filament"] = job
                 self._fire("not_enough_filament", {**base, "job": p.get("job"),
                                                    "missing": [f"{x.get('spool') or x.get('slot')}: {x.get('need_g')} g / {x.get('have_g')} g" for x in p["short"]]})
-        gone = {x.get("id") for x in old.get("emptied") or []}
-        for x in new.get("emptied") or []:
+        gone = [x.get("id") for x in old.get("emptied") or []]
+        empty = (new.get("emptied") or []) if "emptied" in old else []      # the last one used up comes first
+        if len(gone) == SENT_BEFORE and (known := [i for i, x in enumerate(empty) if x.get("id") in gone]):
+            empty = empty[:known[-1]]       # what follows was used up before those: cut off until now, no news
+        for x in empty:
             if x.get("id") not in gone:
                 self._fire("spool_empty", {"spool": x.get("name"), "color": x.get("hex"), "spool_id": x.get("id")})
         # by the color's number, if PixxelSpool sends it: its name changes with PixxelSpool's language
