@@ -55,6 +55,7 @@ class HubSensor(PixxelSpoolEntity, SensorEntity):
 class QueueCount(HubSensor):
     """The print queue: it starts prints only with advanced control in PixxelSpool, so only then."""
     _attr_state_class = SensorStateClass.MEASUREMENT
+    _unrecorded_attributes = frozenset({"prints"})
     needs_advanced = True
 
     def __init__(self, coordinator):
@@ -127,7 +128,8 @@ class FreeSlots(HubSensor):
 
 class Shopping(HubSensor):
     """Colors to buy: below the minimum stock, the last spool almost empty or used up, and the ones on the shopping list
-    (why: below_min, low, used_up, noted, ordered)."""
+    (why: below_min, low, used_up, noted, ordered). With every color ever used up the list gets too long for the recorder."""
+    _unrecorded_attributes = frozenset({"colors"})
 
     def __init__(self, coordinator):
         super().__init__(coordinator, "shopping")
