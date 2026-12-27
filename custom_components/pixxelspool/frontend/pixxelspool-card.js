@@ -148,6 +148,7 @@ const SVG = {
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
   camera: '<rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="m15.5 11 6-3.2v8.4l-6-3.2z"/>',
 };
+const nextOf = (p) => `${p.id} ${p.next_print?.state} ${p.next_print?.attributes?.plate}`;
 const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${SVG[k]}</svg>`;
 
 /** Make what is inside box look like html and touch only what differs: an update then moves nothing that stays the same
@@ -480,7 +481,7 @@ class PixxelSpoolCard extends HTMLElement {
       const at = a.start_at ? new Date(a.start_at) : null, when = at && this._clock((at - Date.now()) / 60000, t);
       const st = this._start?.id === p.id ? this._start : null, rest = (a.after || []).map(fileName);
       const act = st?.on ? `<button type="button" class="go-btn" disabled>${esc(t("sending"))}</button>` : at ? `<div class="q wait">${esc(t("timed", when))}</div>` : busy ? `<div class="q wait">${esc(min ? t("when_done_at", this._clock(min, t)) : t("when_done"))}</div>` : a.held ? link(t("held")) : off ? "" : !can ? link(t("in_app"))
-        : this._sure === p.id ? `<button type="button" class="go-btn sure" data-k="n:${esc(p.id)}">${esc(t("sure"))}</button>` : `<button type="button" class="go-btn" data-k="n:${esc(p.id)}">${icon("play")}${esc(t("start"))}</button>`;
+        : this._sure === nextOf(p) ? `<button type="button" class="go-btn sure" data-k="n:${esc(p.id)}">${esc(t("sure"))}</button>` : `<button type="button" class="go-btn" data-k="n:${esc(p.id)}">${icon("play")}${esc(t("start"))}</button>`;
       return `<div class="box nx">${top}<div class="up"><span class="n"><b>${esc(x.state)}</b><span class="q">${esc(facts)}</span></span>${balls((a.colors || []).map(hex).filter(Boolean).slice(0, 6))}</div>${act}${st?.error ? `<div class="err">${esc(st.error)}</div>` : ""}${
         rest.length ? `<div class="later">${esc(t("after", rest.slice(0, 2).join(", ")))}${rest.length > 2 ? ` · ${esc(t("more", rest.length - 2))}` : ""}</div>` : ""}</div>`;
     }).join("");
@@ -488,9 +489,10 @@ class PixxelSpoolCard extends HTMLElement {
 
   async _press(id) {
     const p = this._d.printers.find((x) => x.id === id); if (!p?.start_next || this._start?.on) return;
-        if (this._sure === id && Date.now() - this._sureAt < 700) return;      // a double tap or a key held down is one tap
+    const sure = nextOf(p);      // another print has moved up since the first tap: that one is asked for anew
+    if (this._sure === sure && Date.now() - this._sureAt < 700) return;      // a double tap or a key held down is one tap
     clearTimeout(this._sureT);
-    if (this._sure !== id) { this._sure = id; this._sureAt = Date.now(); this._start = null; this._sureT = setTimeout(() => { this._sure = null; this._draw(); }, 5000); return this._draw(); }
+    if (this._sure !== sure) { this._sure = sure; this._sureAt = Date.now(); this._start = null; this._sureT = setTimeout(() => { this._sure = null; this._draw(); }, 5000); return this._draw(); }
     this._sure = null; this._start = { id, on: true }; this._draw();
     let error = ""; try { await this._h.callService("button", "press", { entity_id: p.start_next.entity_id }); } catch (e) { error = e?.message || String(e); }
     this._start = error ? { id, error } : null; this._draw();
