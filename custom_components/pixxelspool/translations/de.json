@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "PixxelSpool",
-        "description": "Verbindet PixxelSpool mit Home Assistant. PixxelSpool muss dafür schon laufen: als Home-Assistant-App, mit Docker, auf einem Raspberry Pi oder auf einem Windows-PC oder Mac (dort nur, solange der Rechner an ist).\n\nSo koppelst du: Öffne in PixxelSpool Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant und tippe auf „Home Assistant koppeln“. Trag hier die Adresse von PixxelSpool und den angezeigten Code ein.\n\nGut zu wissen: Drucke starten („Nächsten Druck starten“), die Druckwarteschlange sowie Pause, Fortsetzen, Stopp, Referenzfahrt, Bett und Geschwindigkeit gibt es erst mit eingeschalteter erweiterter Steuerung in PixxelSpool (Optionen › Erweiterte Steuerung). Alles andere geht auch ohne. Welche Entitäten Home Assistant bekommt, wählst du in PixxelSpool: Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant › Entitäten. Was du dort ausschaltest, verschwindet aus Home Assistant.",
+        "description": "Verbindet PixxelSpool mit Home Assistant. PixxelSpool muss dafür schon laufen: als Home-Assistant-App, mit Docker, auf einem Raspberry Pi oder auf einem Windows-PC oder Mac (dort nur, solange der Rechner an ist).\n\nSo koppelst du: Öffne in PixxelSpool Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant und tippe auf „Home Assistant koppeln“. Trag hier die Adresse von PixxelSpool und den angezeigten Code ein.\n\nGut zu wissen: Drucke starten („Nächsten Druck starten“), die Druckwarteschlange sowie Pause, Fortsetzen, Stopp, Referenzfahrt, Bett und Geschwindigkeit gibt es erst mit eingeschalteter erweiterter Steuerung in PixxelSpool (Optionen › Geräte und Verbindungen › Erweiterte Steuerung). Alles andere geht auch ohne. Welche Entitäten Home Assistant bekommt, wählst du in PixxelSpool: Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant › Entitäten. Was du dort ausschaltest, verschwindet aus Home Assistant.",
         "data": {
           "url": "Adresse",
           "code": "Kopplungscode"
@@ -22,17 +22,34 @@
         "data_description": {
           "code": "Die 6 Ziffern aus PixxelSpool (Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant › Koppeln). Sie gelten 10 Minuten."
         }
+      },
+      "reconfigure": {
+        "title": "PixxelSpool",
+        "description": "Die neue Adresse deines PixxelSpool. Die Kopplung und alle Entitäten bleiben, wie sie sind.",
+        "data": {
+          "url": "Adresse"
+        },
+        "data_description": {
+          "url": "{example_ha}, wenn PixxelSpool als App auf diesem Home Assistant läuft, sonst z. B. {example_ip}"
+        }
       }
     },
     "error": {
       "cannot_connect": "PixxelSpool ist unter dieser Adresse nicht erreichbar. Läuft der PixxelSpool-Server?",
       "invalid_code": "Der Code ist falsch oder nicht mehr gültig. Erzeuge in PixxelSpool einen neuen.",
       "too_old": "Unter dieser Adresse antwortet kein PixxelSpool, das sich koppeln lässt. Prüf die Adresse oder aktualisiere PixxelSpool.",
-      "too_many_links": "PixxelSpool ist mit zu vielen Home-Assistant-Installationen gekoppelt. Entkopple in PixxelSpool eine alte (Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant) und versuch es noch mal."
+      "too_many_links": "PixxelSpool ist mit zu vielen Home-Assistant-Installationen gekoppelt. Entkopple in PixxelSpool eine alte (Optionen › Geräte und Verbindungen › Home Assistant › In Home Assistant) und versuch es noch mal.",
+      "not_this_one": "Das PixxelSpool unter dieser Adresse kennt diese Kopplung nicht. Ein anderes PixxelSpool fügst du neu hinzu."
     },
     "abort": {
       "already_configured": "Dieses PixxelSpool ist schon eingerichtet.",
-      "reauth_successful": "Neu gekoppelt."
+      "reauth_successful": "Neu gekoppelt.",
+      "reconfigure_successful": "Adresse geändert."
+    }
+  },
+  "device": {
+    "spools": {
+      "name": "PixxelSpool Rollen"
     }
   },
   "entity": {
@@ -59,6 +76,12 @@
           },
           "layers": {
             "name": "Schichten"
+          },
+          "messages": {
+            "name": "Meldungen"
+          },
+          "ams": {
+            "name": "AMS"
           }
         }
       },
@@ -91,6 +114,9 @@
           },
           "after": {
             "name": "Danach"
+          },
+          "start_at": {
+            "name": "Startet um"
           }
         }
       },
@@ -111,10 +137,10 @@
             "name": "Im AMS"
           },
           "overflow": {
-            "name": "Überlauf"
+            "name": "Reserve"
           },
           "without_tag": {
-            "name": "Ohne Etikett"
+            "name": "Ohne Bambu-Tag"
           }
         }
       },
@@ -169,13 +195,83 @@
         "name": "Filamentkosten heute"
       },
       "current_spool": {
-        "name": "Aktuelle Rolle"
+        "name": "Aktuelle Rolle",
+        "state_attributes": {
+          "slot": {
+            "name": "AMS-Platz"
+          },
+          "color": {
+            "name": "Farbe"
+          },
+          "colors": {
+            "name": "Farben"
+          },
+          "color_name": {
+            "name": "Farbname"
+          },
+          "line": {
+            "name": "Linie"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Lagerplatz"
+          },
+          "spool_id": {
+            "name": "Rollennummer"
+          },
+          "bambu_no": {
+            "name": "Bambu-Lab-Nummer"
+          }
+        }
       },
       "ams_slot": {
         "name": "AMS {ams} Platz {slot}",
         "state": {
           "empty": "Leer",
           "occupied": "Belegt"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "AMS-Platz"
+          },
+          "color": {
+            "name": "Farbe"
+          },
+          "colors": {
+            "name": "Farben"
+          },
+          "color_name": {
+            "name": "Farbname"
+          },
+          "line": {
+            "name": "Linie"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Lagerplatz"
+          },
+          "spool_id": {
+            "name": "Rollennummer"
+          },
+          "bambu_no": {
+            "name": "Bambu-Lab-Nummer"
+          },
+          "active": {
+            "name": "In Gebrauch"
+          }
         }
       },
       "ams_ht": {
@@ -183,12 +279,156 @@
         "state": {
           "empty": "Leer",
           "occupied": "Belegt"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "AMS-Platz"
+          },
+          "color": {
+            "name": "Farbe"
+          },
+          "colors": {
+            "name": "Farben"
+          },
+          "color_name": {
+            "name": "Farbname"
+          },
+          "line": {
+            "name": "Linie"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Lagerplatz"
+          },
+          "spool_id": {
+            "name": "Rollennummer"
+          },
+          "bambu_no": {
+            "name": "Bambu-Lab-Nummer"
+          },
+          "active": {
+            "name": "In Gebrauch"
+          }
         }
       },
       "external_spool": {
-        "name": "Externe Rolle{n}",
+        "name": "Externe Spule{n}",
         "state": {
-          "empty": "Leer"
+          "empty": "Leer",
+          "occupied": "Belegt"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Platz"
+          },
+          "color": {
+            "name": "Farbe"
+          },
+          "colors": {
+            "name": "Farben"
+          },
+          "color_name": {
+            "name": "Farbname"
+          },
+          "line": {
+            "name": "Linie"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Lagerplatz"
+          },
+          "spool_id": {
+            "name": "Rollennummer"
+          },
+          "bambu_no": {
+            "name": "Bambu-Lab-Nummer"
+          },
+          "active": {
+            "name": "In Gebrauch"
+          }
+        }
+      },
+      "spool_left": {
+        "state_attributes": {
+          "color": {
+            "name": "Farbe"
+          },
+          "colors": {
+            "name": "Farben"
+          },
+          "color_name": {
+            "name": "Farbname"
+          },
+          "line": {
+            "name": "Linie"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "brand": {
+            "name": "Hersteller"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Lagerplatz"
+          },
+          "cabinet": {
+            "name": "Lager"
+          },
+          "location": {
+            "name": "Ort"
+          },
+          "printer": {
+            "name": "Drucker"
+          },
+          "ams_slot": {
+            "name": "AMS-Platz"
+          },
+          "refill": {
+            "name": "Refill"
+          },
+          "spool_id": {
+            "name": "Rollennummer"
+          },
+          "bambu_no": {
+            "name": "Bambu-Lab-Nummer"
+          },
+          "full_g": {
+            "name": "Volles Gewicht (g)"
+          },
+          "status": {
+            "name": "Status"
+          },
+          "nfc_tag": {
+            "name": "NFC-Tag"
+          },
+          "measured_g": {
+            "name": "Zuletzt gewogen (g)"
+          },
+          "measured_at": {
+            "name": "Zuletzt gewogen am"
+          },
+          "opened_at": {
+            "name": "Geöffnet am"
+          }
         }
       }
     },
@@ -226,7 +466,12 @@
         "name": "Bereit für den nächsten Druck"
       },
       "short": {
-        "name": "Filament reicht nicht"
+        "name": "Filament reicht nicht",
+        "state_attributes": {
+          "missing": {
+            "name": "Es fehlt"
+          }
+        }
       }
     },
     "switch": {
@@ -251,6 +496,9 @@
         "state_attributes": {
           "event_type": {
             "state": {
+              "print_started": "Druck gestartet",
+              "print_paused": "Druck pausiert",
+              "print_resumed": "Druck fortgesetzt",
               "print_finished": "Druck fertig",
               "print_failed": "Druck fehlgeschlagen",
               "queue_ready": "Nächster Druck wartet",
@@ -262,11 +510,16 @@
           }
         }
       }
-    }
-  },
-  "device": {
-    "spools": {
-      "name": "PixxelSpool Rollen"
+    },
+    "camera": {
+      "camera": {
+        "name": "Kamera"
+      }
+    },
+    "image": {
+      "print_picture": {
+        "name": "Bild des Drucks"
+      }
     }
   }
 }

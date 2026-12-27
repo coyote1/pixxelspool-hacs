@@ -1,0 +1,525 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PixxelSpool",
+        "description": "Conecta PixxelSpool con Home Assistant. PixxelSpool ya tiene que estar en marcha: como app de Home Assistant, con Docker, en una Raspberry Pi o en un PC con Windows o un Mac (ahí solo mientras el ordenador está encendido).\n\nPara emparejar: en PixxelSpool, abre Opciones › Dispositivos y conexiones › Home Assistant › En Home Assistant y toca «Emparejar Home Assistant». Introduce aquí la dirección de PixxelSpool y el código que aparece.\n\nBueno saberlo: iniciar impresiones («Iniciar la siguiente impresión»), la cola de impresión y pausar, reanudar, detener, ir al origen, la cama y la velocidad solo están disponibles con el control avanzado activado en PixxelSpool (Opciones › Dispositivos y conexiones › Control avanzado). Todo lo demás funciona sin él. Qué entidades recibe Home Assistant lo eliges en PixxelSpool: Opciones › Dispositivos y conexiones › Home Assistant › En Home Assistant › Entidades. Lo que desactives allí desaparece de Home Assistant.",
+        "data": {
+          "url": "Dirección",
+          "code": "Código de emparejamiento"
+        },
+        "data_description": {
+          "url": "Dónde funciona PixxelSpool, p. ej. {example_ha} o {example_ip}",
+          "code": "Las 6 cifras de PixxelSpool (Opciones › Dispositivos y conexiones › Home Assistant › En Home Assistant › Emparejar). Valen 10 minutos."
+        }
+      },
+      "reauth_confirm": {
+        "title": "PixxelSpool",
+        "description": "Empareja PixxelSpool de nuevo: en PixxelSpool, abre Opciones › Dispositivos y conexiones › Home Assistant › En Home Assistant, toca «Emparejar Home Assistant» e introduce aquí el código.",
+        "data": {
+          "code": "Código de emparejamiento"
+        },
+        "data_description": {
+          "code": "Las 6 cifras de PixxelSpool (Opciones › Dispositivos y conexiones › Home Assistant › En Home Assistant › Emparejar). Valen 10 minutos."
+        }
+      },
+      "reconfigure": {
+        "title": "PixxelSpool",
+        "description": "La nueva dirección de tu PixxelSpool. El emparejamiento y todas las entidades se quedan como están.",
+        "data": {
+          "url": "Dirección"
+        },
+        "data_description": {
+          "url": "{example_ha} si PixxelSpool funciona como app en este Home Assistant; si no, p. ej. {example_ip}"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No se puede acceder a PixxelSpool en esta dirección. ¿Está en marcha el servidor de PixxelSpool?",
+      "invalid_code": "El código es incorrecto o ya no vale. Crea uno nuevo en PixxelSpool.",
+      "too_old": "En esta dirección no responde ningún PixxelSpool que se pueda emparejar. Comprueba la dirección o actualiza PixxelSpool.",
+      "too_many_links": "PixxelSpool está emparejado con demasiadas instalaciones de Home Assistant. Desempareja una antigua en PixxelSpool (Opciones › Dispositivos y conexiones › Home Assistant › En Home Assistant) e inténtalo de nuevo.",
+      "not_this_one": "El PixxelSpool de esta dirección no conoce este emparejamiento. Para conectar otro PixxelSpool, añádelo de nuevo."
+    },
+    "abort": {
+      "already_configured": "Este PixxelSpool ya está configurado.",
+      "reauth_successful": "Emparejado de nuevo.",
+      "reconfigure_successful": "Dirección cambiada."
+    }
+  },
+  "device": {
+    "spools": {
+      "name": "Bobinas de PixxelSpool"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "state": {
+        "name": "Estado",
+        "state": {
+          "idle": "Lista",
+          "prepare": "Preparando",
+          "running": "Imprimiendo",
+          "pause": "En pausa",
+          "finish": "Terminada",
+          "failed": "Fallida",
+          "slicing": "Laminando",
+          "offline": "Sin conexión",
+          "unknown": "Desconocido"
+        },
+        "state_attributes": {
+          "job": {
+            "name": "Impresión"
+          },
+          "layer": {
+            "name": "Capa"
+          },
+          "layers": {
+            "name": "Capas"
+          },
+          "messages": {
+            "name": "Mensajes"
+          },
+          "ams": {
+            "name": "AMS"
+          }
+        }
+      },
+      "progress": {
+        "name": "Progreso"
+      },
+      "remaining": {
+        "name": "Tiempo restante"
+      },
+      "next_print": {
+        "name": "Siguiente impresión",
+        "state_attributes": {
+          "plate": {
+            "name": "Placa"
+          },
+          "grams": {
+            "name": "Gramos"
+          },
+          "minutes": {
+            "name": "Minutos"
+          },
+          "ready": {
+            "name": "Lista para iniciar"
+          },
+          "colors": {
+            "name": "Colores"
+          },
+          "held": {
+            "name": "Colores por asignar"
+          },
+          "after": {
+            "name": "Después"
+          },
+          "start_at": {
+            "name": "Empieza a las"
+          }
+        }
+      },
+      "queue": {
+        "name": "Cola de impresión",
+        "unit_of_measurement": "impresiones",
+        "state_attributes": {
+          "prints": {
+            "name": "Impresiones"
+          }
+        }
+      },
+      "spools": {
+        "name": "Bobinas",
+        "unit_of_measurement": "bobinas",
+        "state_attributes": {
+          "in_ams": {
+            "name": "En el AMS"
+          },
+          "overflow": {
+            "name": "Reserva"
+          },
+          "without_tag": {
+            "name": "Sin etiqueta Bambu"
+          }
+        }
+      },
+      "storage": {
+        "name": "Bobinas en el almacén",
+        "unit_of_measurement": "bobinas",
+        "state_attributes": {
+          "spools": {
+            "name": "Bobinas"
+          },
+          "shelves": {
+            "name": "Estantes"
+          }
+        }
+      },
+      "free_slots": {
+        "name": "Huecos libres",
+        "unit_of_measurement": "huecos",
+        "state_attributes": {
+          "slots": {
+            "name": "Huecos"
+          },
+          "used": {
+            "name": "Ocupados"
+          }
+        }
+      },
+      "shopping": {
+        "name": "Por comprar",
+        "unit_of_measurement": "colores",
+        "state_attributes": {
+          "colors": {
+            "name": "Colores"
+          }
+        }
+      },
+      "used_today": {
+        "name": "Filamento hoy",
+        "state_attributes": {
+          "prints": {
+            "name": "Impresiones"
+          },
+          "days": {
+            "name": "Días"
+          },
+          "currency": {
+            "name": "Moneda"
+          }
+        }
+      },
+      "cost_today": {
+        "name": "Coste de filamento hoy"
+      },
+      "current_spool": {
+        "name": "Bobina actual",
+        "state_attributes": {
+          "slot": {
+            "name": "Ranura AMS"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colores"
+          },
+          "color_name": {
+            "name": "Nombre del color"
+          },
+          "line": {
+            "name": "Línea"
+          },
+          "remaining_g": {
+            "name": "Restante (g)"
+          },
+          "remaining_pct": {
+            "name": "Restante (%)"
+          },
+          "storage_slot": {
+            "name": "Hueco"
+          },
+          "spool_id": {
+            "name": "Número de bobina"
+          },
+          "bambu_no": {
+            "name": "Número de Bambu Lab"
+          }
+        }
+      },
+      "ams_slot": {
+        "name": "AMS {ams} ranura {slot}",
+        "state": {
+          "empty": "Vacía",
+          "occupied": "Ocupada"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Ranura AMS"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colores"
+          },
+          "color_name": {
+            "name": "Nombre del color"
+          },
+          "line": {
+            "name": "Línea"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Restante (g)"
+          },
+          "remaining_pct": {
+            "name": "Restante (%)"
+          },
+          "storage_slot": {
+            "name": "Hueco"
+          },
+          "spool_id": {
+            "name": "Número de bobina"
+          },
+          "bambu_no": {
+            "name": "Número de Bambu Lab"
+          },
+          "active": {
+            "name": "En uso"
+          }
+        }
+      },
+      "ams_ht": {
+        "name": "AMS HT {n}",
+        "state": {
+          "empty": "Vacía",
+          "occupied": "Ocupada"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Ranura AMS"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colores"
+          },
+          "color_name": {
+            "name": "Nombre del color"
+          },
+          "line": {
+            "name": "Línea"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Restante (g)"
+          },
+          "remaining_pct": {
+            "name": "Restante (%)"
+          },
+          "storage_slot": {
+            "name": "Hueco"
+          },
+          "spool_id": {
+            "name": "Número de bobina"
+          },
+          "bambu_no": {
+            "name": "Número de Bambu Lab"
+          },
+          "active": {
+            "name": "En uso"
+          }
+        }
+      },
+      "external_spool": {
+        "name": "Bobina externa{n}",
+        "state": {
+          "empty": "Vacía",
+          "occupied": "Ocupada"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Ranura"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colores"
+          },
+          "color_name": {
+            "name": "Nombre del color"
+          },
+          "line": {
+            "name": "Línea"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Restante (g)"
+          },
+          "remaining_pct": {
+            "name": "Restante (%)"
+          },
+          "storage_slot": {
+            "name": "Hueco"
+          },
+          "spool_id": {
+            "name": "Número de bobina"
+          },
+          "bambu_no": {
+            "name": "Número de Bambu Lab"
+          },
+          "active": {
+            "name": "En uso"
+          }
+        }
+      },
+      "spool_left": {
+        "state_attributes": {
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colores"
+          },
+          "color_name": {
+            "name": "Nombre del color"
+          },
+          "line": {
+            "name": "Línea"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "brand": {
+            "name": "Marca"
+          },
+          "remaining_pct": {
+            "name": "Restante (%)"
+          },
+          "storage_slot": {
+            "name": "Hueco"
+          },
+          "cabinet": {
+            "name": "Almacén"
+          },
+          "location": {
+            "name": "Ubicación"
+          },
+          "printer": {
+            "name": "Impresora"
+          },
+          "ams_slot": {
+            "name": "Ranura AMS"
+          },
+          "refill": {
+            "name": "Recarga"
+          },
+          "spool_id": {
+            "name": "Número de bobina"
+          },
+          "bambu_no": {
+            "name": "Número de Bambu Lab"
+          },
+          "full_g": {
+            "name": "Peso completo (g)"
+          },
+          "status": {
+            "name": "Estado"
+          },
+          "nfc_tag": {
+            "name": "Etiqueta NFC"
+          },
+          "measured_g": {
+            "name": "Último pesaje (g)"
+          },
+          "measured_at": {
+            "name": "Pesada por última vez"
+          },
+          "opened_at": {
+            "name": "Abierta el"
+          }
+        }
+      }
+    },
+    "button": {
+      "start_next": {
+        "name": "Iniciar la siguiente impresión"
+      },
+      "pause": {
+        "name": "Pausar"
+      },
+      "resume": {
+        "name": "Reanudar"
+      },
+      "stop": {
+        "name": "Detener"
+      },
+      "home": {
+        "name": "Ir al origen"
+      },
+      "bed_up": {
+        "name": "Subir la cama 10 mm"
+      },
+      "bed_down": {
+        "name": "Bajar la cama 10 mm"
+      },
+      "head_up": {
+        "name": "Subir el cabezal 10 mm"
+      },
+      "head_down": {
+        "name": "Bajar el cabezal 10 mm"
+      }
+    },
+    "binary_sensor": {
+      "ready": {
+        "name": "Lista para la siguiente impresión"
+      },
+      "short": {
+        "name": "Filamento insuficiente",
+        "state_attributes": {
+          "missing": {
+            "name": "Falta"
+          }
+        }
+      }
+    },
+    "switch": {
+      "light": {
+        "name": "Luz"
+      }
+    },
+    "select": {
+      "speed": {
+        "name": "Velocidad de impresión",
+        "state": {
+          "silent": "Silencioso",
+          "standard": "Estándar",
+          "sport": "Deportivo",
+          "ludicrous": "Turbo"
+        }
+      }
+    },
+    "event": {
+      "events": {
+        "name": "Eventos",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "print_started": "Impresión iniciada",
+              "print_paused": "Impresión en pausa",
+              "print_resumed": "Impresión reanudada",
+              "print_finished": "Impresión terminada",
+              "print_failed": "Impresión fallida",
+              "queue_ready": "La siguiente impresión espera",
+              "not_enough_filament": "Filamento insuficiente",
+              "spool_low": "Bobina casi vacía",
+              "below_min": "Por debajo del stock mínimo",
+              "spool_empty": "Bobina vacía"
+            }
+          }
+        }
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Cámara"
+      }
+    },
+    "image": {
+      "print_picture": {
+        "name": "Imagen de la impresión"
+      }
+    }
+  }
+}
