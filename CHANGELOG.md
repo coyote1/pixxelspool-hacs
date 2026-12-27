@@ -38,6 +38,13 @@
 - **Fixed:** the light and the other controls show their new state at once. Used twice in a row, the switch jumped back for up to 10 seconds.
 - **Fixed:** warnings in Home Assistant's log. Ready for Home Assistant 2027.8.
 - **Fixed:** after an update of PixxelSpool to 1.5, spools used up earlier the same day are not reported as used up once more.
+- **Fixed:** after a wrong pairing code and loading the page again, the setup stopped with *already_in_progress* until Home Assistant was
+  restarted.
+- **Fixed:** on *Next print*, when another print moves up between the two taps, the card asks for that one anew instead of starting it.
+- **Fixed:** when two things happen at once, for example a spool is empty and its color below the minimum stock, automations also get the
+  second event in older versions of Home Assistant.
+- **Fixed:** a warning of Home Assistant's recorder with a very long shopping list. The colors to buy and the waiting prints are not kept in
+  the history any more, only their number.
 
 ## 0.5.1 – Spools in the AMS
 
