@@ -48,7 +48,9 @@ class PixxelSpoolConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             url = _clean(user_input[CONF_URL])
-            await self.async_set_unique_id(url.lower())
+            # a window left after a wrong code (page loaded again, app closed) stays in progress until Home Assistant restarts: it must
+            # not be in the way of the next try. Two at once can't both pair, the code works once
+            await self.async_set_unique_id(url.lower(), raise_on_progress=False)
             self._abort_if_unique_id_configured()
             error, key = await self._pair(url, user_input[CONF_CODE])
             if error:
