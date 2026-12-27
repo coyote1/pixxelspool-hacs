@@ -71,20 +71,20 @@ const TEXT = {
     untagged: "Bobina sin asignar", refill: "Recarga", tomorrow: "mañana", now: "imprime",
     title: "Título", only: "Impresora", all: "Todas las impresoras", show_printer: "Mostrar el estado", show_ams: "Mostrar el AMS", show_storage: "Mostrar el almacén", show_shopping: "Mostrar las compras",
     style: "Aspecto", pixxelspool: "PixxelSpool", theme: "Tema de Home Assistant" },
-  fr: { camera: "Caméra", show_camera: "Toujours afficher la caméra", no_cam: "Pas d’image de la caméra.", mini: "Mini", d_mini: "Une ligne par imprimante : progression, heure et couleurs de l'AMS", next: "Impression suivante", d_next: "La suite de la file d'impression, avec le bouton pour la lancer", find: "Trouver une bobine", d_find: "Tape ou touche une couleur : son emplacement s'allume sur l'étagère", lows: "Presque vides", d_low: "Les bobines bientôt finies, avec ce qu'il reste", usage: "Consommation", d_usage: "Filament, coût et électricité des 7 derniers jours",
-    bubble: "Style Bubble", show_title: "Afficher le titre", below: "Presque vide dès", until: "jusqu'à {0}", plate: "Plateau {0}", start: "Plateau vide, lancer", sure: "Vraiment lancer ?", sending: "Lancement …", after: "Ensuite : {0}", more: "{0} de plus", queue_none: "Rien dans la file d'impression", timed: "Démarre tout seul : {0}", when_done: "À son tour quand l'impression est finie", when_done_at: "À son tour quand l'impression est finie : {0}", held: "Attribue les couleurs dans PixxelSpool", in_app: "Ouvrir PixxelSpool", need_adv: "Nécessite le « Contrôle avancé » dans PixxelSpool (Options).",
-    search: "Couleur, numéro ou matière", hits: ["{0} résultat", "{0} résultats"], no_hits: "Rien trouvé.", none_low: "Tout va bien, rien ne manque.", today: "Aujourd'hui", filament: "Filament", cost: "Coût", power: "Courant", prints: ["{0} impression", "{0} impressions"], week: "7 jours : {0}", no_days: "Les 7 derniers jours nécessitent PixxelSpool 1.4.0-beta.1 ou plus récent.",
+  fr: { camera: "Caméra", show_camera: "Toujours afficher la caméra", no_cam: "Pas d’image de la caméra.", mini: "Mini", d_mini: "Une ligne par imprimante : progression, heure et couleurs de l’AMS", next: "Impression suivante", d_next: "La suite de la file d’impression, avec le bouton pour la lancer", find: "Trouver une bobine", d_find: "Tape ou touche une couleur : son emplacement s’allume sur l’étagère", lows: "Presque vides", d_low: "Les bobines bientôt finies, avec ce qu’il reste", usage: "Consommation", d_usage: "Filament, coût et électricité des 7 derniers jours",
+    bubble: "Style Bubble", show_title: "Afficher le titre", below: "Presque vide dès", until: "jusqu’à {0}", plate: "Plateau {0}", start: "Plateau vide, lancer", sure: "Vraiment lancer ?", sending: "Lancement …", after: "Ensuite : {0}", more: "{0} de plus", queue_none: "Rien dans la file d’impression", timed: "Démarre tout seul : {0}", when_done: "À son tour quand l’impression est finie", when_done_at: "À son tour quand l’impression est finie : {0}", held: "Attribue les couleurs dans PixxelSpool", in_app: "Ouvrir PixxelSpool", need_adv: "Nécessite le « Contrôle avancé » dans PixxelSpool (Options).",
+    search: "Couleur, numéro ou matière", hits: ["{0} résultat", "{0} résultats"], no_hits: "Rien trouvé.", none_low: "Tout va bien, rien ne manque.", today: "Aujourd’hui", filament: "Filament", cost: "Coût", power: "Courant", prints: ["{0} impression", "{0} impressions"], week: "7 jours : {0}", no_days: "Les 7 derniers jours nécessitent PixxelSpool 1.4.0-beta.1 ou plus récent.",
     h_white: "Blanc", h_gray: "Gris", h_black: "Noir", h_brown: "Marron Beige", h_red: "Rouge", h_orange: "Orange", h_yellow: "Jaune Or", h_green: "Vert", h_cyan: "Turquoise Cyan", h_blue: "Bleu", h_purple: "Violet", h_pink: "Rose Magenta",
     shop: "Achats", printers: "Imprimantes et AMS", nothing: "Rien à racheter.", shelf: "Étagère", shelves: "Toutes, pour basculer", hint_title: "Laisse vide pour le nom habituel",
-    d_all: "Tout sur une carte : imprimantes, AMS, stock et achats", d_printer: "Ce qui s'imprime, l'heure de fin et les couleurs de l'AMS", d_storage: "Ton étagère en couleurs : touche-en une pour voir ce qu'il reste", d_shopping: "Les couleurs à racheter et celles en route",
+    d_all: "Tout sur une carte : imprimantes, AMS, stock et achats", d_printer: "Ce qui s’imprime, l’heure de fin et les couleurs de l’AMS", d_storage: "Ton étagère en couleurs : touche-en une pour voir ce qu’il reste", d_shopping: "Les couleurs à racheter et celles en route",
     spools: ["{0} bobine", "{0} bobines"], free: "{0} libres", slot: "Emplacement {0}", empty: "Vide", progress: "Progression", ready: "Fin", left: "encore {0}", layer: "Couche {0}/{1}",
     idle: "Prête", prepare: "Préparation", running: "Imprime", pause: "En pause", finish: "Terminée", failed: "Échouée", slicing: "Découpe", offline: "Éteinte", unknown: "Inconnu",
-    storage: "Stock", in_ams: "dans l'AMS", no_slot: "Sans emplacement", buy: "À racheter", way: "En route", colors: ["{0} couleur", "{0} couleurs"], open: "Voir dans PixxelSpool", close: "Fermer",
-    e_need: "Nécessite « {0} » dans PixxelSpool 1.4.0-beta.1 ou plus récent (Options › Appareils et connexions › Home Assistant › Dans Home Assistant › Entités).", e_off: "« {0} » est désactivé dans PixxelSpool (Options › Appareils et connexions › Home Assistant › Dans Home Assistant › Entités).",
-    e_storage: "Bobines en stock (liste)", e_shopping: "À racheter", e_used: "Filament aujourd'hui", no_printer: "Aucune imprimante trouvée.", no_such: "Imprimante « {0} » introuvable.", occupied: "Occupé",
-    no_spools: "Pas encore de bobines en stock.", missing: "PixxelSpool introuvable. Configure d'abord l'intégration PixxelSpool.", gone: "PixxelSpool n'est pas joignable pour le moment.",
+    storage: "Stock", in_ams: "dans l’AMS", no_slot: "Sans emplacement", buy: "À racheter", way: "En route", colors: ["{0} couleur", "{0} couleurs"], open: "Voir dans PixxelSpool", close: "Fermer",
+    e_need: "Nécessite « {0} » dans PixxelSpool 1.4.0-beta.1 ou plus récent (Options › Appareils et connexions › Home Assistant › Dans Home Assistant › Entités).", e_off: "« {0} » est désactivé dans PixxelSpool (Options › Appareils et connexions › Home Assistant › Dans Home Assistant › Entités).",
+    e_storage: "Bobines en stock (liste)", e_shopping: "À racheter", e_used: "Filament aujourd’hui", no_printer: "Aucune imprimante trouvée.", no_such: "Imprimante « {0} » introuvable.", occupied: "Occupé",
+    no_spools: "Pas encore de bobines en stock.", missing: "PixxelSpool introuvable. Configure d’abord l’intégration PixxelSpool.", gone: "PixxelSpool n’est pas joignable pour le moment.",
     untagged: "Bobine non attribuée", refill: "Recharge", tomorrow: "demain", now: "imprime",
-    title: "Titre", only: "Imprimante", all: "Toutes les imprimantes", show_printer: "Afficher l'état", show_ams: "Afficher l'AMS", show_storage: "Afficher le stock", show_shopping: "Afficher les achats",
+    title: "Titre", only: "Imprimante", all: "Toutes les imprimantes", show_printer: "Afficher l’état", show_ams: "Afficher l’AMS", show_storage: "Afficher le stock", show_shopping: "Afficher les achats",
     style: "Apparence", pixxelspool: "PixxelSpool", theme: "Thème de Home Assistant" },
   nl: { camera: "Camera", show_camera: "Camera altijd tonen", no_cam: "Geen beeld van de camera.", mini: "Mini", d_mini: "Eén regel per printer: voortgang, tijd en de kleuren in de AMS", next: "Volgende print", d_next: "Wat er als volgende in de wachtrij staat, met de knop om te starten", find: "Spoel vinden", d_find: "Typ of tik op een kleur en de plek licht op in het rek", lows: "Bijna leeg", d_low: "De spoelen die bijna op zijn, met wat er over is", usage: "Verbruik", d_usage: "Filament, kosten en stroom van de laatste 7 dagen",
     bubble: "Bubble-stijl", show_title: "Titel tonen", below: "Bijna leeg vanaf", until: "tot {0}", plate: "Plaat {0}", start: "Plaat is leeg, starten", sure: "Echt starten?", sending: "Wordt gestart …", after: "Daarna: {0}", more: "nog {0}", queue_none: "Niets in de wachtrij", timed: "Start vanzelf: {0}", when_done: "Aan de beurt als de print klaar is", when_done_at: "Aan de beurt als de print klaar is: {0}", held: "Wijs de kleuren toe in PixxelSpool", in_app: "PixxelSpool openen", need_adv: "Hiervoor moet in PixxelSpool ‘Geavanceerde bediening’ aanstaan (Opties).",
@@ -136,7 +136,7 @@ const huesOf = (o) => { const cs = colorsOf(o), one = hex(o?.color); return [...
 const plain = (v) => String(v ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
 const fileName = (v) => String(v || "").replace(/\.gcode\.3mf$|\.3mf$/i, "");
 const span = (min) => (min < 60 ? `${Math.round(min)}\u00a0min` : `${Math.floor(min / 60)}\u00a0h\u00a0${Math.round(min % 60)}\u00a0min`);
-const balls = (cs, on) => (cs.length ? `<span class="balls">${cs.map((c, i) => `<i class="${on === i ? "on" : ""}${c ? "" : " no"}"${c ? ` style="background:${c}"` : ""}></i>`).join("")}</span>` : "");
+const balls = (cs) => (cs.length ? `<span class="balls">${cs.map((c) => `<i style="background:${c}"></i>`).join("")}</span>` : "");
 
 const SVG = {
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
@@ -146,10 +146,13 @@ const SVG = {
   list: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
   truck: '<path d="M2.5 6.5h11v10h-11zM13.5 10h4l3.5 3.5v3h-7.5z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  done: '<path d="M6.5 12.6l3.8 3.7 7.3-8"/>',
+  bad: '<path d="M12 6v7.6M12 17.9v.01"/>',
+  pause: '<path d="M9.2 7.5v9M14.8 7.5v9"/>',
   camera: '<rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="m15.5 11 6-3.2v8.4l-6-3.2z"/>',
 };
 const nextOf = (p) => `${p.id} ${p.next_print?.state} ${p.next_print?.attributes?.plate}`;
-const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${SVG[k]}</svg>`;
+const icon = (k, cls = "ic") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${SVG[k]}</svg>`;
 
 /** Make what is inside box look like html and touch only what differs: an update then moves nothing that stays the same
  *  (the focus, the picture of the print, a bar that grows, the pulse of the slot in use). */
@@ -209,15 +212,15 @@ function collect(h, c) {
 }
 
 const CSS = `
-:host { display: block; --accent: #1f6feb; --good: #1a7f37; --warn: #b26b00; --bad: #c62828; --ink: #1d1d1b; --quiet: #6b6a65; --bg: #f6f5f2; --line: rgba(0,0,0,.09);
+:host { display: block; --accent: #1f6feb; --press: #1f6feb; --good: #187533; --warn: #a86400; --bad: #bd2424; --ink: #1d1d1b; --quiet: #62615c; --bg: #f6f5f2; --line: rgba(0,0,0,.09);
   --fill: rgba(255,255,255,.66); --edge: rgba(255,255,255,.85); --track: rgba(0,0,0,.06); --knob: #fff; --shade: rgba(40,30,20,.07); --w1: rgba(255,95,126,.17); --w2: rgba(31,111,235,.13); --w3: rgba(255,196,80,.12); }
-:host([data-dark]) { --accent: #4c8dff; --good: #3fb950; --warn: #e3a32b; --bad: #ff6b6b; --ink: #ecebe7; --quiet: #a3a29c; --bg: #1b1b19; --line: rgba(255,255,255,.1);
+:host([data-dark]) { --accent: #4c8dff; --good: #3fb950; --warn: #e3a32b; --bad: #ff6b6b; --ink: #ecebe7; --quiet: #a9a8a2; --bg: #1b1b19; --line: rgba(255,255,255,.1);
   --fill: rgba(255,255,255,.055); --edge: rgba(255,255,255,.08); --track: rgba(255,255,255,.09); --knob: #5b5a54; --shade: rgba(0,0,0,.25); --w1: rgba(255,95,126,.13); --w2: rgba(76,141,255,.13); --w3: rgba(255,196,80,.05); }
-:host([data-style=theme]) { --accent: var(--primary-color); --good: var(--success-color, #1a7f37); --warn: var(--warning-color, #b26b00); --bad: var(--error-color, #c62828); --ink: var(--primary-text-color); --quiet: var(--secondary-text-color);
+:host([data-style=theme]) { --accent: var(--primary-color); --press: var(--accent); --good: var(--success-color, #1a7f37); --warn: var(--warning-color, #b26b00); --bad: var(--error-color, #c62828); --ink: var(--primary-text-color); --quiet: var(--secondary-text-color);
   --line: var(--divider-color, rgba(127,127,127,.25)); --fill: color-mix(in srgb, var(--primary-text-color) 5%, transparent); --edge: transparent; --track: color-mix(in srgb, var(--primary-text-color) 9%, transparent);
   --knob: var(--ha-card-background, var(--card-background-color, #fff)); --bg: var(--ha-card-background, var(--card-background-color, #fff)); --shade: transparent; }
 /* in the style of Bubble Card: own code, it only takes over the colors and corners set for Bubble Card (--bubble-…) */
-:host([data-style=bubble]) { --accent: var(--bubble-accent-color, var(--accent-color, var(--primary-color))); --good: var(--success-color, #1a7f37); --warn: var(--warning-color, #b26b00); --bad: var(--error-color, #c62828); --ink: var(--primary-text-color); --quiet: var(--secondary-text-color);
+:host([data-style=bubble]) { --accent: var(--bubble-accent-color, var(--accent-color, var(--primary-color))); --press: var(--accent); --good: var(--success-color, #1a7f37); --warn: var(--warning-color, #b26b00); --bad: var(--error-color, #c62828); --ink: var(--primary-text-color); --quiet: var(--secondary-text-color);
   --line: color-mix(in srgb, var(--primary-text-color) 10%, transparent); --fill: var(--bubble-main-background-color, var(--background-color-2, var(--secondary-background-color))); --edge: transparent; --shade: transparent; --track: color-mix(in srgb, var(--primary-text-color) 8%, transparent);
   --knob: var(--bubble-icon-background-color, var(--card-background-color, #fff)); --bg: var(--fill); --round: var(--bubble-border-radius, 28px); }
 * { box-sizing: border-box; }
@@ -241,57 +244,59 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 .head .sum { margin-left: auto; font-size: 13px; white-space: nowrap; color: var(--quiet); font-variant-numeric: tabular-nums; }
 .box { background: var(--fill); border: 1px solid var(--edge); border-radius: 18px; padding: 12px; box-shadow: 0 6px 20px var(--shade); }
 .prow { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.prow .ic { width: 24px; height: 24px; color: var(--quiet); }
+/* the ring of a printer: how far it is; the color says when it needs somebody */
+.ring { position: relative; width: 44px; height: 44px; flex: none; display: grid; place-items: center; font-size: 13.5px; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; --rc: var(--good); }
+.ring.warn { --rc: var(--warn); } .ring.bad { --rc: var(--bad); } .ring.off { opacity: .6; } .ring .arc { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 3.4; stroke-linecap: round; overflow: visible; }
+.arc circle { stroke: color-mix(in srgb, var(--ink) 12%, transparent); } .ring.done .arc circle { stroke: color-mix(in srgb, var(--good) 22%, transparent); } .arc .v { stroke: var(--rc) !important; stroke-dasharray: 100 100; transition: stroke-dashoffset 1.1s cubic-bezier(.3,0,.2,1), opacity .4s, stroke .4s; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--rc) 45%, transparent)); }
+.ring .ic { width: 21px; height: 21px; color: var(--ink); opacity: .82; } .ring .mk { width: 22px; height: 22px; fill: none; stroke: var(--rc); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+/* the running print: name, bar, when it ends */
+.jb { margin-top: 13px; } .jh { display: flex; align-items: center; gap: 10px; min-width: 0; } .jh .n { flex: 1; min-width: 0; } .jh b { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .jh .q { display: block; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.ln { height: 7px; border-radius: 4px; margin: 9px 0 7px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; } .jb > .ln:last-child { margin-bottom: 0; } .ln i { display: block; height: 100%; min-width: 7px; border-radius: 4px; background: var(--good); transition: width 1.1s cubic-bezier(.3,0,.2,1); } .ln.warn i { background: var(--warn); }
+.en { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; font-size: 13px; color: var(--quiet); font-variant-numeric: tabular-nums; }
 .prow .n { min-width: 0; flex: 1; } .prow b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font-size: 15px; line-height: 1.25; }
 .pic { width: 40px; height: 40px; flex: none; object-fit: contain; border-radius: 11px; background: var(--track); padding: 2px; }
-.pill .pic { width: 34px; height: 34px; border-radius: 50%; }
+.ci .pic { width: 34px; height: 34px; border-radius: 50%; }
 .cbtn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 40px; height: 40px; margin: -6px 0; border-radius: 20px; background: var(--track); font-size: 13px; font-weight: 600; transition: background .2s, color .2s, transform .2s; }
-.cbtn .ic { width: 20px; height: 20px; color: inherit; } .cbtn span { padding-right: 4px; } .cbtn:has(span) { padding: 0 12px; margin: 0; } .cbtn:active { transform: scale(.94); } .cbtn.on { background: var(--accent); color: #fff; }
+.cbtn .ic { width: 20px; height: 20px; color: inherit; } .cbtn span { padding-right: 4px; } .cbtn:has(span) { padding: 0 12px; margin: 0; } .cbtn:active { transform: scale(.94); } .cbtn.on { background: var(--press); color: #fff; }
 .cl { display: flex; justify-content: flex-end; margin-top: 10px; }
 .cam { position: relative; display: block; width: 100%; max-width: 720px; margin: 10px auto 0; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #101011; }
 .cam img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cam::before { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border-radius: 50%; border: 2px solid rgba(255,255,255,.2); border-top-color: rgba(255,255,255,.8); animation: spin .9s linear infinite; }
 .cam .q { position: absolute; inset: 0; display: none; place-items: center; color: rgba(255,255,255,.7); font-size: 13px; padding: 0 16px; text-align: center; }
 .cam.no::before, .cam.no img { display: none; } .cam.no .q { display: grid; } @keyframes spin { to { transform: rotate(1turn); } }
-.job { display: block; font-size: 12.5px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.state { flex: none; font-size: 13px; font-weight: 600; color: var(--quiet); }
+.state { display: block; font-size: 13px; font-weight: 500; color: var(--quiet); }
 .state.go { color: var(--good); } .state.warn { color: var(--warn); } .state.bad { color: var(--bad); }
-.tiles2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 .dt { background: var(--track); border-radius: 13px; padding: 8px 11px 9px; min-width: 0; }
 .dt span { display: block; font-size: 12px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dt b { font-size: 20px; line-height: 1.25; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-.dt .vl { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .dt .vl span { font-variant-numeric: tabular-nums; } .vl i { font-style: normal; }
-.pb { height: 4px; border-radius: 2px; background: var(--track); overflow: hidden; margin-top: 5px; } .pb i { display: block; height: 100%; border-radius: 2px; background: var(--accent); transition: width .6s; }
-.unit { margin-top: 11px; } .unit:first-child { margin-top: 0; }
+.units { display: flex; flex-wrap: wrap; gap: 14px 20px; } * + .units { margin-top: 15px; } .unit { flex: 1 1 230px; min-width: 0; } .unit.solo { flex: 1 1 150px; }
 .lab { font-size: 12px; font-weight: 600; color: var(--quiet); margin: 0 2px 6px; display: flex; justify-content: space-between; gap: 8px; }
-.slots { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 7px; }
-.slot { position: relative; display: flex; flex-direction: column; min-width: 0; height: 88px; padding: 7px 8px 8px; border-radius: 13px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255,255,255,.22); transition: transform .2s cubic-bezier(.3,1.4,.5,1); }
-.slot > * { position: relative; } .slot .k { font-size: 11px; opacity: .72; } .slot .pc { position: absolute; right: 8px; top: 7px; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.slot .m { margin-top: auto; font-size: 11px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.slot .c { font-size: 12.5px; font-weight: 600; line-height: 1.18; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; hyphens: auto; overflow-wrap: break-word; hyphenate-limit-chars: 9 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; }
+/* the slots: bars in the color of the spool, filled as far as what is left */
+.slots { display: flex; gap: 9px; } .slot { flex: 1 1 0; min-width: 0; max-width: 104px; display: flex; flex-direction: column; align-items: center; gap: 7px; border-radius: 17px; transition: transform .25s cubic-bezier(.3,1.5,.5,1); } button.slot:active { transform: scale(.94); }
+.bar { position: relative; display: block; width: 100%; height: 88px; } .cv { position: absolute; inset: 0; border-radius: 17px; overflow: hidden; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.cv i { position: absolute; left: 0; right: 0; bottom: 0; transition: height 1s cubic-bezier(.3,0,.2,1); } .cv i.un { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 34%, transparent) 0 2px, color-mix(in srgb, var(--ink) 14%, transparent) 2px 4px); }
+.cv em { position: absolute; left: 0; right: 0; bottom: 9px; text-align: center; font-style: normal; font-size: 12.5px; font-weight: 650; letter-spacing: -.01em; font-variant-numeric: tabular-nums; } .many em { text-shadow: 0 0 4px var(--sh); }
+.cv::after { content: ""; position: absolute; inset: 0; border-radius: 17px; box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--ink) 24%, transparent), inset 0 1px 0 rgba(255,255,255,.1); }
+.slot small { font-size: 12px; line-height: 1.2; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-align: center; hyphens: auto; overflow-wrap: break-word; letter-spacing: -.01em; color: var(--quiet); hyphenate-limit-chars: 9 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; } .slot.on small { color: var(--ink); font-weight: 600; }
+.slot.on .bar::before { content: ""; position: absolute; inset: -4px; border-radius: 21px; border: 2px solid var(--good); animation: breath 2.6s ease-in-out infinite; } @keyframes breath { 50% { opacity: .35; } } .slot.sel .bar::before { content: ""; position: absolute; inset: -4px; border-radius: 21px; border: 2px solid var(--accent); animation: none; opacity: 1; }
+.solo .slot { max-width: none; flex-direction: row; gap: 13px; text-align: left; } .solo .bar { width: 62px; height: 72px; flex: none; } .stx { min-width: 0; } .stx b { display: block; font-size: 15px; font-weight: 650; letter-spacing: -.015em; line-height: 1.25; overflow-wrap: anywhere; } .stx span { display: block; font-size: 13px; color: var(--quiet); margin-top: 1px; }
 .lv { height: 3px; border-radius: 2px; margin-top: 5px; flex: none; background: color-mix(in srgb, currentColor 22%, transparent); } .lv i { display: block; height: 100%; min-width: 3px; border-radius: 2px; background: currentColor; }
-.slot.none { box-shadow: none; border: 1.5px dashed var(--line); color: var(--quiet); }
-.many .c, .many .m, .many .k, .many .pc { text-shadow: 0 0 4px var(--sh); }
-.slot.on { box-shadow: 0 0 0 2px var(--card-ring, var(--bg)), 0 0 0 4px var(--accent); }
-.slot.on .k::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: currentColor; vertical-align: 1px; animation: pulse 1.8s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: .25; } }
 .seg { position: relative; display: flex; gap: 2px; padding: 0 3px; border-radius: 99px; background: var(--track); overflow-x: auto; scrollbar-width: none; margin-bottom: 10px; } .seg::-webkit-scrollbar { display: none; }
 .seg button { position: relative; isolation: isolate; flex: 1 0 auto; height: 40px; padding: 0 12px; border-radius: 99px; font-size: 13px; color: var(--quiet); white-space: nowrap; text-align: center; }
 .seg button span { margin-left: 4px; opacity: .7; font-variant-numeric: tabular-nums; }
 .seg button.on { color: var(--ink); font-weight: 600; } .seg button.on::before { content: ""; position: absolute; z-index: -1; inset: 3px 0; border-radius: 99px; background: var(--knob); box-shadow: 0 1px 4px rgba(0,0,0,.13); }
 .shelf { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; max-width: calc(var(--n) * 62px); margin: 0 auto; }
 .sp { position: relative; aspect-ratio: 1; min-width: 0; border-radius: 22%; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255,255,255,.25); transition: transform .22s cubic-bezier(.3,1.5,.5,1), opacity .2s; }
-.sp.free { box-shadow: none; border: 1px dashed color-mix(in srgb, var(--quiet) 38%, transparent); }
+.sp.ams { box-shadow: inset 0 0 0 2px var(--accent); } .sp.free { box-shadow: none; border: 1px dashed color-mix(in srgb, var(--quiet) 38%, transparent); }
 .sp.rf::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.2) 0 2px, transparent 2px 7px); }
 .sp.rf.lt::before { background: repeating-linear-gradient(135deg, rgba(0,0,0,.11) 0 2px, transparent 2px 7px); }
 .sp .lv { position: absolute; left: 14%; right: 14%; bottom: 9%; margin: 0; } .sp .no { display: none; }
 .sp .x { position: absolute; right: 8%; top: 4%; font-size: 9px; font-weight: 700; }
 .shelf.pick .sp:not(.sel) { opacity: .38; } .sp.sel { transform: scale(1.14); z-index: 1; box-shadow: 0 0 0 2px var(--accent), 0 6px 16px rgba(0,0,0,.28); overflow: visible; }
-@media (hover: hover) { .slot:not(.none):hover { transform: translateY(-2px); } .sp:not(.free, .sel):hover { transform: scale(1.08); z-index: 1; } .brand:hover .xx i { transform: translateY(-4px); } }
-@container (min-width: 600px) { .sp .no { display: block; position: absolute; left: 10%; top: 8%; font-size: 10px; font-weight: 600; letter-spacing: -.02em; } .slot { height: 96px; } .duo { grid-template-columns: 1fr 1fr; } }
+@media (hover: hover) { button.slot:hover { transform: translateY(-3px); } .sp:not(.free, .sel):hover { transform: scale(1.08); z-index: 1; } .brand:hover .xx i { transform: translateY(-4px); } }
+@container (min-width: 600px) { .sp .no { display: block; position: absolute; left: 10%; top: 8%; font-size: 10px; font-weight: 600; letter-spacing: -.02em; } .duo { grid-template-columns: 1fr 1fr; } }
 .seg.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
-@container (max-width: 470px) { .shop .ic, .vl i { display: none; } }
-@container (max-width: 400px) { .slot { padding-left: 8px; padding-right: 8px; } .slot .c { font-size: 11.5px; letter-spacing: -.01em; } }
-@container (max-width: 360px) { .in { padding: 10px; } .fr { display: none; } .box { padding: 10px; } .slots { gap: 5px; } .slot { padding: 6px 5px 7px; } .slot .pc { right: 5px; font-size: 10px; } .slot:has(.pc) .k { visibility: hidden; } .slot .c { font-size: 10.5px; } .slot .m { font-size: 10px; } .shelf { gap: 3px; } .dots i:nth-child(n+4) { display: none; } }
+@container (max-width: 470px) { .shop .ic { display: none; } }
+@container (max-width: 360px) { .in { padding: 10px; } .fr { display: none; } .box { padding: 10px; } .slots { gap: 7px; } .slot small { font-size: 11px; } .cv em { font-size: 11.5px; } .bar { height: 78px; } .shelf { gap: 3px; } .dots i:nth-child(n+4) { display: none; } }
 .det { display: flex; gap: 11px; align-items: center; margin-top: 10px; padding: 10px 11px; border-radius: 14px; background: var(--track); }
 .det .sw { width: 38px; height: 38px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px var(--line); }
 .det .t { flex: 1; min-width: 0; } .det b { display: block; line-height: 1.25; } .det .q { display: block; font-size: 12.5px; }
@@ -307,13 +312,16 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 .names { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 6px 12px; }
 .names li { display: flex; gap: 8px; align-items: center; min-width: 0; } .names i { width: 18px; height: 18px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px var(--line); } .names span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .names .q { margin-left: auto; flex: none; }
 .pl { border-radius: 16px; overflow: hidden; background: var(--track); } .pill { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 5px 12px 5px 6px; text-align: left; isolation: isolate; }
-.pill .fill { position: absolute; z-index: -1; left: 0; top: 0; bottom: 0; width: var(--p, 0%); background: color-mix(in srgb, var(--accent) 24%, transparent); transition: width .6s; }
-.ci { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--knob); color: var(--quiet); } .go .ci { color: var(--accent); } .ci .ic { width: 21px; height: 21px; }
+.pill .ring { width: 40px; height: 40px; font-size: 12.5px; } .pill .fill { position: absolute; z-index: -1; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 24%, transparent); transition: width .6s; }
+.ci { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--knob); color: var(--quiet); } .go .ci { color: var(--accent); } .pl.done .ci { color: var(--good); } .pl.bad .ci { color: var(--bad); } .pl:is(.done, .bad) .ci .ic { stroke-width: 2.4; } .pl.warn .fill { background: color-mix(in srgb, var(--warn) 30%, transparent); } .ci .ic { width: 21px; height: 21px; }
 .pill .n { flex: 1; min-width: 0; } .pill b, .pill .q { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pill b { font-size: 14px; line-height: 1.25; } .pill .q { font-size: 12.5px; font-variant-numeric: tabular-nums; }
-.pl .more { padding: 4px 12px 12px; } .pl .more .tiles2 { margin: 4px 0 11px; }
-.balls { display: flex; flex: none; gap: 4px; } .balls i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); } .balls i.no { box-shadow: none; border: 1.5px dashed color-mix(in srgb, var(--quiet) 45%, transparent); } .balls i.on { box-shadow: 0 0 0 1.5px var(--fill), 0 0 0 3.5px var(--accent); }
+.pl .more { padding: 4px 12px 12px; } .pl .more .jb { margin-top: 6px; } .pl .more .units { margin-top: 13px; }
+.balls { display: flex; flex: none; gap: 4px; } .balls i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); }
+/* the colors of the slots, a row for each AMS; the one being printed from is long */
+.pdots { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; flex: none; } .pdots > span { display: flex; gap: 3px; } .pdots i { width: 8px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 15%, transparent); transition: width .4s cubic-bezier(.3,1.2,.4,1); } .pdots i.c { box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--ink) 34%, transparent); } .pdots i.now { width: 16px; }
+.pdots > span:only-child { gap: 4px; } .pdots > span:only-child i { width: 12px; height: 12px; border-radius: 6px; } .pdots > span:only-child i.now { width: 24px; }
 .nx .prow + * { margin-top: 10px; } .nx .up b { font-size: 15.5px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; } .nx .up { display: flex; align-items: center; gap: 10px; } .nx .up .n { flex: 1; min-width: 0; } .nx .q { font-size: 12.5px; }
-.go-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 14px; margin-top: 10px; border-radius: 14px; font-weight: 600; text-align: center; text-decoration: none; background: var(--accent); color: #fff; transition: background .2s, transform .15s; } .go-btn:active { transform: scale(.98); } .go-btn .ic { width: 18px; height: 18px; } .go-btn .ic path { fill: currentColor; }
+.go-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 14px; margin-top: 10px; border-radius: 14px; font-weight: 600; text-align: center; text-decoration: none; background: var(--press); color: #fff; transition: background .2s, transform .15s; } .go-btn:active { transform: scale(.98); } .go-btn .ic { width: 18px; height: 18px; } .go-btn .ic path { fill: currentColor; }
 .go-btn.sure { background: var(--good); } .go-btn.soft { background: var(--track); color: var(--ink); font-weight: 500; } .go-btn:disabled { opacity: .6; cursor: default; }
 .nx .up + .wait { margin-top: 5px; text-wrap: balance; } .later { font-size: 12.5px; color: var(--quiet); margin-top: 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .err { color: var(--bad); font-size: 13px; margin-top: 8px; }
 .sr { display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 99px; background: var(--track); color: var(--quiet); } .sr .ic { width: 18px; height: 18px; } .sr:focus-within { box-shadow: 0 0 0 2px var(--accent); }
@@ -325,20 +333,19 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 .fres { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; } .shelf.pick .sp.hit { opacity: 1; box-shadow: 0 0 0 2px var(--accent), 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent); } .shelf.pick.many .sp.hit:not(.sel) { box-shadow: 0 0 0 1.5px var(--accent); }
 .rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: -5px; } .row { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 6px 7px; border-radius: 12px; transition: background .15s; } .row.act { background: var(--track); }
 .row .sw { width: 30px; height: 30px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px var(--line); } .row .n { flex: 1; min-width: 0; } .row b, .row .q { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .row b { font-size: 14px; line-height: 1.25; } .row .q { font-size: 12.5px; }
-.row .amt { flex: none; text-align: right; font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; } .row .amt .lv { width: 46px; margin: 4px 0 0 auto; } .row .way { width: 18px; height: 18px; color: var(--accent); } .rows + .q { margin-top: 8px; font-size: 12.5px; }
+.row .amt { flex: none; text-align: right; font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; } .row .amt .lv { width: 46px; margin: 4px 0 0 auto; } .row .way { width: 18px; height: 18px; color: var(--accent); } .row + .det { margin: -2px 0 4px; padding: 0 11px 8px 47px; border-radius: 0 0 12px 12px; } .row.act:has(+ .det) { border-radius: 12px 12px 0 0; } .row + .det :is(.sw, b, .cl) { display: none; } .rows + .q { margin-top: 8px; font-size: 12.5px; }
 .met { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; } .met .dt { width: 100%; } .met .dt.on { box-shadow: 0 0 0 2px var(--accent); } .met .dt b { display: block; font-size: 18px; white-space: nowrap; }
 .bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 14px -3px 0; } .bars button { padding: 0 3px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; font-size: 12px; color: var(--quiet); } .bars .bar { display: flex; align-items: flex-end; width: 100%; height: 74px; }
 .bars .bar i { display: block; width: 100%; max-width: 34px; margin: 0 auto; min-height: 3px; border-radius: 7px; background: color-mix(in srgb, var(--accent) 34%, transparent); transition: height .4s; } .bars .on .bar i { background: var(--accent); } .bars .on { color: var(--ink); font-weight: 600; }
 .sub { margin-top: 10px; font-size: 12.5px; color: var(--quiet); display: flex; justify-content: space-between; gap: 10px; }
 @media (hover: hover) { .row:hover { background: var(--track); } .hues button:hover i { transform: scale(1.1); } }
 @container (max-width: 400px) { .met .dt { padding-left: 8px; padding-right: 8px; } .met .dt b { font-size: 16px; } }
-@container (max-width: 340px) { .prow:has(.state) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 1px; } .prow > :is(.ic, .pic) { grid-row: 1 / 3; } .prow .state { grid-area: 2 / 2; } .prow .cbtn { grid-area: 1 / 3 / 3; }
-  .shop .dots, .go .balls, .vl span { display: none; } .dt { padding-left: 8px; padding-right: 8px; } .dt span { font-size: 11px; letter-spacing: -.02em; } .slots { gap: 4px; } .slot { padding-left: 4px; padding-right: 4px; } .slot .pc { right: 4px; } .slot .c { font-size: 10px; letter-spacing: -.03em; } .met { gap: 5px; } .met .dt { padding-left: 6px; padding-right: 6px; } }
-@container (max-width: 330px) { .balls i { width: 14px; height: 14px; } .balls { gap: 3px; } .pill { gap: 8px; padding-right: 9px; } .met .dt b { font-size: 13px; letter-spacing: -.04em; } }
+@container (max-width: 340px) { .shop .dots { display: none; } .dt { padding-left: 8px; padding-right: 8px; } .dt span { font-size: 11px; letter-spacing: -.02em; } .slots { gap: 6px; } .slot small { font-size: 10.5px; letter-spacing: -.03em; } .met { gap: 5px; } .met .dt { padding-left: 6px; padding-right: 6px; } }
+@container (max-width: 330px) { .balls i { width: 14px; height: 14px; } .balls { gap: 3px; } .pdots > span:only-child i { width: 10px; height: 10px; } .pdots > span:only-child i.now { width: 18px; } .pill { gap: 8px; padding-right: 9px; } .met .dt b { font-size: 13px; letter-spacing: -.04em; } }
 /* the style of Bubble Card: round bars on the dashboard's own background */
 :host([data-style=bubble]) .in { padding: 0; gap: 8px; } :host([data-style=bubble]) .box, :host([data-style=bubble]) .box.msg { border: 0; border-radius: var(--round); padding: 14px 16px; box-shadow: var(--bubble-box-shadow, none); } :host([data-style=bubble]) .pl { border-radius: var(--round); background: var(--fill); box-shadow: var(--bubble-box-shadow, none); }
 :host([data-style=bubble]) .head { padding: 0 8px; } :host([data-style=bubble]) .head::after { content: ""; order: 1; flex: 1; height: 6px; border-radius: 6px; background: var(--fill); } :host([data-style=bubble]) .head .sum { order: 2; margin-left: 0; } :host([data-style=bubble]) .brand img { border-radius: 50%; }
-:host([data-style=bubble]) .sp { border-radius: 50%; } :host([data-style=bubble]) .sp .no { display: none; } :host([data-style=bubble]) .sp .lv { left: 24%; right: 24%; bottom: 15%; } :host([data-style=bubble]) :is(.slot, .dt, .det) { border-radius: 20px; } :host([data-style=bubble]) .go-btn { border-radius: 99px; } :host([data-style=bubble]) .shop { min-height: 50px; padding: 6px 14px 6px 6px; } :host([data-style=bubble]) .shop .ic { display: block; box-sizing: content-box; padding: 9px; border-radius: 50%; background: var(--knob); } :host([data-style=bubble]) .bars .bar i { border-radius: 99px; } @container (max-width: 470px) { :host([data-style=bubble]) .dots i:nth-child(n+4) { display: none; } :host([data-style=bubble]) .shop { gap: 8px; padding-right: 12px; } } @container (max-width: 400px) { :host([data-style=bubble]) .shop .ic { display: none; } :host([data-style=bubble]) .shop { padding-left: 16px; } } :host([data-style=bubble]) .row { border-radius: 99px; }
+:host([data-style=bubble]) .sp { border-radius: 50%; } :host([data-style=bubble]) .sp .no { display: none; } :host([data-style=bubble]) .sp .lv { left: 24%; right: 24%; bottom: 15%; } :host([data-style=bubble]) :is(.dt, .det) { border-radius: 20px; } :host([data-style=bubble]) .go-btn { border-radius: 99px; } :host([data-style=bubble]) .shop { min-height: 50px; padding: 6px 14px 6px 6px; } :host([data-style=bubble]) .shop .ic { display: block; box-sizing: content-box; padding: 9px; border-radius: 50%; background: var(--knob); } :host([data-style=bubble]) .bars .bar i { border-radius: 99px; } @container (max-width: 470px) { :host([data-style=bubble]) .dots i:nth-child(n+4) { display: none; } :host([data-style=bubble]) .shop { gap: 8px; padding-right: 12px; } } @container (max-width: 400px) { :host([data-style=bubble]) .shop .ic { display: none; } :host([data-style=bubble]) .shop { padding-left: 16px; } } :host([data-style=bubble]) .row { border-radius: 99px; }
 .msg { color: var(--quiet); padding: 4px 2px; } .box.msg { padding: 12px 14px; }
 .fresh { animation: up .26s cubic-bezier(.2,.9,.3,1); } @keyframes up { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -355,7 +362,7 @@ class PixxelSpoolCard extends HTMLElement {
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" }).innerHTML = `<style>${CSS}</style><ha-card><div class="in"></div></ha-card>`;
       this.shadowRoot.addEventListener("click", (e) => this._click(e));
-      this.shadowRoot.addEventListener("error", (e) => { if (e.target.classList?.contains("pic")) { (this._bad ||= new Set()).add(e.target.getAttribute("src")); e.target.outerHTML = icon("printer"); } }, true);
+      this.shadowRoot.addEventListener("error", (e) => { if (e.target.classList?.contains("pic")) { (this._bad ||= new Set()).add(e.target.getAttribute("src")); this._draw(); } }, true);
       this.shadowRoot.addEventListener("input", (e) => { if (e.target.classList?.contains("fi")) { this._q = e.target.value; this._hue = null; this._sel = null; this._found(); } });
     }
     if (this._h) this._update();
@@ -427,10 +434,39 @@ class PixxelSpoolCard extends HTMLElement {
     return x ? `<span class="sum">${x}</span>` : "";
   }
 
-  /** In front of the printer's name: the picture of the print while there is one, else the icon. */
-  _mark(p, busy) {
+  /** The picture of the print while there is one. */
+  _pic(p) {
     const s = p.print_picture, at = s?.attributes.entity_picture, src = at && at + (at.includes("?") ? "&" : "?") + "state=" + encodeURIComponent(s.state);
-    return busy && src && s.state !== "unavailable" && !this._bad?.has(src) ? `<img class="pic" src="${esc(src)}" alt="">` : icon("printer");
+    return BUSY.has(p.state?.state) && src && s.state !== "unavailable" && !this._bad?.has(src) ? `<img class="pic" src="${esc(src)}" alt="">` : "";
+  }
+
+  /** The ring of a printer: how far it is, else its picture. */
+  _ring(p) {
+    const s = p.state?.state, pct = num(p.progress?.state), runs = BUSY.has(s) && pct != null, end = s === "finish" || s === "failed", n = end ? 100 : runs ? Math.max(0, Math.min(99, Math.floor(pct))) : 0;
+    const cls = s === "finish" ? " done" : s === "failed" ? " bad" : s === "pause" ? " warn" : !s || s === "offline" || s === "unavailable" ? " off" : "";
+    return `<span class="ring${cls}"><svg class="arc" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="v" cx="20" cy="20" r="18" pathLength="100" style="stroke-dashoffset:${100 - n};opacity:${n ? 1 : 0}"/></svg>${
+      s === "finish" ? icon("done", "mk") : s === "failed" ? icon("bad", "mk") : s === "pause" ? icon("pause", "mk") : runs ? `<span class="nr" role="img" aria-label="${n} %">${n}</span>` : icon("printer")}</span>`;
+  }
+
+  /** Ring, name and state: the head of a printer on every card. */
+  _head(p, t, more = "") {
+    const s = p.state?.state || "unknown", cls = s === "running" || s === "finish" ? " go" : s === "pause" ? " warn" : s === "failed" ? " bad" : "";
+    return `<div class="prow">${this._ring(p)}<span class="n"><b>${esc(p.name)}</b><span class="state${cls}">${esc(t(s === "unavailable" ? "offline" : s))}</span></span>${more}</div>`;
+  }
+
+  /** The running print: picture, name, layer, the bar and when it ends (a paused one has no end yet). */
+  _job(p, t) {
+    const s = p.state?.state, a = p.state?.attributes || {}, pct = num(p.progress?.state), min = num(p.remaining?.state); if (!BUSY.has(s)) return "";
+    const pic = this._pic(p), name = fileName(a.job), layer = a.layers ? t("layer", Math.round(a.layer || 0), Math.round(a.layers)) : "";
+    const end = min ? [s === "pause" ? "" : `${t("ready")} ${this._clock(min, t)}`, t("left", span(min))].filter(Boolean) : [];
+    return `<div class="jb">${pic || name || layer ? `<div class="jh">${pic}<span class="n">${name ? `<b title="${esc(name)}">${esc(name)}</b>` : ""}${layer ? `<span class="q">${esc(layer)}</span>` : ""}</span></div>` : ""}<div class="ln${s === "pause" ? " warn" : ""}"><i style="width:${Math.max(0, Math.min(100, pct || 0))}%"></i></div>${
+      end.length ? `<div class="en">${end.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}</div>`;
+  }
+
+  /** The colors in the AMS as dots: a row for each AMS, single slots (AMS HT, external spool) share one. */
+  _dots(units, busy) {
+    const single = units.filter((u) => u.slots.length < 2).flatMap((u) => u.slots), rows = [...units.filter((u) => u.slots.length > 1).map((u) => u.slots), single].filter((x) => x.length);
+    return rows.length ? `<span class="pdots" aria-hidden="true">${rows.map((r) => `<span>${r.map((x) => { const none = NONE.has(x.s.state), a = x.s.attributes; return `<i class="${none ? "" : "c"}${busy && a.active && !none ? " now" : ""}"${none ? "" : ` style="background:${paint(a).bg}"`}></i>`; }).join("")}</span>`).join("")}</span>` : "";
   }
 
   /** The moving picture of the camera, open by a tap (or always, show_camera). The <img> itself comes in _cams. */
@@ -458,14 +494,14 @@ class PixxelSpoolCard extends HTMLElement {
     }
   }
 
-  /** One line per printer, filled as far as the print is: a tap shows the AMS. Also the printers in the Bubble style. */
+  /** One line per printer: a tap shows the print and the AMS. Also the printers in the Bubble style, there the line itself fills up. */
   _pill(p, t) {
-    const s = p.state?.state || "unknown", a = p.state?.attributes || {}, off = s === "offline" || s === "unavailable", busy = BUSY.has(s), pct = num(p.progress?.state), min = num(p.remaining?.state), k = "p:" + p.id;
-    const ams = this._shows("ams") || this._shows("mini"), units = off || !ams ? [] : p.units.filter((u) => u.slots.some((x) => x.s.state !== "unavailable")), slots = units.flatMap((u) => u.slots), cam = this._camOf(p), open = this._open === k && (units.length || busy || cam);
-    const line = [t(off ? "offline" : s), busy && pct != null ? `${Math.round(pct)} %` : "", busy && min ? t("until", this._clock(min, t)) : ""].filter(Boolean).join(" · ");
-    const dots = slots.length <= 8 ? balls(slots.map((x) => (NONE.has(x.s.state) ? "" : esc(paint(x.s.state === "occupied" ? null : x.s.attributes).bg))), busy ? slots.findIndex((x) => x.s.attributes.active) : -1) : "", can = units.length || busy || cam, el = can ? "button" : "div";
-    return `<div class="pl${busy ? " go" : ""}"><${el} class="pill" ${can ? `type="button" data-k="${esc(k)}" aria-expanded="${!!open}"` : ""} style="--p:${busy ? Math.max(0, Math.min(100, pct || 0)) : 0}%"><span class="fill"></span><span class="ci">${this._mark(p, busy)}</span><span class="n"><b>${esc(p.name)}</b><span class="q">${esc(line)}</span></span>${dots}</${el}>${
-      open ? `<div class="more${this._fresh === "open" ? " fresh" : ""}">${busy && a.job ? `<span class="job" title="${esc(a.job)}">${esc(fileName(a.job))}${a.layers ? ` · ${esc(t("layer", Math.round(a.layer || 0), Math.round(a.layers)))}` : ""}</span>` : ""}${this._camera(p, t)}${this._units(units, t, busy)}${cam ? `<div class="cl">${this._camBtn(p, t, true)}</div>` : ""}</div>` : ""}</div>`;
+    const s = p.state?.state || "unknown", off = s === "offline" || s === "unavailable", busy = BUSY.has(s), pct = num(p.progress?.state), min = num(p.remaining?.state), k = "p:" + p.id, bubble = this._c.style === "bubble";
+    const ams = this._shows("ams") || this._shows("mini"), units = off || !ams ? [] : p.units.filter((u) => u.slots.some((x) => x.s.state !== "unavailable")), cam = this._camOf(p), can = units.length || busy || cam, open = this._open === k && can, el = can ? "button" : "div";
+    const line = [t(off ? "offline" : s), (bubble || s === "pause") && busy && pct != null ? `${Math.round(pct)} %` : "", busy && min && s !== "pause" ? t("until", this._clock(min, t)) : ""].filter(Boolean).join(" · ");
+    return `<div class="pl${busy ? " go" : ""}${s === "pause" ? " warn" : s === "failed" ? " bad" : s === "finish" ? " done" : ""}"><${el} class="pill" ${can ? `type="button" data-k="${esc(k)}" aria-expanded="${!!open}"` : ""}>${
+      bubble ? `<span class="fill" style="width:${busy ? Math.max(0, Math.min(100, pct || 0)) : 0}%"></span><span class="ci">${this._pic(p) || (s === "finish" ? icon("done") : s === "failed" ? icon("bad") : icon("printer"))}</span>` : this._ring(p)}<span class="n"><b>${esc(p.name)}</b><span class="q">${esc(line)}</span></span>${this._dots(units, busy)}</${el}>${
+      open ? `<div class="more${this._fresh === "open" ? " fresh" : ""}">${this._job(p, t)}${this._camera(p, t)}${this._units(units, t, busy)}${cam ? `<div class="cl">${this._camBtn(p, t, true)}</div>` : ""}</div>` : ""}</div>`;
   }
 
   /** What comes next on each printer. Starting takes two taps: it really prints. */
@@ -473,14 +509,14 @@ class PixxelSpoolCard extends HTMLElement {
     const d = this._d, link = (text, cls = "soft") => (d.url ? `<a class="go-btn ${cls}" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(text)}</a>` : `<div class="later">${esc(text)}</div>`);
     if (!d.printers.some((p) => p.next_print)) return `<div class="box"><div class="msg">${esc(t("need_adv"))}</div>${link(t("in_app"))}</div>`;
     return d.printers.filter((p) => p.next_print).map((p) => {
-      const x = p.next_print, a = x.attributes, s = p.state?.state || "unknown", busy = BUSY.has(s), off = s === "offline" || s === "unavailable", min = num(p.remaining?.state), cls = s === "running" || s === "finish" ? "go" : s === "pause" ? "warn" : s === "failed" ? "bad" : "";
-      const top = `<div class="prow">${icon("printer")}<span class="n"><b>${esc(p.name)}</b></span><span class="state ${cls}">${esc(t(off ? "offline" : s))}</span></div>`;
+      const x = p.next_print, a = x.attributes, s = p.state?.state || "unknown", busy = BUSY.has(s), off = s === "offline" || s === "unavailable", min = num(p.remaining?.state);
+      const top = this._head(p, t);
       if (NONE.has(x.state)) return `<div class="box nx">${top}<div class="q">${esc(t("queue_none"))}</div></div>`;
       const said = / · \D*(\d+)$/.exec(x.state)?.[1] === String(a.plate);      // PixxelSpool 1.5 names the plate of a file with several: once is enough
       const facts = [a.plate && !said ? t("plate", a.plate) : "", num(a.grams) ? kg(this._h, num(a.grams)) : "", num(a.minutes) ? span(num(a.minutes)) : ""].filter(Boolean).join(" · "), can = p.start_next && p.start_next.state !== "unavailable";
       const at = a.start_at ? new Date(a.start_at) : null, when = at && this._clock((at - Date.now()) / 60000, t);
       const st = this._start?.id === p.id ? this._start : null, rest = (a.after || []).map(fileName);
-      const act = st?.on ? `<button type="button" class="go-btn" disabled>${esc(t("sending"))}</button>` : at ? `<div class="q wait">${esc(t("timed", when))}</div>` : busy ? `<div class="q wait">${esc(min ? t("when_done_at", this._clock(min, t)) : t("when_done"))}</div>` : a.held ? link(t("held")) : off ? "" : !can ? link(t("in_app"))
+      const act = st?.on ? `<button type="button" class="go-btn" disabled>${esc(t("sending"))}</button>` : at ? `<div class="q wait">${esc(t("timed", when))}</div>` : busy ? `<div class="q wait">${esc(min && s !== "pause" ? t("when_done_at", this._clock(min, t)) : t("when_done"))}</div>` : a.held ? link(t("held")) : off ? "" : !can ? link(t("in_app"))
         : this._sure === nextOf(p) ? `<button type="button" class="go-btn sure" data-k="n:${esc(p.id)}">${esc(t("sure"))}</button>` : `<button type="button" class="go-btn" data-k="n:${esc(p.id)}">${icon("play")}${esc(t("start"))}</button>`;
       return `<div class="box nx">${top}<div class="up"><span class="n"><b>${esc(x.state)}</b><span class="q">${esc(facts)}</span></span>${balls((a.colors || []).map(hex).filter(Boolean).slice(0, 6))}</div>${act}${st?.error ? `<div class="err">${esc(st.error)}</div>` : ""}${
         rest.length ? `<div class="later">${esc(t("after", rest.slice(0, 2).join(", ")))}${rest.length > 2 ? ` · ${esc(t("more", rest.length - 2))}` : ""}</div>` : ""}</div>`;
@@ -533,7 +569,7 @@ class PixxelSpoolCard extends HTMLElement {
   _rows(list, t, max) {
     const way = new Set((this._d.shopping?.attributes?.colors || []).filter((x) => x.why === "ordered").map((x) => x.name));
     return `<div class="rows">${list.slice(0, max).map((x) => { const pct = num(x.remaining_pct), g = num(x.remaining_g), k = "r:" + x.spool_id, on = this._sel === k;
-      return `<button type="button" class="row${on ? " act" : ""}" data-k="${esc(k)}"><span class="sw" style="background:${paint(x).bg}"></span><span class="n"><b>${esc(x.name)}</b><span class="q">${esc([x.location === "ams" ? t("in_ams") : x.storage_slot || x.cabinet || t("no_slot"), x.bambu_no].filter(Boolean).join(" · "))}</span></span>${way.has(x.name) ? `<span title="${esc(t("way"))}">${icon("truck").replace('class="ic"', 'class="ic way"')}</span>` : ""}${
+      return `<button type="button" class="row${on ? " act" : ""}" data-k="${esc(k)}"><span class="sw" style="background:${paint(x).bg}"></span><span class="n"><b>${esc(x.name)}</b><span class="q">${esc([x.location === "ams" ? t("in_ams") : x.storage_slot || x.cabinet || t("no_slot"), x.bambu_no].filter(Boolean).join(" · "))}</span></span>${way.has(x.name) ? `<span title="${esc(t("way"))}">${icon("truck", "ic way")}</span>` : ""}${
         pct != null ? `<span class="amt${pct <= LOW ? " low" : ""}">${esc(g != null ? kg(this._h, g) : `${Math.round(pct)} %`)}<span class="lv" style="display:block"><i style="width:${Math.min(100, pct)}%"></i></span></span>` : ""}</button>${on && this._shows("low") ? this._detail({ ...x, id: x.spool_id }, t) : ""}`; }).join("")}</div>${
       list.length > max ? `<div class="q">${esc(t("more", list.length - max))}</div>` : ""}`;
   }
@@ -559,28 +595,20 @@ class PixxelSpoolCard extends HTMLElement {
   }
 
   _printer(p, t) {
-    const s = p.state?.state || "unknown", a = p.state?.attributes || {}, off = s === "offline" || s === "unavailable", busy = BUSY.has(s), showP = this._shows("printer"), showA = this._shows("ams") && !off;
+    const s = p.state?.state || "unknown", off = s === "offline" || s === "unavailable", busy = BUSY.has(s), showP = this._shows("printer"), showA = this._shows("ams") && !off;
     const units = showA ? p.units.filter((u) => u.slots.some((x) => x.s.state !== "unavailable")) : [];
     if (!showP && !units.length) return "";
     if (showP && this._c.style === "bubble") return this._pill(p, t);
-    let h = "";
-    if (showP || this._d.printers.length > 1) {
-      const pct = num(p.progress?.state), min = num(p.remaining?.state), cls = s === "running" || s === "finish" ? "go" : s === "pause" ? "warn" : s === "failed" ? "bad" : "";
-      h += `<div class="prow">${this._mark(p, busy && showP)}<span class="n"><b>${esc(p.name)}</b>${busy && a.job && showP ? `<span class="job" title="${esc(a.job)}">${esc(fileName(a.job))}</span>` : ""}</span><span class="state ${cls}">${esc(t(off ? "offline" : s))}</span>${showP ? this._camBtn(p, t) : ""}</div>${showP ? this._camera(p, t) : ""}`;
-      if (showP && busy) h += `<div class="tiles2"><div class="dt"><span>${esc(t("progress"))}</span><div class="vl"><b>${pct != null ? Math.round(pct) + "\u00a0%" : "–"}</b>${a.layers ? `<span title="${esc(t("layer", Math.round(a.layer || 0), Math.round(a.layers)))}">${esc(t("layer", Math.round(a.layer || 0), Math.round(a.layers))).replace(/^\D+/, "<i>$&</i>")}</span>` : ""}</div><div class="pb"><i style="width:${Math.max(0, Math.min(100, pct || 0))}%"></i></div></div>
-        <div class="dt"><span>${esc(t("ready"))}</span><b>${min ? esc(this._clock(min, t)) : "–"}</b><span>${min ? esc(t("left", span(min))) : "&nbsp;"}</span></div></div>`;
-    }
+    const h = showP ? this._head(p, t, this._camBtn(p, t)) + this._camera(p, t) + this._job(p, t) : this._d.printers.length > 1 ? `<div class="prow"><span class="n"><b>${esc(p.name)}</b></span></div>` : "";
     return `<div class="box">${h}${this._units(units, t, busy)}</div>`;
   }
 
   _units(units, t, busy) {
-    let h = "";
-    for (const u of units) {
-      h += `<div class="unit">${u.name ? `<div class="lab">${esc(u.name)}</div>` : `<div class="lab">${esc(u.slots[0].name || "")}</div>`}<div class="slots" style="--n:${Math.max(u.slots.length, 1)}">${u.slots.map((x) => this._slot(x, t, busy)).join("")}</div></div>`;
-      const sel = u.slots.find((x) => this._sel === "s:" + x.id && !NONE.has(x.s.state));
-      if (sel) h += this._detail({ ...sel.s.attributes, name: sel.s.attributes.spool_id ? sel.s.state : "", id: sel.s.attributes.spool_id }, t);
-    }
-    return h;
+    return units.length ? `<div class="units">${units.map((u) => {
+      const solo = u.slots.length === 1, sel = u.slots.find((x) => this._sel === "s:" + x.id && !NONE.has(x.s.state)), a = sel?.s.attributes;
+      return `<div class="unit${solo ? " solo" : ""}"><div class="lab">${esc(u.name || u.slots[0].name || "")}</div><div class="slots">${u.slots.map((x) => this._slot(x, t, busy, solo)).join("")}</div>${
+        sel ? this._detail({ ...a, name: a.spool_id ? sel.s.state : "", id: a.spool_id, at: solo ? "" : t("slot", sel.n) }, t) : ""}</div>`;
+    }).join("")}</div>` : "";
   }
 
   _clock(min, t) {
@@ -589,12 +617,14 @@ class PixxelSpoolCard extends HTMLElement {
     return days === 0 ? time : days === 1 ? `${t("tomorrow")} ${time}` : `${d.toLocaleDateString(l, { weekday: "short", ...(days > 6 ? { day: "numeric", month: "short" } : {}) })} ${time}`;
   }
 
-  _slot(x, t, busy) {
-    const a = x.s.attributes, on = busy && a.active, k = "s:" + x.id;
-    if (NONE.has(x.s.state) || x.s.state === "occupied") return `<div class="slot none"><span class="k">${x.n}</span><span class="m">${esc(t(x.s.state === "occupied" ? "occupied" : "empty"))}</span></div>`;
-    const p = paint(a), pct = num(a.remaining_pct), line = a.line || a.material || "", name = a.color_name || (a.spool_id ? x.s.state : "");
-    return `<button type="button" class="slot${on ? " on" : ""}${p.many ? " many" : ""}" data-k="${esc(k)}" style="${style(a)};--sh:${p.fg === "#fff" ? "rgba(0,0,0,.7)" : "rgba(255,255,255,.7)"}" aria-label="${esc([t("slot", x.n), line, name, on ? t("now") : ""].filter(Boolean).join(", "))}">
-      <span class="k">${x.n}</span>${pct != null ? `<span class="pc">${Math.round(pct)} %</span>` : ""}<span class="m">${esc(line)}</span>${name ? `<span class="c" lang="${lang(this._h)}">${esc(name)}</span>` : ""}${pct != null ? `<span class="lv"><i style="width:${Math.min(100, pct)}%"></i></span>` : ""}</button>`;
+  /** A slot: a bar in the color of its spool, filled as far as what is left. */
+  _slot(x, t, busy, solo) {
+    const a = x.s.attributes, none = NONE.has(x.s.state), there = x.s.state === "occupied", k = "s:" + x.id;
+    const text = (name, sub) => (solo ? `<span class="stx"><b>${esc(name)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</span>` : `<small lang="${lang(this._h)}">${esc(name)}</small>`);
+    if (none || there) return `<div class="slot none"><span class="bar"><span class="cv">${there ? '<i class="un" style="height:100%"></i>' : ""}</span></span>${text(t(there ? "occupied" : "empty"))}</div>`;
+    const p = paint(a), pct = num(a.remaining_pct), fill = Math.max(5, Math.min(100, Math.round(pct ?? 100))), known = p.many || hex(a.color), line = a.line || a.material || "", name = a.color_name || (a.spool_id ? x.s.state : line) || x.s.state, on = busy && a.active;
+    return `<button type="button" class="slot${on ? " on" : ""}${this._sel === k ? " sel" : ""}${p.many ? " many" : ""}" data-k="${esc(k)}" style="--sh:${p.fg === "#fff" ? "rgba(0,0,0,.7)" : "rgba(255,255,255,.7)"}" aria-label="${esc([t("slot", x.n), line, name === line ? "" : name, pct != null ? `${Math.round(pct)} %` : "", on ? t("now") : ""].filter(Boolean).join(", "))}"><span class="bar"><span class="cv"><i${known ? "" : ' class="un"'} style="height:${fill}%${known ? `;background:${p.bg}` : ""}"></i>${
+      pct != null ? `<em style="${fill > (solo ? 38 : 31) ? `color:${known ? p.fg : "var(--ink)"}` : `bottom:calc(${fill}% + 5px);text-shadow:none`}">${Math.round(pct)} %</em>` : ""}</span></span>${text(name, [name === line ? "" : line, kg(this._h, num(a.remaining_g))].filter(Boolean).join(" · "))}</button>`;
   }
 
   _storage(t, hits) {
@@ -627,7 +657,7 @@ class PixxelSpoolCard extends HTMLElement {
 
   _spool(x, t, many = 1, hits) {
     const p = paint(x), pct = num(x.remaining_pct), k = "r:" + x.spool_id, tip = [x.name, x.storage_slot, pct != null ? `${Math.round(pct)} %` : "", x.location === "ams" ? t("in_ams") : ""].filter(Boolean).join(" · ");
-    return `<button type="button" class="sp${x.refill ? " rf" : ""}${p.fg === "#111" ? " lt" : ""}${this._sel === k ? " sel" : ""}${hits?.has(x) && (!this._sel || this._sel === k) ? " hit" : ""}" data-k="${esc(k)}" style="${style(x)}" title="${esc(tip)}" aria-label="${esc(tip)}">${
+    return `<button type="button" class="sp${x.location === "ams" ? " ams" : ""}${x.refill ? " rf" : ""}${p.fg === "#111" ? " lt" : ""}${this._sel === k ? " sel" : ""}${hits?.has(x) && (!this._sel || this._sel === k) ? " hit" : ""}" data-k="${esc(k)}" style="${style(x)}" title="${esc(tip)}" aria-label="${esc(tip)}">${
       x.bambu_no ? `<span class="no">${esc(x.bambu_no)}</span>` : ""}${many > 1 ? `<span class="x">${many}</span>` : ""}${pct != null && pct < 100 ? `<span class="lv"><i style="width:${pct}%"></i></span>` : ""}</button>`;
   }
 
@@ -635,7 +665,7 @@ class PixxelSpoolCard extends HTMLElement {
     const pct = num(x.remaining_pct), g = num(x.remaining_g), url = x.id && this._d.url ? this._d.url.replace(/[#?].*$/, "").replace(/\/?$/, "/") + "#spool=" + encodeURIComponent(x.id) : "";
     const what = x.name || [x.line || x.material, x.color_name].filter(Boolean).join(" "), amount = [pct != null ? `${Math.round(pct)} %` : "", kg(this._h, g)].filter(Boolean).join(" · ");
     const bits = [amount ? `<span class="${pct != null && pct <= LOW ? "low" : ""}">${esc(t("left", amount))}</span>` : x.id ? "" : esc(t("untagged")),
-      ...[x.storage_slot, x.bambu_no, x.refill ? t("refill") : "", x.location === "ams" ? t("in_ams") : ""].filter(Boolean).map(esc)].filter(Boolean).join("&nbsp;· ");
+      ...[x.at, x.storage_slot, x.bambu_no, x.refill ? t("refill") : "", x.location === "ams" ? t("in_ams") : ""].filter(Boolean).map(esc)].filter(Boolean).join("&nbsp;· ");
     return `<div class="det${this._fresh === "sel" ? " fresh" : ""}"><span class="sw" style="background:${paint(x).bg}"></span><span class="t"><b>${esc(what)}</b><span class="q">${bits}</span>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(t("open"))}</a>` : ""}</span>
       <button type="button" class="cl" data-k="x" aria-label="${esc(t("close"))}">${icon("x")}</button></div>`;
   }

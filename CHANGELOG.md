@@ -6,7 +6,10 @@
   only while somebody looks. Needs PixxelSpool 1.5 or newer.
 - **The picture of the print** as an entity: the build plate of the running or last print, for cards, icons and messages. Needs PixxelSpool
   1.5 or newer.
-- **Both on the dashboard cards:** while it prints, the printer shows its print instead of an icon. The new button opens the camera on the card,
+- **The cards look like PixxelSpool now:** each printer has its ring with the progress, the slots of the AMS are bars in the color of the spool,
+  filled as far as what is left, with a green frame around the one being printed from. The small card shows the colors of every AMS, also with
+  more than one. In the storage, the spools that are in the AMS have a blue frame.
+- **Both on the dashboard cards:** the running print is shown with its picture. The new button opens the camera on the card,
   a tap on the picture opens it large. *Always show the camera* is in the editor.
 - **A sensor for each spool:** what is left in grams, with color, material, brand, its place in your storage and the printer and AMS slot
   it is in. For automations and cards of your own. Off at first, as a full storage quickly makes a hundred of them: switch it on in
@@ -25,6 +28,7 @@
 - **Fixed:** a printer renamed in PixxelSpool gets its new name in Home Assistant right away.
 - **Setup and entities also in Spanish, French and Dutch**, following your Home Assistant. The entity ids stay as they are,
   and the attributes of the AMS slots, the current spool and the next print have readable names.
+- **Fixed:** the cards no longer give a time when a paused print will be ready.
 - **Calmer cards:** an update only moves what has changed. Larger touch targets, better on narrow cards, and the keyboard focus is always
   visible.
 - **Fixed:** a double tap on *Plate is empty, start* no longer starts the print. It really takes two taps.
