@@ -30,6 +30,7 @@
   and the attributes of the AMS slots, the current spool and the next print have readable names.
 - **The cards say more** (needs PixxelSpool 1.5): why the printer paused or stopped, the humidity of each AMS and how long it still dries,
   and when the filament does not last for the running print. On the small card, a dot at the ring tells that there is something to read.
+- **New events for automations:** print started, print paused (with the reason, needs PixxelSpool 1.5) and print resumed.
 - **Fixed:** the cards no longer give a time when a paused print will be ready.
 - **Calmer cards:** an update only moves what has changed. Larger touch targets, better on narrow cards, and the keyboard focus is always
   visible.

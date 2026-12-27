@@ -11,7 +11,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import PixxelSpoolApi, PixxelSpoolAuthError, PixxelSpoolError
-from .const import ACTIVE, DOMAIN, SCAN_INTERVAL
+from .const import ACTIVE, DOMAIN, REST, SCAN_INTERVAL
 
 _LOGGER = logging.getLogger(__name__)
 QUIET = {"reader", "readerror", "testscan", "toast", "wreaders", "halinks"}     # live messages that change nothing shown here
@@ -32,6 +32,8 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
         self._fired: dict[str, dict[str, str]] = {}
         # printer id → the print it was last seen at: its end also counts when the printer was offline in between
         self._running: dict[str, str | None] = {}
+        self._rested: set[str] = set()      # printers seen without a print since the last one: the next print is a new one
+        self._paused: dict[str, bool] = {}      # printer id → was its print paused when last seen
 
     async def _async_update_data(self) -> dict:
         try:
@@ -83,6 +85,7 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
                 fired.pop("not_enough_filament", None)  # the print is over: a new one of the same name counts again
             if o.get("state") in ACTIVE:
                 self._running[pid] = o.get("job")
+            self._begin(pid, o, p, base)
             if p.get("state") in ("finish", "failed") and pid in self._running:
                 job = self._running.pop(pid)
                 # after a gap only the same print: another one may have run meanwhile
@@ -113,6 +116,33 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
             if x.get("why") in ("low", "below_min") and not had & {(x.get("product"), x["why"]), (x.get("name"), x["why"])}:     # not what was put on the list by hand
                 self._fire("spool_low" if x.get("why") == "low" else "below_min", {"color": x.get("name"), "hex": x.get("hex")})
         self._news = [x for x in self._news if f"event_{x[0]}" not in (new.get("off") or [])]      # switched off in PixxelSpool
+
+    def _begin(self, pid: str, o: dict, p: dict, base: dict) -> None:
+        """A print started, was paused or goes on. Seen against what the printer did when it was last there: coming back
+        online, or a restart of PixxelSpool, starts nothing. A calibration is no print."""
+        was, now, job = o.get("state"), p.get("state"), p.get("job")
+        if was in REST:
+            self._rested.add(pid)
+            self._paused.pop(pid, None)
+        elif was in ACTIVE:
+            self._paused[pid] = was == "pause"
+        if now not in ("prepare", "running", "pause"):
+            return
+        # while it prepares, the printer can still tell the name of the print before: then wait until it prints
+        if pid in self._rested and (now != "prepare" or (job and job != o.get("job"))):
+            self._rested.discard(pid)
+            self._paused[pid] = False
+            if not p.get("calibration"):
+                self._fire("print_started", {**base, "job": job, "minutes": p.get("remaining_min") or None})
+        paused = self._paused.get(pid)
+        if paused is None or p.get("calibration"):
+            return
+        if now == "pause" and not paused:
+            why = next((m.get("text") for m in p.get("messages") or [] if m.get("text")), None)
+            self._fire("print_paused", {**base, "job": job, "reason": why})
+        elif now == "running" and paused and self._running.get(pid) == job:
+            self._fire("print_resumed", {**base, "job": job})
+        self._paused[pid] = now == "pause"
 
     # ------------------------------------------------------------ live channel
     async def listen(self) -> None:

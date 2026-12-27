@@ -478,6 +478,9 @@
         "state_attributes": {
           "event_type": {
             "state": {
+              "print_started": "Print gestart",
+              "print_paused": "Print gepauzeerd",
+              "print_resumed": "Print hervat",
               "print_finished": "Print klaar",
               "print_failed": "Print mislukt",
               "queue_ready": "Volgende print wacht",

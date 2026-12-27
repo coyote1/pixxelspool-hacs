@@ -21,7 +21,7 @@ Always, also without advanced control in PixxelSpool:
   spool holders are off at first, switch them on under *Entities* (see below)
 - **Each printer:** its camera, live, when it is switched on in PixxelSpool, and the picture of the print: the build plate of the
   running or last one (both need PixxelSpool 1.5 or newer)
-- **Events** for automations: print finished, print failed, not enough filament, spool almost empty, spool empty, below the minimum stock
+- **Events** for automations: print started, paused (with the reason) and resumed, print finished, print failed, not enough filament, spool almost empty, spool empty, below the minimum stock
 
 Only with advanced control on in PixxelSpool (Options › Devices and connections › Advanced control), else these entities are not created:
 

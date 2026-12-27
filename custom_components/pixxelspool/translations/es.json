@@ -478,6 +478,9 @@
         "state_attributes": {
           "event_type": {
             "state": {
+              "print_started": "Impresión iniciada",
+              "print_paused": "Impresión en pausa",
+              "print_resumed": "Impresión reanudada",
               "print_finished": "Impresión terminada",
               "print_failed": "Impresión fallida",
               "queue_ready": "La siguiente impresión espera",

@@ -1,4 +1,4 @@
-"""One event entity for automations: a print finished or failed, the next print of the queue waits, not enough
+"""One event entity for automations: a print started, paused, finished or failed, the next print of the queue waits, not enough
 filament, a color to buy again."""
 from __future__ import annotations
 
