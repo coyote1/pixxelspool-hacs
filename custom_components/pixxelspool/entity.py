@@ -1,7 +1,13 @@
 """Shared parts of PixxelSpool's entities: one device for PixxelSpool, one for each printer."""
 from __future__ import annotations
 
+import re
+
+from yarl import URL
+
 from homeassistant.const import MAJOR_VERSION, MINOR_VERSION
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import slugify
@@ -36,16 +42,111 @@ def want_id(entity, *parts: str) -> None:
     entity.coordinator.wanted[entity._attr_unique_id] = entity.entity_id
 
 
+def link(url: str) -> str:
+    """The address for a browser: 127.0.0.1 is right for Home Assistant only, on a phone or computer it is that device."""
+    u = URL(url)
+    return str(u.with_host("homeassistant.local")).rstrip("/") if u.host in ("127.0.0.1", "localhost", "::1") else url
+
+
+APP_PAGE = re.compile(r"[a-z0-9]+_pixxelspool")      # the app's name in Home Assistant: where it was installed from comes first
+
+
+def app_page(hass: HomeAssistant) -> str:
+    """The page of the PixxelSpool app in Home Assistant's sidebar ("" without one). It also opens away from home."""
+    pages = [p for p in hass.data.get("frontend_panels") or {} if APP_PAGE.fullmatch(p)]
+    return min(pages, key=lambda p: p.startswith("local_"), default="")      # one installed by hand for a test comes last
+
+
+def open_url(coordinator: PixxelSpoolCoordinator) -> str:
+    """What a link to PixxelSpool opens: its page in Home Assistant, otherwise its own address."""
+    page = app_page(coordinator.hass) if coordinator.app else ""
+    return f"homeassistant://{page}" if page else link(coordinator.config_entry.data["url"])
+
+
+def find_device(devices: dr.DeviceRegistry, entry_id: str, identifier: tuple[str, str]) -> dr.DeviceEntry | None:
+    """The device with this identifier. Newer versions of Home Assistant look within one entry (async_get_device is gone
+    in 2027.8), older ones only have the other call."""
+    if hasattr(devices, "async_get_device_by_identifier"):
+        return devices.async_get_device_by_identifier(identifier, entry_id)
+    return devices.async_get_device(identifiers={identifier})
+
+
 def hub_fields(coordinator: PixxelSpoolCoordinator) -> dict:
     """The PixxelSpool device, as keyword arguments (for the device registry and DeviceInfo alike)."""
     entry = coordinator.config_entry
     ver = (coordinator.data or {}).get("version")
     return {"identifiers": {(DOMAIN, entry.entry_id)}, "name": "PixxelSpool", "manufacturer": "pixxelhoff",
-            "model": "PixxelSpool", "configuration_url": entry.data["url"], **({"sw_version": str(ver)} if ver else {})}
+            "model": "PixxelSpool", "configuration_url": open_url(coordinator), **({"sw_version": str(ver)} if ver else {})}
 
 
 def hub_device(coordinator: PixxelSpoolCoordinator) -> DeviceInfo:
     return DeviceInfo(**hub_fields(coordinator))
+
+
+def spools_device(coordinator: PixxelSpoolCoordinator) -> tuple[str, str]:
+    """The device the sensors of the single spools belong to: a hundred of them would bury PixxelSpool's own entities."""
+    return DOMAIN, f"{coordinator.config_entry.entry_id}_spools"
+
+
+class SpoolEntity(CoordinatorEntity[PixxelSpoolCoordinator]):
+    """An entity of one spool, by its number in PixxelSpool. It lives as long as the spool is not used up."""
+    _attr_has_entity_name = True
+
+    def __init__(self, coordinator: PixxelSpoolCoordinator, spool: dict) -> None:
+        super().__init__(coordinator)
+        entry_id = coordinator.config_entry.entry_id
+        self.spool_id = spool["id"]
+        self.spool = spool
+        self._attr_unique_id = f"{spool_prefix(coordinator)}{self.spool_id}"
+        want_id(self, "spool", str(self.spool_id))
+        via = {"via_device_id": coordinator.hub_id} if VIA_ID else {"via_device": (DOMAIN, entry_id)}
+        self._attr_device_info = DeviceInfo(identifiers={spools_device(coordinator)}, translation_key="spools",
+                                            manufacturer="pixxelhoff", model="PixxelSpool", **via)
+
+    def wanted(self, data: dict) -> bool:
+        return True         # each_spool() only gives the ones that are
+
+    @property
+    def name(self) -> str:
+        """With the number, as PixxelSpool shows it: several spools of one color have the same name. Fork: number and brand first."""
+        name, brand = self.spool.get("name") or "", self.spool.get("brand") or ""
+        if brand and not name.casefold().startswith(brand.casefold()):     # other brands have it in the line already
+            name = f"{brand} {name}"
+        return f"#{self.spool_id} {name}".strip()
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        self.spool = next((s for s in each_spool(self.coordinator.data or {}) if s["id"] == self.spool_id), self.spool)
+        super()._handle_coordinator_update()
+
+
+def spool_prefix(coordinator: PixxelSpoolCoordinator) -> str:
+    return f"{coordinator.config_entry.entry_id}_spool_"
+
+
+def each_spool(data: dict) -> list:
+    """The spools that get a sensor: none unless switched on in PixxelSpool (Options › Entities in Home Assistant)."""
+    return [s for s in data.get("storage") or [] if s.get("id") is not None] if "each_spool" in (data.get("extra") or []) else []
+
+
+def forget_spools(coordinator: PixxelSpoolCoordinator) -> None:
+    """Remove the sensors of spools that are used up or deleted, all of them with their device once the switch is off.
+    Goes by the registry, so it also finds what changed while Home Assistant was not running. Has to run before
+    sync_platform: a spool that comes back then gets a new sensor."""
+    from homeassistant.helpers import entity_registry as er
+    data = coordinator.data or {}
+    # an older PixxelSpool (this integration updated first, or after going back): says nothing about the spools
+    if "storage" not in data or "extra" not in data:
+        return
+    reg, prefix = er.async_get(coordinator.hass), spool_prefix(coordinator)
+    here = {f"{prefix}{s['id']}" for s in each_spool(data)}
+    for ent in er.async_entries_for_config_entry(reg, coordinator.config_entry.entry_id):
+        if ent.unique_id.startswith(prefix) and ent.unique_id not in here:
+            reg.async_remove(ent.entity_id)
+    if not here:
+        devices = dr.async_get(coordinator.hass)
+        if dev := find_device(devices, coordinator.config_entry.entry_id, spools_device(coordinator)):
+            devices.async_remove_device(dev.id)
 
 
 class PixxelSpoolEntity(Switchable, CoordinatorEntity[PixxelSpoolCoordinator]):
@@ -99,34 +200,8 @@ class PrinterEntity(Switchable, CoordinatorEntity[PixxelSpoolCoordinator]):
             await coro
         except PixxelSpoolError as err:
             raise HomeAssistantError(str(err)) from err
-        await self.coordinator.async_request_refresh()
-
-
-class SpoolEntity(Switchable, CoordinatorEntity[PixxelSpoolCoordinator]):
-    """An entity of one spool of the stock (all on one device "Spools", below PixxelSpool)."""
-    _attr_has_entity_name = True
-    toggle = "spool_entities"
-
-    def __init__(self, coordinator: PixxelSpoolCoordinator, spool_id) -> None:
-        super().__init__(coordinator)
-        entry_id = coordinator.config_entry.entry_id
-        self.spool_id = spool_id
-        self._attr_unique_id = f"{entry_id}_spool_{spool_id}"
-        want_id(self, "spool", str(spool_id))
-        via = {"via_device_id": coordinator.hub_id} if VIA_ID else {"via_device": (DOMAIN, entry_id)}
-        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, f"{entry_id}_spools")}, translation_key="spools",
-                                            manufacturer="pixxelhoff", model="PixxelSpool", **via)
-
-    @property
-    def spool(self) -> dict | None:
-        return next((sp for sp in (self.coordinator.data or {}).get("spools") or [] if sp.get("id") == self.spool_id), None)
-
-    @property
-    def available(self) -> bool:
-        return super().available and self.spool is not None
-
-    def wanted(self, data: dict) -> bool:
-        return super().wanted(data) and any(sp.get("id") == self.spool_id for sp in data.get("spools") or [])
+        # at once: async_request_refresh waits up to 10 s after another refresh, a switch jumps back in the dashboard until then
+        await self.coordinator.async_refresh()
 
 
 def sync_platform(coordinator: PixxelSpoolCoordinator, add, make) -> callable:

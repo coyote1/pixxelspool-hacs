@@ -1,0 +1,108 @@
+blueprint:
+  name: "PixxelSpool: message when filament runs low"
+  description: >-
+    A message on your phone and watch when the filament in the AMS is not enough for the running print, when a spool is almost empty
+    or empty, or when a color falls below its minimum stock. You choose which of them. Make one automation for each phone.
+  domain: automation
+  author: pixxelhoff
+  source_url: https://github.com/pixxelhoff/pixxelspool-hacs/blob/main/blueprints/automation/pixxelspool/filament_message.yaml
+  homeassistant:
+    min_version: 2024.12.0
+  input:
+    phone:
+      name: Phone
+      description: A phone or tablet with the Home Assistant app.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    kinds:
+      name: Tell me when
+      default:
+        - not_enough_filament
+        - spool_low
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Not enough filament for the running print
+              value: not_enough_filament
+            - label: A spool is almost empty
+              value: spool_low
+            - label: A spool is empty
+              value: spool_empty
+            - label: A color is below its minimum stock
+              value: below_min
+    language:
+      name: Language of the message
+      default: en
+      selector:
+        select:
+          options:
+            - label: English
+              value: en
+            - label: Deutsch
+              value: de
+            - label: Español
+              value: es
+            - label: Français
+              value: fr
+            - label: Nederlands
+              value: nl
+    more:
+      name: More settings
+      icon: mdi:cog
+      collapsed: true
+      input:
+        events:
+          name: Events of PixxelSpool
+          description: Only to change when you renamed this entity.
+          default: event.pixxelspool_events
+          selector:
+            entity:
+              filter:
+                - integration: pixxelspool
+                  domain: event
+
+mode: queued
+max: 25
+
+triggers:
+  - trigger: state
+    entity_id: !input events
+
+variables:
+  kinds: !input kinds
+  language: !input language
+  event: "{{ trigger.to_state.attributes.get('event_type', '') if trigger.to_state else '' }}"
+
+conditions:
+  # a new event, not the last one shown again after a restart
+  - condition: template
+    value_template: >-
+      {{ trigger.from_state is not none and trigger.to_state is not none
+         and trigger.from_state.state != 'unavailable' and trigger.to_state.state not in ('unavailable', 'unknown')
+         and trigger.from_state.state != trigger.to_state.state }}
+  - condition: template
+    value_template: "{{ event in kinds }}"
+
+actions:
+  - variables:
+      title: >-
+        {{ {'not_enough_filament': {'en': 'Not enough filament', 'de': 'Filament reicht nicht', 'es': 'Filamento insuficiente', 'fr': 'Filament insuffisant', 'nl': 'Niet genoeg filament'},
+            'spool_low': {'en': 'Spool almost empty', 'de': 'Rolle fast leer', 'es': 'Bobina casi vacía', 'fr': 'Bobine presque vide', 'nl': 'Spoel bijna leeg'},
+            'spool_empty': {'en': 'Spool empty', 'de': 'Rolle leer', 'es': 'Bobina vacía', 'fr': 'Bobine vide', 'nl': 'Spoel leeg'},
+            'below_min': {'en': 'Below the minimum stock', 'de': 'Unter Mindestbestand', 'es': 'Por debajo del mínimo', 'fr': 'Sous le stock minimum', 'nl': 'Onder de minimumvoorraad'}}[event][language] }}
+      # not_enough_filament: the printer and what is missing ("PLA Red: 120 g / 80 g"); spool_empty: the spool; the others: the color
+      text: >-
+        {% if event == 'not_enough_filament' %}{{ trigger.to_state.attributes.get('printer') }}: {{ trigger.to_state.attributes.get('missing', []) | join(', ') }}
+        {% elif event == 'spool_empty' %}{{ trigger.to_state.attributes.get('spool') }}
+        {% else %}{{ trigger.to_state.attributes.get('color') }}{% endif %}
+  - domain: mobile_app
+    type: notify
+    device_id: !input phone
+    title: "{{ title }}"
+    message: "{{ text | trim }}"
+    data:
+      group: PixxelSpool
+      channel: PixxelSpool

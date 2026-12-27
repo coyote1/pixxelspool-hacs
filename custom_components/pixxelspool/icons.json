@@ -1,0 +1,18 @@
+{
+  "entity": {
+    "sensor": {
+      "state": { "default": "mdi:printer-3d" },
+      "progress": { "default": "mdi:progress-clock" },
+      "next_print": { "default": "mdi:calendar-clock" },
+      "current_spool": { "default": "mdi:printer-3d-nozzle" },
+      "queue": { "default": "mdi:tray-full" },
+      "spools": { "default": "mdi:record-circle-outline" },
+      "storage": { "default": "mdi:bookshelf" },
+      "free_slots": { "default": "mdi:view-grid-plus-outline" },
+      "shopping": { "default": "mdi:cart-outline" }
+    },
+    "binary_sensor": {
+      "ready": { "default": "mdi:printer-3d-off", "state": { "on": "mdi:printer-3d" } }
+    }
+  }
+}

@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "PixxelSpool",
-        "description": "Connects PixxelSpool to Home Assistant. PixxelSpool has to be running already: as the Home Assistant app, with Docker, on a Raspberry Pi, or on a Windows PC or Mac (there only while the computer is on).\n\nTo pair: in PixxelSpool, open Options › Devices and connections › Home Assistant › In Home Assistant and tap “Pair Home Assistant”. Enter PixxelSpool's address and the code it shows here.\n\nGood to know: starting prints (“Start next print”), the print queue and pause, resume, stop, home, bed and speed only come with advanced control on in PixxelSpool (Options › Advanced control). Everything else works without it. Which entities Home Assistant gets you choose in PixxelSpool: Options › Devices and connections › Home Assistant › In Home Assistant › Entities. What you switch off there disappears from Home Assistant.",
+        "description": "Connects PixxelSpool to Home Assistant. PixxelSpool has to be running already: as the Home Assistant app, with Docker, on a Raspberry Pi, or on a Windows PC or Mac (there only while the computer is on).\n\nTo pair: in PixxelSpool, open Options › Devices and connections › Home Assistant › In Home Assistant and tap “Pair Home Assistant”. Enter PixxelSpool's address and the code it shows here.\n\nGood to know: starting prints (“Start next print”), the print queue and pause, resume, stop, home, bed and speed only come with advanced control on in PixxelSpool (Options › Devices and connections › Advanced control). Everything else works without it. Which entities Home Assistant gets you choose in PixxelSpool: Options › Devices and connections › Home Assistant › In Home Assistant › Entities. What you switch off there disappears from Home Assistant.",
         "data": {
           "url": "Address",
           "code": "Pairing code"
@@ -22,17 +22,34 @@
         "data_description": {
           "code": "The 6 digits from PixxelSpool (Options › Devices and connections › Home Assistant › In Home Assistant › Pair). They are valid for 10 minutes."
         }
+      },
+      "reconfigure": {
+        "title": "PixxelSpool",
+        "description": "The new address of your PixxelSpool. The pairing and all entities stay as they are.",
+        "data": {
+          "url": "Address"
+        },
+        "data_description": {
+          "url": "{example_ha} if PixxelSpool runs as an app on this Home Assistant, otherwise e.g. {example_ip}"
+        }
       }
     },
     "error": {
       "cannot_connect": "PixxelSpool cannot be reached at this address. Is the PixxelSpool server running?",
       "invalid_code": "The code is wrong or no longer valid. Make a new one in PixxelSpool.",
       "too_old": "No PixxelSpool that can be paired answers at this address. Check the address or update PixxelSpool.",
-      "too_many_links": "PixxelSpool is paired with too many Home Assistant installations. Unpair an old one in PixxelSpool (Options › Devices and connections › Home Assistant › In Home Assistant) and try again."
+      "too_many_links": "PixxelSpool is paired with too many Home Assistant installations. Unpair an old one in PixxelSpool (Options › Devices and connections › Home Assistant › In Home Assistant) and try again.",
+      "not_this_one": "The PixxelSpool at this address does not know this pairing. To connect another PixxelSpool, add it anew."
     },
     "abort": {
       "already_configured": "This PixxelSpool is set up already.",
-      "reauth_successful": "Paired again."
+      "reauth_successful": "Paired again.",
+      "reconfigure_successful": "Address changed."
+    }
+  },
+  "device": {
+    "spools": {
+      "name": "PixxelSpool Spools"
     }
   },
   "entity": {
@@ -59,6 +76,12 @@
           },
           "layers": {
             "name": "Layers"
+          },
+          "messages": {
+            "name": "Messages"
+          },
+          "ams": {
+            "name": "AMS"
           }
         }
       },
@@ -91,6 +114,9 @@
           },
           "after": {
             "name": "After that"
+          },
+          "start_at": {
+            "name": "Starts at"
           }
         }
       },
@@ -111,10 +137,10 @@
             "name": "In the AMS"
           },
           "overflow": {
-            "name": "Overflow"
+            "name": "Reserve"
           },
           "without_tag": {
-            "name": "Without tag"
+            "name": "Without Bambu tag"
           }
         }
       },
@@ -169,13 +195,83 @@
         "name": "Filament cost today"
       },
       "current_spool": {
-        "name": "Current spool"
+        "name": "Current spool",
+        "state_attributes": {
+          "slot": {
+            "name": "AMS slot"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colors"
+          },
+          "color_name": {
+            "name": "Color name"
+          },
+          "line": {
+            "name": "Line"
+          },
+          "remaining_g": {
+            "name": "Remaining (g)"
+          },
+          "remaining_pct": {
+            "name": "Remaining (%)"
+          },
+          "storage_slot": {
+            "name": "Storage slot"
+          },
+          "spool_id": {
+            "name": "Spool number"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab number"
+          }
+        }
       },
       "ams_slot": {
         "name": "AMS {ams} slot {slot}",
         "state": {
           "empty": "Empty",
           "occupied": "Occupied"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "AMS slot"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colors"
+          },
+          "color_name": {
+            "name": "Color name"
+          },
+          "line": {
+            "name": "Line"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Remaining (g)"
+          },
+          "remaining_pct": {
+            "name": "Remaining (%)"
+          },
+          "storage_slot": {
+            "name": "Storage slot"
+          },
+          "spool_id": {
+            "name": "Spool number"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab number"
+          },
+          "active": {
+            "name": "In use"
+          }
         }
       },
       "ams_ht": {
@@ -183,12 +279,156 @@
         "state": {
           "empty": "Empty",
           "occupied": "Occupied"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "AMS slot"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colors"
+          },
+          "color_name": {
+            "name": "Color name"
+          },
+          "line": {
+            "name": "Line"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Remaining (g)"
+          },
+          "remaining_pct": {
+            "name": "Remaining (%)"
+          },
+          "storage_slot": {
+            "name": "Storage slot"
+          },
+          "spool_id": {
+            "name": "Spool number"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab number"
+          },
+          "active": {
+            "name": "In use"
+          }
         }
       },
       "external_spool": {
         "name": "External spool{n}",
         "state": {
-          "empty": "Empty"
+          "empty": "Empty",
+          "occupied": "Occupied"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Slot"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colors"
+          },
+          "color_name": {
+            "name": "Color name"
+          },
+          "line": {
+            "name": "Line"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "remaining_g": {
+            "name": "Remaining (g)"
+          },
+          "remaining_pct": {
+            "name": "Remaining (%)"
+          },
+          "storage_slot": {
+            "name": "Storage slot"
+          },
+          "spool_id": {
+            "name": "Spool number"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab number"
+          },
+          "active": {
+            "name": "In use"
+          }
+        }
+      },
+      "spool_left": {
+        "state_attributes": {
+          "color": {
+            "name": "Color"
+          },
+          "colors": {
+            "name": "Colors"
+          },
+          "color_name": {
+            "name": "Color name"
+          },
+          "line": {
+            "name": "Line"
+          },
+          "material": {
+            "name": "Material"
+          },
+          "brand": {
+            "name": "Brand"
+          },
+          "remaining_pct": {
+            "name": "Remaining (%)"
+          },
+          "storage_slot": {
+            "name": "Storage slot"
+          },
+          "cabinet": {
+            "name": "Storage"
+          },
+          "location": {
+            "name": "Location"
+          },
+          "printer": {
+            "name": "Printer"
+          },
+          "ams_slot": {
+            "name": "AMS slot"
+          },
+          "refill": {
+            "name": "Refill"
+          },
+          "spool_id": {
+            "name": "Spool number"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab number"
+          },
+          "full_g": {
+            "name": "Full weight (g)"
+          },
+          "status": {
+            "name": "Status"
+          },
+          "nfc_tag": {
+            "name": "NFC tag"
+          },
+          "measured_g": {
+            "name": "Last weighed (g)"
+          },
+          "measured_at": {
+            "name": "Last weighed at"
+          },
+          "opened_at": {
+            "name": "Opened on"
+          }
         }
       }
     },
@@ -226,7 +466,12 @@
         "name": "Ready for the next print"
       },
       "short": {
-        "name": "Not enough filament"
+        "name": "Not enough filament",
+        "state_attributes": {
+          "missing": {
+            "name": "Missing"
+          }
+        }
       }
     },
     "switch": {
@@ -251,6 +496,9 @@
         "state_attributes": {
           "event_type": {
             "state": {
+              "print_started": "Print started",
+              "print_paused": "Print paused",
+              "print_resumed": "Print resumed",
               "print_finished": "Print finished",
               "print_failed": "Print failed",
               "queue_ready": "Next print waits",
@@ -262,11 +510,16 @@
           }
         }
       }
-    }
-  },
-  "device": {
-    "spools": {
-      "name": "PixxelSpool Spools"
+    },
+    "camera": {
+      "camera": {
+        "name": "Camera"
+      }
+    },
+    "image": {
+      "print_picture": {
+        "name": "Picture of the print"
+      }
     }
   }
 }

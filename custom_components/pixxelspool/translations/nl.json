@@ -1,0 +1,525 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PixxelSpool",
+        "description": "Verbindt PixxelSpool met Home Assistant. PixxelSpool moet al draaien: als Home Assistant-app, met Docker, op een Raspberry Pi, of op een Windows-pc of Mac (daar alleen zolang de computer aanstaat).\n\nZo koppel je: open in PixxelSpool Opties › Apparaten en verbindingen › Home Assistant › In Home Assistant en tik op “Home Assistant koppelen”. Voer hier het adres van PixxelSpool en de getoonde code in.\n\nGoed om te weten: prints starten (“Volgende print starten”), de printwachtrij en pauzeren, hervatten, stoppen, assen naar home, bed en snelheid zijn er alleen als de geavanceerde bediening in PixxelSpool aanstaat (Opties › Apparaten en verbindingen › Geavanceerde bediening). Al het andere werkt ook zonder. Welke entiteiten Home Assistant krijgt, kies je in PixxelSpool: Opties › Apparaten en verbindingen › Home Assistant › In Home Assistant › Entiteiten. Wat je daar uitzet, verdwijnt uit Home Assistant.",
+        "data": {
+          "url": "Adres",
+          "code": "Koppelcode"
+        },
+        "data_description": {
+          "url": "Waar PixxelSpool draait, bijv. {example_ha} of {example_ip}",
+          "code": "De 6 cijfers uit PixxelSpool (Opties › Apparaten en verbindingen › Home Assistant › In Home Assistant › Koppelen). Ze zijn 10 minuten geldig."
+        }
+      },
+      "reauth_confirm": {
+        "title": "PixxelSpool",
+        "description": "Koppel PixxelSpool opnieuw: open in PixxelSpool Opties › Apparaten en verbindingen › Home Assistant › In Home Assistant, tik op “Home Assistant koppelen” en voer de code hier in.",
+        "data": {
+          "code": "Koppelcode"
+        },
+        "data_description": {
+          "code": "De 6 cijfers uit PixxelSpool (Opties › Apparaten en verbindingen › Home Assistant › In Home Assistant › Koppelen). Ze zijn 10 minuten geldig."
+        }
+      },
+      "reconfigure": {
+        "title": "PixxelSpool",
+        "description": "Het nieuwe adres van je PixxelSpool. De koppeling en alle entiteiten blijven zoals ze zijn.",
+        "data": {
+          "url": "Adres"
+        },
+        "data_description": {
+          "url": "{example_ha} als PixxelSpool als app op deze Home Assistant draait, anders bijv. {example_ip}"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "PixxelSpool is niet bereikbaar op dit adres. Draait de PixxelSpool-server?",
+      "invalid_code": "De code is verkeerd of niet meer geldig. Maak een nieuwe in PixxelSpool.",
+      "too_old": "Op dit adres antwoordt geen PixxelSpool die je kunt koppelen. Controleer het adres of werk PixxelSpool bij.",
+      "too_many_links": "PixxelSpool is met te veel Home Assistant-installaties gekoppeld. Ontkoppel een oude in PixxelSpool (Opties › Apparaten en verbindingen › Home Assistant › In Home Assistant) en probeer het opnieuw.",
+      "not_this_one": "De PixxelSpool op dit adres kent deze koppeling niet. Een andere PixxelSpool voeg je apart toe."
+    },
+    "abort": {
+      "already_configured": "Deze PixxelSpool is al ingesteld.",
+      "reauth_successful": "Opnieuw gekoppeld.",
+      "reconfigure_successful": "Adres gewijzigd."
+    }
+  },
+  "device": {
+    "spools": {
+      "name": "PixxelSpool-spoelen"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "state": {
+        "name": "Status",
+        "state": {
+          "idle": "Gereed",
+          "prepare": "Bereidt voor",
+          "running": "Print",
+          "pause": "Gepauzeerd",
+          "finish": "Klaar",
+          "failed": "Mislukt",
+          "slicing": "Slicet",
+          "offline": "Offline",
+          "unknown": "Onbekend"
+        },
+        "state_attributes": {
+          "job": {
+            "name": "Print"
+          },
+          "layer": {
+            "name": "Laag"
+          },
+          "layers": {
+            "name": "Lagen"
+          },
+          "messages": {
+            "name": "Meldingen"
+          },
+          "ams": {
+            "name": "AMS"
+          }
+        }
+      },
+      "progress": {
+        "name": "Voortgang"
+      },
+      "remaining": {
+        "name": "Resterende tijd"
+      },
+      "next_print": {
+        "name": "Volgende print",
+        "state_attributes": {
+          "plate": {
+            "name": "Plaat"
+          },
+          "grams": {
+            "name": "Gram"
+          },
+          "minutes": {
+            "name": "Minuten"
+          },
+          "ready": {
+            "name": "Klaar om te starten"
+          },
+          "colors": {
+            "name": "Kleuren"
+          },
+          "held": {
+            "name": "Kleuren toewijzen"
+          },
+          "after": {
+            "name": "Daarna"
+          },
+          "start_at": {
+            "name": "Start om"
+          }
+        }
+      },
+      "queue": {
+        "name": "Printwachtrij",
+        "unit_of_measurement": "prints",
+        "state_attributes": {
+          "prints": {
+            "name": "Prints"
+          }
+        }
+      },
+      "spools": {
+        "name": "Spoelen",
+        "unit_of_measurement": "spoelen",
+        "state_attributes": {
+          "in_ams": {
+            "name": "In de AMS"
+          },
+          "overflow": {
+            "name": "Reserve"
+          },
+          "without_tag": {
+            "name": "Zonder Bambu-tag"
+          }
+        }
+      },
+      "storage": {
+        "name": "Spoelen in de opslag",
+        "unit_of_measurement": "spoelen",
+        "state_attributes": {
+          "spools": {
+            "name": "Spoelen"
+          },
+          "shelves": {
+            "name": "Rekken"
+          }
+        }
+      },
+      "free_slots": {
+        "name": "Vrije opslagplekken",
+        "unit_of_measurement": "plekken",
+        "state_attributes": {
+          "slots": {
+            "name": "Plekken"
+          },
+          "used": {
+            "name": "Bezet"
+          }
+        }
+      },
+      "shopping": {
+        "name": "Bij te kopen",
+        "unit_of_measurement": "kleuren",
+        "state_attributes": {
+          "colors": {
+            "name": "Kleuren"
+          }
+        }
+      },
+      "used_today": {
+        "name": "Filament vandaag",
+        "state_attributes": {
+          "prints": {
+            "name": "Prints"
+          },
+          "days": {
+            "name": "Dagen"
+          },
+          "currency": {
+            "name": "Valuta"
+          }
+        }
+      },
+      "cost_today": {
+        "name": "Filamentkosten vandaag"
+      },
+      "current_spool": {
+        "name": "Huidige spoel",
+        "state_attributes": {
+          "slot": {
+            "name": "AMS-plek"
+          },
+          "color": {
+            "name": "Kleur"
+          },
+          "colors": {
+            "name": "Kleuren"
+          },
+          "color_name": {
+            "name": "Kleurnaam"
+          },
+          "line": {
+            "name": "Lijn"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Plek"
+          },
+          "spool_id": {
+            "name": "Spoelnummer"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab-nummer"
+          }
+        }
+      },
+      "ams_slot": {
+        "name": "AMS {ams} plek {slot}",
+        "state": {
+          "empty": "Leeg",
+          "occupied": "Bezet"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "AMS-plek"
+          },
+          "color": {
+            "name": "Kleur"
+          },
+          "colors": {
+            "name": "Kleuren"
+          },
+          "color_name": {
+            "name": "Kleurnaam"
+          },
+          "line": {
+            "name": "Lijn"
+          },
+          "material": {
+            "name": "Materiaal"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Plek"
+          },
+          "spool_id": {
+            "name": "Spoelnummer"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab-nummer"
+          },
+          "active": {
+            "name": "In gebruik"
+          }
+        }
+      },
+      "ams_ht": {
+        "name": "AMS HT {n}",
+        "state": {
+          "empty": "Leeg",
+          "occupied": "Bezet"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "AMS-plek"
+          },
+          "color": {
+            "name": "Kleur"
+          },
+          "colors": {
+            "name": "Kleuren"
+          },
+          "color_name": {
+            "name": "Kleurnaam"
+          },
+          "line": {
+            "name": "Lijn"
+          },
+          "material": {
+            "name": "Materiaal"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Plek"
+          },
+          "spool_id": {
+            "name": "Spoelnummer"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab-nummer"
+          },
+          "active": {
+            "name": "In gebruik"
+          }
+        }
+      },
+      "external_spool": {
+        "name": "Externe spoel{n}",
+        "state": {
+          "empty": "Leeg",
+          "occupied": "Bezet"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Plek"
+          },
+          "color": {
+            "name": "Kleur"
+          },
+          "colors": {
+            "name": "Kleuren"
+          },
+          "color_name": {
+            "name": "Kleurnaam"
+          },
+          "line": {
+            "name": "Lijn"
+          },
+          "material": {
+            "name": "Materiaal"
+          },
+          "remaining_g": {
+            "name": "Rest (g)"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Plek"
+          },
+          "spool_id": {
+            "name": "Spoelnummer"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab-nummer"
+          },
+          "active": {
+            "name": "In gebruik"
+          }
+        }
+      },
+      "spool_left": {
+        "state_attributes": {
+          "color": {
+            "name": "Kleur"
+          },
+          "colors": {
+            "name": "Kleuren"
+          },
+          "color_name": {
+            "name": "Kleurnaam"
+          },
+          "line": {
+            "name": "Lijn"
+          },
+          "material": {
+            "name": "Materiaal"
+          },
+          "brand": {
+            "name": "Merk"
+          },
+          "remaining_pct": {
+            "name": "Rest (%)"
+          },
+          "storage_slot": {
+            "name": "Plek"
+          },
+          "cabinet": {
+            "name": "Opslag"
+          },
+          "location": {
+            "name": "Locatie"
+          },
+          "printer": {
+            "name": "Printer"
+          },
+          "ams_slot": {
+            "name": "AMS-plek"
+          },
+          "refill": {
+            "name": "Navulling"
+          },
+          "spool_id": {
+            "name": "Spoelnummer"
+          },
+          "bambu_no": {
+            "name": "Bambu Lab-nummer"
+          },
+          "full_g": {
+            "name": "Vol gewicht (g)"
+          },
+          "status": {
+            "name": "Status"
+          },
+          "nfc_tag": {
+            "name": "NFC-tag"
+          },
+          "measured_g": {
+            "name": "Laatst gewogen (g)"
+          },
+          "measured_at": {
+            "name": "Laatst gewogen op"
+          },
+          "opened_at": {
+            "name": "Geopend op"
+          }
+        }
+      }
+    },
+    "button": {
+      "start_next": {
+        "name": "Volgende print starten"
+      },
+      "pause": {
+        "name": "Pauzeren"
+      },
+      "resume": {
+        "name": "Hervatten"
+      },
+      "stop": {
+        "name": "Stoppen"
+      },
+      "home": {
+        "name": "Assen naar home"
+      },
+      "bed_up": {
+        "name": "Bed 10 mm omhoog"
+      },
+      "bed_down": {
+        "name": "Bed 10 mm omlaag"
+      },
+      "head_up": {
+        "name": "Printkop 10 mm omhoog"
+      },
+      "head_down": {
+        "name": "Printkop 10 mm omlaag"
+      }
+    },
+    "binary_sensor": {
+      "ready": {
+        "name": "Klaar voor de volgende print"
+      },
+      "short": {
+        "name": "Niet genoeg filament",
+        "state_attributes": {
+          "missing": {
+            "name": "Ontbreekt"
+          }
+        }
+      }
+    },
+    "switch": {
+      "light": {
+        "name": "Lamp"
+      }
+    },
+    "select": {
+      "speed": {
+        "name": "Printsnelheid",
+        "state": {
+          "silent": "Stil",
+          "standard": "Standaard",
+          "sport": "Sport",
+          "ludicrous": "Turbo"
+        }
+      }
+    },
+    "event": {
+      "events": {
+        "name": "Gebeurtenissen",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "print_started": "Print gestart",
+              "print_paused": "Print gepauzeerd",
+              "print_resumed": "Print hervat",
+              "print_finished": "Print klaar",
+              "print_failed": "Print mislukt",
+              "queue_ready": "Volgende print wacht",
+              "not_enough_filament": "Niet genoeg filament",
+              "spool_low": "Spoel bijna leeg",
+              "below_min": "Onder de minimumvoorraad",
+              "spool_empty": "Spoel leeg"
+            }
+          }
+        }
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Camera"
+      }
+    },
+    "image": {
+      "print_picture": {
+        "name": "Afbeelding van de print"
+      }
+    }
+  }
+}
