@@ -149,6 +149,14 @@ class PixxelSpoolApi:
         """Everything the entities show, in one answer (PixxelSpool 1.3 and later)."""
         return await self._request("GET", "/api/ha/state")
 
+    async def is_app(self) -> bool:
+        """Whether this PixxelSpool is Home Assistant's app: it then has a page in the sidebar. Not known: no."""
+        try:
+            data = await self._request("GET", "/api/auth")
+        except PixxelSpoolError:
+            return False
+        return isinstance(data, dict) and data.get("host") == "haapp"
+
     async def picture(self, path: str, printer: str) -> bytes:
         """A picture (camera, print) of a printer."""
         parts = [part async for part in self.stream(path, printer, total=TIMEOUT)]

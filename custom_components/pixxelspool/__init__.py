@@ -14,7 +14,7 @@ from .api import PixxelSpoolApi, same_machine
 from .card import async_add_card
 from .const import CONF_KEY, CONF_PASSWORD, CONF_URL, DOMAIN
 from .coordinator import PixxelSpoolCoordinator
-from .entity import each_spool, find_device, hub_fields
+from .entity import each_spool, find_device, hub_fields, open_url
 
 PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SWITCH,
              Platform.SELECT, Platform.EVENT, Platform.CAMERA, Platform.IMAGE]
@@ -34,6 +34,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) 
                          other=same_machine(entry.data[CONF_URL]) if "hassio" in hass.config.components else "")
     coordinator = PixxelSpoolCoordinator(hass, entry, api)
     await coordinator.async_config_entry_first_refresh()
+    coordinator.app = "hassio" in hass.config.components and await api.is_app()
     # the PixxelSpool device first: the printers' devices point to it
     devices = dr.async_get(hass)
     hub = devices.async_get_or_create(config_entry_id=entry.entry_id, **hub_fields(coordinator))
@@ -41,7 +42,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: PixxelSpoolConfigEntry) 
     entry.runtime_data = coordinator
 
     def version() -> None:
-        """Keep the devices in step: PixxelSpool's version and the names and models of the printers."""
+        """Keep the devices in step: PixxelSpool's version and page, and the names and models of the printers."""
+        if (dev := devices.async_get(hub.id)) and dev.configuration_url != (url := open_url(coordinator)):      # its page came or went
+            devices.async_update_device(hub.id, configuration_url=url)
         ver = str((coordinator.data or {}).get("version") or "")
         if ver and (dev := devices.async_get(hub.id)) and dev.sw_version != ver:
             devices.async_update_device(hub.id, sw_version=ver)

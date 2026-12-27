@@ -24,6 +24,7 @@ class PixxelSpoolCoordinator(DataUpdateCoordinator[dict]):
         super().__init__(hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=SCAN_INTERVAL)
         self.api = api
         self.hub_id: str | None = None      # the PixxelSpool device in the device registry
+        self.app = False      # PixxelSpool runs as Home Assistant's app (api.is_app)
         self._event_listeners: list[Callable[[str, dict], None]] = []
         self._news: list[tuple[str, dict]] = []      # noticed in the state just fetched, told once all entities show it
         self.wanted: dict[str, str] = {}      # unique id → English entity id (entity.want_id)

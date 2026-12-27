@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1 – Links stay in Home Assistant
+
+- **Fixed:** with PixxelSpool as a Home Assistant app, the links on the cards and on the device page open it in Home Assistant instead of
+  the browser, so they also work away from home. For other installations, and users who may not open the app's page, nothing changes.
+
 ## 0.6.0 – The camera and a sensor for each spool
 
 - **The camera of each printer** as an entity, live. It appears when the camera is switched on in PixxelSpool, and PixxelSpool connects to it

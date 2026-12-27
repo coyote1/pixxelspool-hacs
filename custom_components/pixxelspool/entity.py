@@ -1,10 +1,12 @@
 """Shared parts of PixxelSpool's entities: one device for PixxelSpool, one for each printer."""
 from __future__ import annotations
 
+import re
+
 from yarl import URL
 
 from homeassistant.const import MAJOR_VERSION, MINOR_VERSION
-from homeassistant.core import callback
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -46,6 +48,21 @@ def link(url: str) -> str:
     return str(u.with_host("homeassistant.local")).rstrip("/") if u.host in ("127.0.0.1", "localhost", "::1") else url
 
 
+APP_PAGE = re.compile(r"[a-z0-9]+_pixxelspool")      # the app's name in Home Assistant: where it was installed from comes first
+
+
+def app_page(hass: HomeAssistant) -> str:
+    """The page of the PixxelSpool app in Home Assistant's sidebar ("" without one). It also opens away from home."""
+    pages = [p for p in hass.data.get("frontend_panels") or {} if APP_PAGE.fullmatch(p)]
+    return min(pages, key=lambda p: p.startswith("local_"), default="")      # one installed by hand for a test comes last
+
+
+def open_url(coordinator: PixxelSpoolCoordinator) -> str:
+    """What a link to PixxelSpool opens: its page in Home Assistant, otherwise its own address."""
+    page = app_page(coordinator.hass) if coordinator.app else ""
+    return f"homeassistant://{page}" if page else link(coordinator.config_entry.data["url"])
+
+
 def find_device(devices: dr.DeviceRegistry, entry_id: str, identifier: tuple[str, str]) -> dr.DeviceEntry | None:
     """The device with this identifier. Newer versions of Home Assistant look within one entry (async_get_device is gone
     in 2027.8), older ones only have the other call."""
@@ -59,7 +76,7 @@ def hub_fields(coordinator: PixxelSpoolCoordinator) -> dict:
     entry = coordinator.config_entry
     ver = (coordinator.data or {}).get("version")
     return {"identifiers": {(DOMAIN, entry.entry_id)}, "name": "PixxelSpool", "manufacturer": "pixxelhoff",
-            "model": "PixxelSpool", "configuration_url": link(entry.data["url"]), **({"sw_version": str(ver)} if ver else {})}
+            "model": "PixxelSpool", "configuration_url": open_url(coordinator), **({"sw_version": str(ver)} if ver else {})}
 
 
 def hub_device(coordinator: PixxelSpoolCoordinator) -> DeviceInfo:

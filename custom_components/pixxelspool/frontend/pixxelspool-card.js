@@ -216,9 +216,15 @@ function collect(h, c) {
     p.units = [...p.units.entries()].sort((a, b) => (a[0] === "") - (b[0] === "") || a[0].localeCompare(b[0], undefined, { numeric: true }))
       .map(([name, slots]) => ({ name, slots: slots.sort((a, b) => a.n - b.n) }));
   }
-  const anyDev = Object.values(h.devices || {}).find((d) => ours.some((e) => e.device_id === d.id) && /^https?:/.test(d.configuration_url || ""));
-  return { any: ours.length > 0, printers: list, names: [...printers.values()].map((p) => p.name), storage: hub("storage"), spools: hub("spools"), free: hub("free_slots"), shopping: hub("shopping"), queue: hub("queue"), used: hub("used_today"), cost: hub("cost_today"), url: anyDev?.configuration_url || "" };
+  const anyDev = Object.values(h.devices || {}).find((d) => ours.some((e) => e.device_id === d.id) && /^(https?|homeassistant):/.test(d.configuration_url || ""));
+  // PixxelSpool as Home Assistant's app: its page here, which also opens away from home. Home Assistant tells only those of it who may open it
+  const page = /^homeassistant:\/\/([^/]+)/.exec(anyDev?.configuration_url || "")?.[1], own = page ? hub("spools")?.attributes?.address : anyDev?.configuration_url;
+  const url = page && h.panels?.[page] ? "/" + page : /^https?:/.test(own || "") ? own : "";
+  return { any: ours.length > 0, printers: list, names: [...printers.values()].map((p) => p.name), storage: hub("storage"), spools: hub("spools"), free: hub("free_slots"), shopping: hub("shopping"), queue: hub("queue"), used: hub("used_today"), cost: hub("cost_today"), url };
 }
+
+/** A link to PixxelSpool: a page of Home Assistant opens in its place, another address in a new tab. */
+const href = (url) => `href="${esc(url)}"${url.startsWith("/") ? "" : ' target="_blank" rel="noopener"'}`;
 
 const CSS = `
 :host { display: block; --accent: #1f6feb; --press: #1f6feb; --good: #187533; --warn: #a86400; --bad: #bd2424; --ink: #1d1d1b; --quiet: #62615c; --bg: #f6f5f2; --line: rgba(0,0,0,.09);
@@ -407,7 +413,7 @@ class PixxelSpoolCard extends HTMLElement {
     const st = (x) => (x && !NONE.has(x.state) ? x.state : null), n = st(d.spools), free = st(d.free);
     const title = this._c.title ? esc(this._c.title) : this._kind.name ? esc(t(this._kind.name)) : `Pi<span class="xx"><i>x</i><i>x</i></span>elSpool`, tag = d.url ? "a" : "span";
     const head = this.constructor.kind === "mini" ? this._c.show_title === true || !!this._c.title : this._c.show_title !== false;
-    const parts = head ? [`<div class="head"><${tag} class="brand" ${d.url ? `href="${esc(d.url)}" target="_blank" rel="noopener"` : ""}><img src="${esc(LOGO)}" alt=""><b${this._kind.name || this._c.title ? "" : ' translate="no"'}>${title}</b></${tag}>${this._sum(t, n, free)}</div>`] : [];
+    const parts = head ? [`<div class="head"><${tag} class="brand" ${d.url ? href(d.url) : ""}><img src="${esc(LOGO)}" alt=""><b${this._kind.name || this._c.title ? "" : ' translate="no"'}>${title}</b></${tag}>${this._sum(t, n, free)}</div>`] : [];
     if (!d.any) parts.push(`<div class="box msg">${esc(t("missing"))}</div>`);
     else if (d.spools?.state === "unavailable" || (!d.spools && d.printers.length && d.printers.every((p) => p.state?.state === "unavailable"))) parts.push(`<div class="box msg">${esc(t("gone"))}</div>`);
     else {
@@ -537,7 +543,7 @@ class PixxelSpoolCard extends HTMLElement {
 
   /** What comes next on each printer. Starting takes two taps: it really prints. */
   _nexts(t) {
-    const d = this._d, link = (text, cls = "soft") => (d.url ? `<a class="go-btn ${cls}" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(text)}</a>` : `<div class="later">${esc(text)}</div>`);
+    const d = this._d, link = (text, cls = "soft") => (d.url ? `<a class="go-btn ${cls}" ${href(d.url)}>${esc(text)}</a>` : `<div class="later">${esc(text)}</div>`);
     if (!d.printers.some((p) => p.next_print)) return `<div class="box"><div class="msg">${esc(t("need_adv"))}</div>${link(t("in_app"))}</div>`;
     return d.printers.filter((p) => p.next_print).map((p) => {
       const x = p.next_print, a = x.attributes, s = p.state?.state || "unknown", busy = BUSY.has(s), off = s === "offline" || s === "unavailable", min = num(p.remaining?.state);
@@ -693,11 +699,11 @@ class PixxelSpoolCard extends HTMLElement {
   }
 
   _detail(x, t) {
-    const pct = num(x.remaining_pct), g = num(x.remaining_g), url = x.id && this._d.url ? this._d.url.replace(/[#?].*$/, "").replace(/\/?$/, "/") + "#spool=" + encodeURIComponent(x.id) : "";
+    const pct = num(x.remaining_pct), g = num(x.remaining_g), url = x.id && this._d.url ? this._d.url.replace(/[#?].*$/, "").replace(/\/?$/, this._d.url.startsWith("/") ? "" : "/") + "#spool=" + encodeURIComponent(x.id) : "";
     const what = x.name || [x.line || x.material, x.color_name].filter(Boolean).join(" "), amount = [pct != null ? `${Math.round(pct)} %` : "", kg(this._h, g)].filter(Boolean).join(" · ");
     const bits = [amount ? `<span class="${pct != null && pct <= LOW ? "low" : ""}">${esc(t("left", amount))}</span>` : x.id ? "" : esc(t("untagged")),
       ...[x.at, x.storage_slot, x.bambu_no, x.refill ? t("refill") : "", x.location === "ams" ? t("in_ams") : ""].filter(Boolean).map(esc)].filter(Boolean).join("&nbsp;· ");
-    return `<div class="det${this._fresh === "sel" ? " fresh" : ""}"><span class="sw" style="background:${paint(x).bg}"></span><span class="t"><b>${esc(what)}</b><span class="q">${bits}</span>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(t("open"))}</a>` : ""}</span>
+    return `<div class="det${this._fresh === "sel" ? " fresh" : ""}"><span class="sw" style="background:${paint(x).bg}"></span><span class="t"><b>${esc(what)}</b><span class="q">${bits}</span>${url ? `<a ${href(url)}>${esc(t("open"))}</a>` : ""}</span>
       <button type="button" class="cl" data-k="x" aria-label="${esc(t("close"))}">${icon("x")}</button></div>`;
   }
 

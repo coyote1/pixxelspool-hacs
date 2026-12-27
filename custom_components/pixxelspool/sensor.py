@@ -11,7 +11,7 @@ from homeassistant.util import dt as dt_util, slugify
 
 from . import PixxelSpoolConfigEntry
 from .const import ACTIVE
-from .entity import PixxelSpoolEntity, PrinterEntity, SpoolEntity, each_printer, each_spool, forget_spools, sync_platform, want_id
+from .entity import PixxelSpoolEntity, PrinterEntity, SpoolEntity, each_printer, each_spool, forget_spools, link, sync_platform, want_id
 
 STATES = ["idle", "prepare", "running", "pause", "finish", "failed", "slicing", "offline", "unknown"]
 # PixxelSpool keeps the currency as the symbol people know (Options): Home Assistant wants the ISO 4217 code
@@ -74,6 +74,7 @@ class QueueCount(HubSensor):
 
 class Spools(HubSensor):
     _attr_state_class = SensorStateClass.MEASUREMENT
+    _unrecorded_attributes = frozenset({"address"})
 
     def __init__(self, coordinator):
         super().__init__(coordinator, "spools")
@@ -85,7 +86,8 @@ class Spools(HubSensor):
     @property
     def extra_state_attributes(self):
         s = self.d.get("stock") or {}
-        return {"in_ams": s.get("in_ams"), "overflow": s.get("overflow"), "without_tag": s.get("unscanned")}
+        return {"in_ams": s.get("in_ams"), "overflow": s.get("overflow"), "without_tag": s.get("unscanned"),
+                "address": link(self.coordinator.config_entry.data["url"])}      # for the cards of those who cannot open the app's page
 
 
 class Storage(HubSensor):
