@@ -12,8 +12,6 @@ This integration connects [PixxelSpool](https://github.com/pixxelhoff/PixxelSpoo
 >
 > Then add this integration and point it to that server.
 
-> Early test version. Entities will still change.
-
 ## What you get
 
 Always, also without advanced control in PixxelSpool:
