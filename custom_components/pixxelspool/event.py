@@ -34,5 +34,12 @@ class PixxelSpoolEvent(PixxelSpoolEntity, EventEntity):
 
     @callback
     def _got(self, kind: str, data: dict) -> None:
+        before = self.state
         self._trigger_event(kind, data)
+        # its state is the time in milliseconds: older versions of Home Assistant give two events told at once the same one,
+        # and automations then miss the second
+        for _ in range(100_000):
+            if self.state != before:
+                break
+            self._trigger_event(kind, data)
         self.async_write_ha_state()
