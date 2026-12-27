@@ -26,7 +26,8 @@ const PER_PRINTER = ["printer", "mini", "next"];      // parts that show printer
 const tagOf = (kind) => (kind ? `pixxelspool-${kind}-card` : CARD);
 
 const TEXT = {
-  en: { camera: "Camera", show_camera: "Always show the camera", no_cam: "No picture from the camera.", mini: "Mini", d_mini: "One line per printer: progress, time and the colors in the AMS", next: "Next print", d_next: "What comes next in the print queue, and the button to start it", find: "Find a spool", d_find: "Type or tap a color and its slot lights up on the shelf", lows: "Nearly empty", d_low: "The spools that run out soon, with what is left", usage: "Usage", d_usage: "Filament, cost and electricity of the last 7 days",
+  en: { no_text: "Bambu Lab has no description for this code. Check the printer or the wiki.", short: "Not enough filament", short_of: "Not enough filament: {0}", drying: "Drying, {0} left", humid: "{0} % humidity, good up to {1} %",
+    camera: "Camera", show_camera: "Always show the camera", no_cam: "No picture from the camera.", mini: "Mini", d_mini: "One line per printer: progress, time and the colors in the AMS", next: "Next print", d_next: "What comes next in the print queue, and the button to start it", find: "Find a spool", d_find: "Type or tap a color and its slot lights up on the shelf", lows: "Nearly empty", d_low: "The spools that run out soon, with what is left", usage: "Usage", d_usage: "Filament, cost and electricity of the last 7 days",
     bubble: "Bubble style", show_title: "Show the title", below: "Nearly empty from", until: "until {0}", plate: "Plate {0}", start: "Plate is empty, start", sure: "Really start?", sending: "Starting …", after: "Then: {0}", more: "{0} more", queue_none: "Nothing in the print queue", timed: "Starts by itself: {0}", when_done: "Its turn when the print is finished", when_done_at: "Its turn when the print is finished: {0}", held: "Assign the colors in PixxelSpool", in_app: "Open PixxelSpool", need_adv: "Needs “Advanced control” in PixxelSpool (Options).",
     search: "Color, number or material", hits: ["{0} match", "{0} matches"], no_hits: "Nothing found.", none_low: "All good, nothing is running low.", today: "Today", filament: "Filament", cost: "Cost", power: "Electricity", prints: ["{0} print", "{0} prints"], week: "7 days: {0}", no_days: "The last 7 days need PixxelSpool 1.4.0-beta.1 or newer.",
     h_white: "White", h_gray: "Gray", h_black: "Black", h_brown: "Brown beige", h_red: "Red", h_orange: "Orange", h_yellow: "Yellow gold", h_green: "Green", h_cyan: "Turquoise cyan", h_blue: "Blue", h_purple: "Purple violet", h_pink: "Pink magenta",
@@ -41,7 +42,8 @@ const TEXT = {
     untagged: "Spool not assigned", refill: "Refill", tomorrow: "tomorrow", now: "printing",
     title: "Title", only: "Printer", all: "All printers", show_printer: "Show the print status", show_ams: "Show the AMS", show_storage: "Show the storage", show_shopping: "Show what to buy",
     style: "Look", pixxelspool: "PixxelSpool", theme: "Home Assistant theme" },
-  de: { camera: "Kamera", show_camera: "Kamera immer zeigen", no_cam: "Kein Bild von der Kamera.", mini: "Mini", d_mini: "Eine Zeile je Drucker: Fortschritt, Uhrzeit und die Farben im AMS", next: "Nächster Druck", d_next: "Was in der Warteschlange als Nächstes dran ist, mit Knopf zum Starten", find: "Rolle finden", d_find: "Farbe eintippen oder antippen, und das Fach leuchtet im Regal auf", lows: "Fast leer", d_low: "Die Rollen, die bald ausgehen, mit Restgewicht", usage: "Verbrauch", d_usage: "Filament, Kosten und Strom der letzten 7 Tage",
+  de: { no_text: "Bambu Lab hat zu diesem Code keine Beschreibung. Schau am Drucker oder im Wiki nach.", short: "Filament reicht nicht", short_of: "Filament reicht nicht: {0}", drying: "Trocknet, noch {0}", humid: "{0} % Feuchte, gut bis {1} %",
+    camera: "Kamera", show_camera: "Kamera immer zeigen", no_cam: "Kein Bild von der Kamera.", mini: "Mini", d_mini: "Eine Zeile je Drucker: Fortschritt, Uhrzeit und die Farben im AMS", next: "Nächster Druck", d_next: "Was in der Warteschlange als Nächstes dran ist, mit Knopf zum Starten", find: "Rolle finden", d_find: "Farbe eintippen oder antippen, und das Fach leuchtet im Regal auf", lows: "Fast leer", d_low: "Die Rollen, die bald ausgehen, mit Restgewicht", usage: "Verbrauch", d_usage: "Filament, Kosten und Strom der letzten 7 Tage",
     bubble: "Bubble-Stil", show_title: "Titel zeigen", below: "Fast leer ab", until: "bis {0}", plate: "Platte {0}", start: "Platte ist leer, starten", sure: "Wirklich starten?", sending: "Wird gestartet …", after: "Danach: {0}", more: "{0} weitere", queue_none: "Nichts in der Warteschlange", timed: "Startet von selbst: {0}", when_done: "Dran, wenn der Druck fertig ist", when_done_at: "Dran, wenn der Druck fertig ist: {0}", held: "Farben in PixxelSpool zuordnen", in_app: "PixxelSpool öffnen", need_adv: "Dafür muss in PixxelSpool „Erweiterte Steuerung“ an sein (Optionen).",
     search: "Farbe, Nummer oder Material", hits: ["{0} Treffer", "{0} Treffer"], no_hits: "Nichts gefunden.", none_low: "Alles im grünen Bereich.", today: "Heute", filament: "Filament", cost: "Kosten", power: "Strom", prints: ["{0} Druck", "{0} Drucke"], week: "7 Tage: {0}", no_days: "Die letzten 7 Tage gibt es ab PixxelSpool 1.4.0-beta.1.",
     h_white: "Weiß", h_gray: "Grau", h_black: "Schwarz", h_brown: "Braun Beige", h_red: "Rot", h_orange: "Orange", h_yellow: "Gelb Gold", h_green: "Grün", h_cyan: "Türkis Cyan", h_blue: "Blau", h_purple: "Lila Violett", h_pink: "Rosa Pink Magenta",
@@ -56,7 +58,8 @@ const TEXT = {
     untagged: "Rolle nicht zugeordnet", refill: "Refill", tomorrow: "morgen", now: "druckt",
     title: "Titel", only: "Drucker", all: "Alle Drucker", show_printer: "Druckstatus zeigen", show_ams: "AMS zeigen", show_storage: "Lager zeigen", show_shopping: "Einkauf zeigen",
     style: "Aussehen", pixxelspool: "PixxelSpool", theme: "Home-Assistant-Theme" },
-  es: { camera: "Cámara", show_camera: "Mostrar siempre la cámara", no_cam: "No llega imagen de la cámara.", mini: "Mini", d_mini: "Una línea por impresora: progreso, hora y los colores del AMS", next: "Siguiente impresión", d_next: "Lo siguiente en la cola de impresión, con el botón para iniciarlo", find: "Buscar una bobina", d_find: "Escribe o toca un color y su hueco se ilumina en el estante", lows: "Casi vacías", d_low: "Las bobinas que se acaban pronto, con lo que queda", usage: "Consumo", d_usage: "Filamento, coste y electricidad de los últimos 7 días",
+  es: { no_text: "Bambu Lab no tiene descripción para este código. Revisa la impresora o la wiki.", short: "No hay suficiente filamento", short_of: "No hay suficiente filamento: {0}", drying: "Secando, quedan {0}", humid: "{0} % de humedad, bien hasta {1} %",
+    camera: "Cámara", show_camera: "Mostrar siempre la cámara", no_cam: "No llega imagen de la cámara.", mini: "Mini", d_mini: "Una línea por impresora: progreso, hora y los colores del AMS", next: "Siguiente impresión", d_next: "Lo siguiente en la cola de impresión, con el botón para iniciarlo", find: "Buscar una bobina", d_find: "Escribe o toca un color y su hueco se ilumina en el estante", lows: "Casi vacías", d_low: "Las bobinas que se acaban pronto, con lo que queda", usage: "Consumo", d_usage: "Filamento, coste y electricidad de los últimos 7 días",
     bubble: "Estilo Bubble", show_title: "Mostrar el título", below: "Casi vacía desde", until: "hasta {0}", plate: "Placa {0}", start: "Placa vacía, iniciar", sure: "¿Iniciar de verdad?", sending: "Iniciando …", after: "Después: {0}", more: "{0} más", queue_none: "Nada en la cola de impresión", timed: "Empieza solo: {0}", when_done: "Le toca cuando termine la impresión", when_done_at: "Le toca cuando termine la impresión: {0}", held: "Asigna los colores en PixxelSpool", in_app: "Abrir PixxelSpool", need_adv: "Necesita el «Control avanzado» en PixxelSpool (Opciones).",
     search: "Color, número o material", hits: ["{0} resultado", "{0} resultados"], no_hits: "Nada encontrado.", none_low: "Todo bien, no se acaba ninguna.", today: "Hoy", filament: "Filamento", cost: "Coste", power: "Energía", prints: ["{0} impresión", "{0} impresiones"], week: "7 días: {0}", no_days: "Los últimos 7 días necesitan PixxelSpool 1.4.0-beta.1 o posterior.",
     h_white: "Blanco", h_gray: "Gris", h_black: "Negro", h_brown: "Marrón Beige", h_red: "Rojo", h_orange: "Naranja", h_yellow: "Amarillo Dorado", h_green: "Verde", h_cyan: "Turquesa Cian", h_blue: "Azul", h_purple: "Morado Violeta", h_pink: "Rosa Magenta",
@@ -71,7 +74,8 @@ const TEXT = {
     untagged: "Bobina sin asignar", refill: "Recarga", tomorrow: "mañana", now: "imprime",
     title: "Título", only: "Impresora", all: "Todas las impresoras", show_printer: "Mostrar el estado", show_ams: "Mostrar el AMS", show_storage: "Mostrar el almacén", show_shopping: "Mostrar las compras",
     style: "Aspecto", pixxelspool: "PixxelSpool", theme: "Tema de Home Assistant" },
-  fr: { camera: "Caméra", show_camera: "Toujours afficher la caméra", no_cam: "Pas d’image de la caméra.", mini: "Mini", d_mini: "Une ligne par imprimante : progression, heure et couleurs de l’AMS", next: "Impression suivante", d_next: "La suite de la file d’impression, avec le bouton pour la lancer", find: "Trouver une bobine", d_find: "Tape ou touche une couleur : son emplacement s’allume sur l’étagère", lows: "Presque vides", d_low: "Les bobines bientôt finies, avec ce qu’il reste", usage: "Consommation", d_usage: "Filament, coût et électricité des 7 derniers jours",
+  fr: { no_text: "Bambu Lab n’a pas de description pour ce code. Vérifie l’imprimante ou le wiki.", short: "Pas assez de filament", short_of: "Pas assez de filament : {0}", drying: "Séchage, encore {0}", humid: "{0} % d’humidité, bien jusqu’à {1} %",
+    camera: "Caméra", show_camera: "Toujours afficher la caméra", no_cam: "Pas d’image de la caméra.", mini: "Mini", d_mini: "Une ligne par imprimante : progression, heure et couleurs de l’AMS", next: "Impression suivante", d_next: "La suite de la file d’impression, avec le bouton pour la lancer", find: "Trouver une bobine", d_find: "Tape ou touche une couleur : son emplacement s’allume sur l’étagère", lows: "Presque vides", d_low: "Les bobines bientôt finies, avec ce qu’il reste", usage: "Consommation", d_usage: "Filament, coût et électricité des 7 derniers jours",
     bubble: "Style Bubble", show_title: "Afficher le titre", below: "Presque vide dès", until: "jusqu’à {0}", plate: "Plateau {0}", start: "Plateau vide, lancer", sure: "Vraiment lancer ?", sending: "Lancement …", after: "Ensuite : {0}", more: "{0} de plus", queue_none: "Rien dans la file d’impression", timed: "Démarre tout seul : {0}", when_done: "À son tour quand l’impression est finie", when_done_at: "À son tour quand l’impression est finie : {0}", held: "Attribue les couleurs dans PixxelSpool", in_app: "Ouvrir PixxelSpool", need_adv: "Nécessite le « Contrôle avancé » dans PixxelSpool (Options).",
     search: "Couleur, numéro ou matière", hits: ["{0} résultat", "{0} résultats"], no_hits: "Rien trouvé.", none_low: "Tout va bien, rien ne manque.", today: "Aujourd’hui", filament: "Filament", cost: "Coût", power: "Courant", prints: ["{0} impression", "{0} impressions"], week: "7 jours : {0}", no_days: "Les 7 derniers jours nécessitent PixxelSpool 1.4.0-beta.1 ou plus récent.",
     h_white: "Blanc", h_gray: "Gris", h_black: "Noir", h_brown: "Marron Beige", h_red: "Rouge", h_orange: "Orange", h_yellow: "Jaune Or", h_green: "Vert", h_cyan: "Turquoise Cyan", h_blue: "Bleu", h_purple: "Violet", h_pink: "Rose Magenta",
@@ -86,7 +90,8 @@ const TEXT = {
     untagged: "Bobine non attribuée", refill: "Recharge", tomorrow: "demain", now: "imprime",
     title: "Titre", only: "Imprimante", all: "Toutes les imprimantes", show_printer: "Afficher l’état", show_ams: "Afficher l’AMS", show_storage: "Afficher le stock", show_shopping: "Afficher les achats",
     style: "Apparence", pixxelspool: "PixxelSpool", theme: "Thème de Home Assistant" },
-  nl: { camera: "Camera", show_camera: "Camera altijd tonen", no_cam: "Geen beeld van de camera.", mini: "Mini", d_mini: "Eén regel per printer: voortgang, tijd en de kleuren in de AMS", next: "Volgende print", d_next: "Wat er als volgende in de wachtrij staat, met de knop om te starten", find: "Spoel vinden", d_find: "Typ of tik op een kleur en de plek licht op in het rek", lows: "Bijna leeg", d_low: "De spoelen die bijna op zijn, met wat er over is", usage: "Verbruik", d_usage: "Filament, kosten en stroom van de laatste 7 dagen",
+  nl: { no_text: "Bambu Lab heeft geen beschrijving voor deze code. Kijk op de printer of in de wiki.", short: "Niet genoeg filament", short_of: "Niet genoeg filament: {0}", drying: "Droogt, nog {0}", humid: "{0} % vochtigheid, goed tot {1} %",
+    camera: "Camera", show_camera: "Camera altijd tonen", no_cam: "Geen beeld van de camera.", mini: "Mini", d_mini: "Eén regel per printer: voortgang, tijd en de kleuren in de AMS", next: "Volgende print", d_next: "Wat er als volgende in de wachtrij staat, met de knop om te starten", find: "Spoel vinden", d_find: "Typ of tik op een kleur en de plek licht op in het rek", lows: "Bijna leeg", d_low: "De spoelen die bijna op zijn, met wat er over is", usage: "Verbruik", d_usage: "Filament, kosten en stroom van de laatste 7 dagen",
     bubble: "Bubble-stijl", show_title: "Titel tonen", below: "Bijna leeg vanaf", until: "tot {0}", plate: "Plaat {0}", start: "Plaat is leeg, starten", sure: "Echt starten?", sending: "Wordt gestart …", after: "Daarna: {0}", more: "nog {0}", queue_none: "Niets in de wachtrij", timed: "Start vanzelf: {0}", when_done: "Aan de beurt als de print klaar is", when_done_at: "Aan de beurt als de print klaar is: {0}", held: "Wijs de kleuren toe in PixxelSpool", in_app: "PixxelSpool openen", need_adv: "Hiervoor moet in PixxelSpool ‘Geavanceerde bediening’ aanstaan (Opties).",
     search: "Kleur, nummer of materiaal", hits: ["{0} resultaat", "{0} resultaten"], no_hits: "Niets gevonden.", none_low: "Alles in orde, er raakt niets op.", today: "Vandaag", filament: "Filament", cost: "Kosten", power: "Stroom", prints: ["{0} print", "{0} prints"], week: "7 dagen: {0}", no_days: "De laatste 7 dagen vereisen PixxelSpool 1.4.0-beta.1 of nieuwer.",
     h_white: "Wit", h_gray: "Grijs", h_black: "Zwart", h_brown: "Bruin Beige", h_red: "Rood", h_orange: "Oranje", h_yellow: "Geel Goud", h_green: "Groen", h_cyan: "Turquoise Cyaan", h_blue: "Blauw", h_purple: "Paars Violet", h_pink: "Roze Magenta",
@@ -146,6 +151,10 @@ const SVG = {
   list: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
   truck: '<path d="M2.5 6.5h11v10h-11zM13.5 10h4l3.5 3.5v3h-7.5z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  heat: '<path d="M7 20c-2-3 2-5 0-8s2-5 0-8M12 20c-2-3 2-5 0-8s2-5 0-8M17 20c-2-3 2-5 0-8s2-5 0-8"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+  alert: '<path d="M10.3 4.3a2 2 0 0 1 3.4 0l7.4 12.7a2 2 0 0 1-1.7 3H4.6a2 2 0 0 1-1.7-3z"/><path d="M12 9.5v4M12 16.6h.01"/>',
   done: '<path d="M6.5 12.6l3.8 3.7 7.3-8"/>',
   bad: '<path d="M12 6v7.6M12 17.9v.01"/>',
   pause: '<path d="M9.2 7.5v9M14.8 7.5v9"/>',
@@ -188,7 +197,7 @@ function collect(h, c) {
   const st = (e) => (e ? h.states[e.entity_id] : null), hub = (key) => st(ours.find((e) => e.translation_key === key));
   const printers = new Map();
   for (const e of ours) {
-    if (!["state", "progress", "remaining", "ams_slot", "ams_ht", "external_spool", "next_print", "start_next", "camera", "print_picture"].includes(e.translation_key) || !e.device_id) continue;
+    if (!["state", "progress", "remaining", "ams_slot", "ams_ht", "external_spool", "next_print", "start_next", "camera", "print_picture", "short"].includes(e.translation_key) || !e.device_id) continue;
     const d = h.devices?.[e.device_id], p = printers.get(e.device_id) || { id: e.device_id, name: d?.name_by_user || d?.name || "", units: new Map() };
     printers.set(e.device_id, p);
     if (["ams_slot", "ams_ht", "external_spool"].includes(e.translation_key)) {
@@ -249,6 +258,12 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 .ring.warn { --rc: var(--warn); } .ring.bad { --rc: var(--bad); } .ring.off { opacity: .6; } .ring .arc { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 3.4; stroke-linecap: round; overflow: visible; }
 .arc circle { stroke: color-mix(in srgb, var(--ink) 12%, transparent); } .ring.done .arc circle { stroke: color-mix(in srgb, var(--good) 22%, transparent); } .arc .v { stroke: var(--rc) !important; stroke-dasharray: 100 100; transition: stroke-dashoffset 1.1s cubic-bezier(.3,0,.2,1), opacity .4s, stroke .4s; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--rc) 45%, transparent)); }
 .ring .ic { width: 21px; height: 21px; color: var(--ink); opacity: .82; } .ring .mk { width: 22px; height: 22px; fill: none; stroke: var(--rc); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ci { position: relative; } .bd { position: absolute; top: -1px; right: -1px; width: 12px; height: 12px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 2px var(--bg); } .bd.bad { background: var(--bad); }
+/* what the printer says, as in PixxelSpool */
+.note { display: flex; gap: 9px; align-items: flex-start; margin-top: 12px; padding: 9px 12px; border-radius: 15px; font-size: 13px; line-height: 1.35; --mc: var(--quiet); background: color-mix(in srgb, var(--mc) 14%, transparent); } .note + .note { margin-top: 6px; } .note.warn { --mc: var(--warn); } .note.bad { --mc: var(--bad); }
+.note .ic { width: 18px; height: 18px; color: var(--mc); stroke-width: 1.9; } .note span { min-width: 0; display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.air { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; } .air .ic { width: 14px; height: 14px; stroke-width: 2; } .air.ok { color: var(--good); } .air.warn { color: var(--warn); } .air.bad { color: var(--bad); }
+.dry { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: #ff9f0a; white-space: nowrap; } .dry + .air { margin-left: 0; } .dry .ic { width: 15px; height: 15px; stroke-width: 2.2; overflow: visible; } .dry path { animation: heat 1.8s ease-in-out infinite; } @keyframes heat { 50% { opacity: .45; } } :host(:not([data-dark])) .dry { color: #b86a00; }
 /* the running print: name, bar, when it ends */
 .jb { margin-top: 13px; } .jh { display: flex; align-items: center; gap: 10px; min-width: 0; } .jh .n { flex: 1; min-width: 0; } .jh b { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .jh .q { display: block; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .ln { height: 7px; border-radius: 4px; margin: 9px 0 7px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; } .jb > .ln:last-child { margin-bottom: 0; } .ln i { display: block; height: 100%; min-width: 7px; border-radius: 4px; background: var(--good); transition: width 1.1s cubic-bezier(.3,0,.2,1); } .ln.warn i { background: var(--warn); }
@@ -268,8 +283,8 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 .state.go { color: var(--good); } .state.warn { color: var(--warn); } .state.bad { color: var(--bad); }
 .dt { background: var(--track); border-radius: 13px; padding: 8px 11px 9px; min-width: 0; }
 .dt span { display: block; font-size: 12px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dt b { font-size: 20px; line-height: 1.25; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-.units { display: flex; flex-wrap: wrap; gap: 14px 20px; } * + .units { margin-top: 15px; } .unit { flex: 1 1 230px; min-width: 0; } .unit.solo { flex: 1 1 150px; }
-.lab { font-size: 12px; font-weight: 600; color: var(--quiet); margin: 0 2px 6px; display: flex; justify-content: space-between; gap: 8px; }
+.units { display: flex; flex-wrap: wrap; gap: 14px 20px; } * + .units { margin-top: 15px; } .unit { flex: 1 1 230px; min-width: 0; } .unit.solo { flex: 1 1 150px; } .unit.solo:has(.dry) { flex-basis: 210px; }
+.lab { font-size: 12px; font-weight: 600; color: var(--quiet); margin: 0 2px 6px; display: flex; justify-content: space-between; gap: 8px; max-width: 439px; } .lab > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* the slots: bars in the color of the spool, filled as far as what is left */
 .slots { display: flex; gap: 9px; } .slot { flex: 1 1 0; min-width: 0; max-width: 104px; display: flex; flex-direction: column; align-items: center; gap: 7px; border-radius: 17px; transition: transform .25s cubic-bezier(.3,1.5,.5,1); } button.slot:active { transform: scale(.94); }
 .bar { position: relative; display: block; width: 100%; height: 88px; } .cv { position: absolute; inset: 0; border-radius: 17px; overflow: hidden; background: color-mix(in srgb, var(--ink) 7%, transparent); }
@@ -315,7 +330,7 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 .pill .ring { width: 40px; height: 40px; font-size: 12.5px; } .pill .fill { position: absolute; z-index: -1; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 24%, transparent); transition: width .6s; }
 .ci { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--knob); color: var(--quiet); } .go .ci { color: var(--accent); } .pl.done .ci { color: var(--good); } .pl.bad .ci { color: var(--bad); } .pl:is(.done, .bad) .ci .ic { stroke-width: 2.4; } .pl.warn .fill { background: color-mix(in srgb, var(--warn) 30%, transparent); } .ci .ic { width: 21px; height: 21px; }
 .pill .n { flex: 1; min-width: 0; } .pill b, .pill .q { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pill b { font-size: 14px; line-height: 1.25; } .pill .q { font-size: 12.5px; font-variant-numeric: tabular-nums; }
-.pl .more { padding: 4px 12px 12px; } .pl .more .jb { margin-top: 6px; } .pl .more .units { margin-top: 13px; }
+.pl .more { padding: 4px 12px 12px; } .pl .more .jb { margin-top: 6px; } .pl .more .note:first-child { margin-top: 4px; } .pl .more .note + .jb { margin-top: 12px; } .pl .more .units { margin-top: 13px; }
 .balls { display: flex; flex: none; gap: 4px; } .balls i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); }
 /* the colors of the slots, a row for each AMS; the one being printed from is long */
 .pdots { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; flex: none; } .pdots > span { display: flex; gap: 3px; } .pdots i { width: 8px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 15%, transparent); transition: width .4s cubic-bezier(.3,1.2,.4,1); } .pdots i.c { box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--ink) 34%, transparent); } .pdots i.now { width: 16px; }
@@ -380,7 +395,7 @@ class PixxelSpoolCard extends HTMLElement {
     const d = this._d = collect(this._h, this._c), dark = !!this._h.themes?.darkMode;
     this.toggleAttribute("data-dark", dark); this.dataset.style = LOOKS.includes(this._c.style) ? this._c.style : "pixxelspool";
     // Home Assistant gives a new object for every state that changed: only what this card shows makes it draw again
-    const seen = [d.storage, d.spools, d.free, d.shopping, d.queue, d.used, d.cost, ...d.printers.flatMap((p) => [p.next_print, p.start_next, p.state, p.progress, p.remaining, p.camera, p.print_picture, ...p.units.flatMap((u) => u.slots.map((s) => s.s))])];
+    const seen = [d.storage, d.spools, d.free, d.shopping, d.queue, d.used, d.cost, ...d.printers.flatMap((p) => [p.next_print, p.start_next, p.state, p.progress, p.remaining, p.camera, p.print_picture, p.short, ...p.units.flatMap((u) => u.slots.map((s) => s.s))])];
     const sig = lang(this._h) + d.printers.length + d.url;
     if (this._sig === sig && this._seen?.length === seen.length && seen.every((x, i) => x === this._seen[i])) return;
     this._sig = sig; this._seen = seen; this._draw();
@@ -441,17 +456,33 @@ class PixxelSpoolCard extends HTMLElement {
   }
 
   /** The ring of a printer: how far it is, else its picture. */
-  _ring(p) {
+  _ring(p, t) {
     const s = p.state?.state, pct = num(p.progress?.state), runs = BUSY.has(s) && pct != null, end = s === "finish" || s === "failed", n = end ? 100 : runs ? Math.max(0, Math.min(99, Math.floor(pct))) : 0;
     const cls = s === "finish" ? " done" : s === "failed" ? " bad" : s === "pause" ? " warn" : !s || s === "offline" || s === "unavailable" ? " off" : "";
     return `<span class="ring${cls}"><svg class="arc" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="v" cx="20" cy="20" r="18" pathLength="100" style="stroke-dashoffset:${100 - n};opacity:${n ? 1 : 0}"/></svg>${
-      s === "finish" ? icon("done", "mk") : s === "failed" ? icon("bad", "mk") : s === "pause" ? icon("pause", "mk") : runs ? `<span class="nr" role="img" aria-label="${n} %">${n}</span>` : icon("printer")}</span>`;
+      s === "finish" ? icon("done", "mk") : s === "failed" ? icon("bad", "mk") : s === "pause" ? icon("pause", "mk") : runs ? `<span class="nr" role="img" aria-label="${n} %">${n}</span>` : icon("printer")}${s === "failed" ? "" : this._badge(p, t)}</span>`;
+  }
+
+  /** What the printer says (why it paused), and when the filament does not last. */
+  _says(p) { return p.state?.state === "unavailable" || !Array.isArray(p.state?.attributes?.messages) ? [] : p.state.attributes.messages; }
+  _level(p) { const ls = this._says(p).map((m) => m.level); return ls.includes("bad") ? "bad" : ls.includes("warn") || p.short?.state === "on" ? "warn" : ""; }
+  _badge(p, t) { const l = this._level(p); return l ? `<i class="bd ${l}" role="img" aria-label="${esc(this._says(p).find((m) => m.level === l)?.text || t(p.short?.state === "on" ? "short" : "no_text"))}"></i>` : ""; }
+  _notes(p, t) {
+    const row = (level, text) => `<div class="note ${esc(level)}">${icon(level === "info" ? "info" : "alert")}<span>${esc(text)}</span></div>`, of = [...new Set((p.short?.attributes?.missing || []).map((x) => x.spool).filter(Boolean))].join(", ");
+    return this._says(p).slice(0, 2).map((m) => row(m.level, m.text || t("no_text"))).join("") + (p.short?.state === "on" ? row("warn", of ? t("short_of", of) : t("short")) : "");
+  }
+
+  /** Beside the name of an AMS: its humidity, and how long it still dries. */
+  _air(p, name, t) {
+    const u = (p.state?.attributes?.ams || []).find((x) => x.name === name), hum = num(u?.humidity), max = num(u?.max) ?? 50, dry = num(u?.drying?.min); if (!u) return "";
+    return (dry ? `<span class="dry" title="${esc(t("drying", span(dry)))}" role="img" aria-label="${esc(t("drying", span(dry)))}">${icon("heat")}${esc(span(dry))}</span>` : "")
+      + (hum != null ? `<span class="air ${hum <= max ? "ok" : hum <= max + 10 ? "warn" : "bad"}" title="${esc(t("humid", hum, max))}" role="img" aria-label="${esc(t("humid", hum, max))}">${icon("drop")}${hum}\u00a0%</span>` : "");
   }
 
   /** Ring, name and state: the head of a printer on every card. */
   _head(p, t, more = "") {
     const s = p.state?.state || "unknown", cls = s === "running" || s === "finish" ? " go" : s === "pause" ? " warn" : s === "failed" ? " bad" : "";
-    return `<div class="prow">${this._ring(p)}<span class="n"><b>${esc(p.name)}</b><span class="state${cls}">${esc(t(s === "unavailable" ? "offline" : s))}</span></span>${more}</div>`;
+    return `<div class="prow">${this._ring(p, t)}<span class="n"><b>${esc(p.name)}</b><span class="state${cls}">${esc(t(s === "unavailable" ? "offline" : s))}</span></span>${more}</div>`;
   }
 
   /** The running print: picture, name, layer, the bar and when it ends (a paused one has no end yet). */
@@ -497,11 +528,11 @@ class PixxelSpoolCard extends HTMLElement {
   /** One line per printer: a tap shows the print and the AMS. Also the printers in the Bubble style, there the line itself fills up. */
   _pill(p, t) {
     const s = p.state?.state || "unknown", off = s === "offline" || s === "unavailable", busy = BUSY.has(s), pct = num(p.progress?.state), min = num(p.remaining?.state), k = "p:" + p.id, bubble = this._c.style === "bubble";
-    const ams = this._shows("ams") || this._shows("mini"), units = off || !ams ? [] : p.units.filter((u) => u.slots.some((x) => x.s.state !== "unavailable")), cam = this._camOf(p), can = units.length || busy || cam, open = this._open === k && can, el = can ? "button" : "div";
+    const ams = this._shows("ams") || this._shows("mini"), units = off || !ams ? [] : p.units.filter((u) => u.slots.some((x) => x.s.state !== "unavailable")), cam = this._camOf(p), can = units.length || busy || cam || this._level(p) || this._says(p).length, open = this._open === k && can, el = can ? "button" : "div";
     const line = [t(off ? "offline" : s), (bubble || s === "pause") && busy && pct != null ? `${Math.round(pct)} %` : "", busy && min && s !== "pause" ? t("until", this._clock(min, t)) : ""].filter(Boolean).join(" · ");
     return `<div class="pl${busy ? " go" : ""}${s === "pause" ? " warn" : s === "failed" ? " bad" : s === "finish" ? " done" : ""}"><${el} class="pill" ${can ? `type="button" data-k="${esc(k)}" aria-expanded="${!!open}"` : ""}>${
-      bubble ? `<span class="fill" style="width:${busy ? Math.max(0, Math.min(100, pct || 0)) : 0}%"></span><span class="ci">${this._pic(p) || (s === "finish" ? icon("done") : s === "failed" ? icon("bad") : icon("printer"))}</span>` : this._ring(p)}<span class="n"><b>${esc(p.name)}</b><span class="q">${esc(line)}</span></span>${this._dots(units, busy)}</${el}>${
-      open ? `<div class="more${this._fresh === "open" ? " fresh" : ""}">${this._job(p, t)}${this._camera(p, t)}${this._units(units, t, busy)}${cam ? `<div class="cl">${this._camBtn(p, t, true)}</div>` : ""}</div>` : ""}</div>`;
+      bubble ? `<span class="fill" style="width:${busy ? Math.max(0, Math.min(100, pct || 0)) : 0}%"></span><span class="ci">${this._pic(p) || (s === "finish" ? icon("done") : s === "failed" ? icon("bad") : icon("printer"))}${s === "failed" ? "" : this._badge(p, t)}</span>` : this._ring(p, t)}<span class="n"><b>${esc(p.name)}</b><span class="q">${esc(line)}</span></span>${this._dots(units, busy)}</${el}>${
+      open ? `<div class="more${this._fresh === "open" ? " fresh" : ""}">${this._notes(p, t)}${this._job(p, t)}${this._camera(p, t)}${this._units(p, units, t, busy)}${cam ? `<div class="cl">${this._camBtn(p, t, true)}</div>` : ""}</div>` : ""}</div>`;
   }
 
   /** What comes next on each printer. Starting takes two taps: it really prints. */
@@ -599,14 +630,14 @@ class PixxelSpoolCard extends HTMLElement {
     const units = showA ? p.units.filter((u) => u.slots.some((x) => x.s.state !== "unavailable")) : [];
     if (!showP && !units.length) return "";
     if (showP && this._c.style === "bubble") return this._pill(p, t);
-    const h = showP ? this._head(p, t, this._camBtn(p, t)) + this._camera(p, t) + this._job(p, t) : this._d.printers.length > 1 ? `<div class="prow"><span class="n"><b>${esc(p.name)}</b></span></div>` : "";
-    return `<div class="box">${h}${this._units(units, t, busy)}</div>`;
+    const h = showP ? this._head(p, t, this._camBtn(p, t)) + this._notes(p, t) + this._camera(p, t) + this._job(p, t) : this._d.printers.length > 1 ? `<div class="prow"><span class="n"><b>${esc(p.name)}</b></span></div>` : "";
+    return `<div class="box">${h}${this._units(p, units, t, busy)}</div>`;
   }
 
-  _units(units, t, busy) {
+  _units(p, units, t, busy) {
     return units.length ? `<div class="units">${units.map((u) => {
       const solo = u.slots.length === 1, sel = u.slots.find((x) => this._sel === "s:" + x.id && !NONE.has(x.s.state)), a = sel?.s.attributes;
-      return `<div class="unit${solo ? " solo" : ""}"><div class="lab">${esc(u.name || u.slots[0].name || "")}</div><div class="slots">${u.slots.map((x) => this._slot(x, t, busy, solo)).join("")}</div>${
+      return `<div class="unit${solo ? " solo" : ""}"><div class="lab"><span>${esc(u.name || u.slots[0].name || "")}</span>${this._air(p, u.name, t)}</div><div class="slots">${u.slots.map((x) => this._slot(x, t, busy, solo)).join("")}</div>${
         sel ? this._detail({ ...a, name: a.spool_id ? sel.s.state : "", id: a.spool_id, at: solo ? "" : t("slot", sel.n) }, t) : ""}</div>`;
     }).join("")}</div>` : "";
   }

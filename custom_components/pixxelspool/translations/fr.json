@@ -76,6 +76,12 @@
           },
           "layers": {
             "name": "Couches"
+          },
+          "messages": {
+            "name": "Messages"
+          },
+          "ams": {
+            "name": "AMS"
           }
         }
       },

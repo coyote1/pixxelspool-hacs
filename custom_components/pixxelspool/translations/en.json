@@ -76,6 +76,12 @@
           },
           "layers": {
             "name": "Layers"
+          },
+          "messages": {
+            "name": "Messages"
+          },
+          "ams": {
+            "name": "AMS"
           }
         }
       },

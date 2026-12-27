@@ -218,6 +218,7 @@ class SpoolLeft(SpoolEntity, SensorEntity):
 # ------------------------------------------------------------ printers
 class PrinterState(PrinterEntity, SensorEntity):
     _attr_device_class = SensorDeviceClass.ENUM
+    _unrecorded_attributes = frozenset({"ams"})      # the humidity changes often, the history is about the print
     _attr_options = STATES
 
     def __init__(self, coordinator, pid):
@@ -234,7 +235,9 @@ class PrinterState(PrinterEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         p = self.printer or {}
-        return {"job": p.get("job"), "layer": p.get("layer"), "layers": p.get("layers")}
+        return {"job": p.get("job"), "layer": p.get("layer"), "layers": p.get("layers"),
+                # from PixxelSpool 1.5 on: why it paused, and of every AMS the humidity (max: good up to here) and the drying that runs
+                "messages": p.get("messages") or [], "ams": p.get("units") or []}
 
 
 class PrinterProgress(PrinterEntity, SensorEntity):

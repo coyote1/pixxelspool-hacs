@@ -76,6 +76,12 @@
           },
           "layers": {
             "name": "Lagen"
+          },
+          "messages": {
+            "name": "Meldingen"
+          },
+          "ams": {
+            "name": "AMS"
           }
         }
       },

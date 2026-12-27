@@ -76,6 +76,12 @@
           },
           "layers": {
             "name": "Schichten"
+          },
+          "messages": {
+            "name": "Meldungen"
+          },
+          "ams": {
+            "name": "AMS"
           }
         }
       },

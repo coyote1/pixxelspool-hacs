@@ -76,6 +76,12 @@
           },
           "layers": {
             "name": "Capas"
+          },
+          "messages": {
+            "name": "Mensajes"
+          },
+          "ams": {
+            "name": "AMS"
           }
         }
       },

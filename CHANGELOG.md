@@ -28,6 +28,8 @@
 - **Fixed:** a printer renamed in PixxelSpool gets its new name in Home Assistant right away.
 - **Setup and entities also in Spanish, French and Dutch**, following your Home Assistant. The entity ids stay as they are,
   and the attributes of the AMS slots, the current spool and the next print have readable names.
+- **The cards say more** (needs PixxelSpool 1.5): why the printer paused or stopped, the humidity of each AMS and how long it still dries,
+  and when the filament does not last for the running print. On the small card, a dot at the ring tells that there is something to read.
 - **Fixed:** the cards no longer give a time when a paused print will be ready.
 - **Calmer cards:** an update only moves what has changed. Larger touch targets, better on narrow cards, and the keyboard focus is always
   visible.
