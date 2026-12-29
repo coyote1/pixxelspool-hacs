@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.4 (fork coyote1)
+
+- **Filaments card:** can also be sorted by the number of the spool. Then every spool has its own row, with its number in front.
+
 ## 0.6.3 (fork coyote1)
 
 - **New card *PixxelSpool: Filaments*:** every filament as a list, sorted by brand, material or color (by hue, so *Schwarz* and *Black*
