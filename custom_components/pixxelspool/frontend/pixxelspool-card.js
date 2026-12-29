@@ -22,13 +22,13 @@ const KINDS = {
   low: { parts: ["low"], name: "lows", text: "d_low" },
   usage: { parts: ["usage"], name: "usage", text: "d_usage" },
 };
-const SORTS = ["brand", "material", "color"];      // how the filament list can be sorted
+const SORTS = ["brand", "material", "color", "number"];      // how the filament list can be sorted
 const LOOKS = ["pixxelspool", "bubble", "theme"];
 const PER_PRINTER = ["printer", "mini", "next"];      // parts that show printers
 const tagOf = (kind) => (kind ? `pixxelspool-${kind}-card` : CARD);
 
 const TEXT = {
-  en: { list: "Filaments", d_list: "Every filament you have as a list, by brand, material or color", sort: "Sorted by", s_brand: "Brand", s_material: "Material", s_color: "Color",
+  en: { list: "Filaments", d_list: "Every filament you have as a list, by brand, material, color or number", sort: "Sorted by", s_brand: "Brand", s_material: "Material", s_color: "Color", s_number: "Number",
     no_text: "Bambu Lab has no description for this code. Check the printer or the wiki.", short: "Not enough filament", short_of: "Not enough filament: {0}", drying: "Drying, {0} left", humid: "{0} % humidity, good up to {1} %",
     camera: "Camera", show_camera: "Always show the camera", no_cam: "No picture from the camera.", mini: "Mini", d_mini: "One line per printer: progress, time and the colors in the AMS", next: "Next print", d_next: "What comes next in the print queue, and the button to start it", find: "Find a spool", d_find: "Type or tap a color and its slot lights up on the shelf", lows: "Nearly empty", d_low: "The spools that run out soon, with what is left", usage: "Usage", d_usage: "Filament, cost and electricity of the last 7 days",
     bubble: "Bubble style", show_title: "Show the title", below: "Nearly empty from", until: "until {0}", plate: "Plate {0}", start: "Plate is empty, start", sure: "Really start?", sending: "Starting …", after: "Then: {0}", more: "{0} more", queue_none: "Nothing in the print queue", timed: "Starts by itself: {0}", when_done: "Its turn when the print is finished", when_done_at: "Its turn when the print is finished: {0}", held: "Assign the colors in PixxelSpool", in_app: "Open PixxelSpool", need_adv: "Needs “Advanced control” in PixxelSpool (Options).",
@@ -45,7 +45,7 @@ const TEXT = {
     untagged: "Spool not assigned", refill: "Refill", tomorrow: "tomorrow", now: "printing",
     title: "Title", only: "Printer", all: "All printers", show_printer: "Show the print status", show_ams: "Show the AMS", show_storage: "Show the storage", show_shopping: "Show what to buy",
     style: "Look", pixxelspool: "PixxelSpool", theme: "Home Assistant theme" },
-  de: { list: "Filamente", d_list: "Alle Filamente als Liste, nach Hersteller, Material oder Farbe", sort: "Sortiert nach", s_brand: "Hersteller", s_material: "Material", s_color: "Farbe",
+  de: { list: "Filamente", d_list: "Alle Filamente als Liste, nach Hersteller, Material, Farbe oder Nummer", sort: "Sortiert nach", s_brand: "Hersteller", s_material: "Material", s_color: "Farbe", s_number: "Nummer",
     no_text: "Bambu Lab hat zu diesem Code keine Beschreibung. Schau am Drucker oder im Wiki nach.", short: "Filament reicht nicht", short_of: "Filament reicht nicht: {0}", drying: "Trocknet, noch {0}", humid: "{0} % Feuchte, gut bis {1} %",
     camera: "Kamera", show_camera: "Kamera immer zeigen", no_cam: "Kein Bild von der Kamera.", mini: "Mini", d_mini: "Eine Zeile je Drucker: Fortschritt, Uhrzeit und die Farben im AMS", next: "Nächster Druck", d_next: "Was in der Warteschlange als Nächstes dran ist, mit Knopf zum Starten", find: "Rolle finden", d_find: "Farbe eintippen oder antippen, und das Fach leuchtet im Regal auf", lows: "Fast leer", d_low: "Die Rollen, die bald ausgehen, mit Restgewicht", usage: "Verbrauch", d_usage: "Filament, Kosten und Strom der letzten 7 Tage",
     bubble: "Bubble-Stil", show_title: "Titel zeigen", below: "Fast leer ab", until: "bis {0}", plate: "Platte {0}", start: "Platte ist leer, starten", sure: "Wirklich starten?", sending: "Wird gestartet …", after: "Danach: {0}", more: "{0} weitere", queue_none: "Nichts in der Warteschlange", timed: "Startet von selbst: {0}", when_done: "Dran, wenn der Druck fertig ist", when_done_at: "Dran, wenn der Druck fertig ist: {0}", held: "Farben in PixxelSpool zuordnen", in_app: "PixxelSpool öffnen", need_adv: "Dafür muss in PixxelSpool „Erweiterte Steuerung“ an sein (Optionen).",
@@ -62,7 +62,7 @@ const TEXT = {
     untagged: "Rolle nicht zugeordnet", refill: "Refill", tomorrow: "morgen", now: "druckt",
     title: "Titel", only: "Drucker", all: "Alle Drucker", show_printer: "Druckstatus zeigen", show_ams: "AMS zeigen", show_storage: "Lager zeigen", show_shopping: "Einkauf zeigen",
     style: "Aussehen", pixxelspool: "PixxelSpool", theme: "Home-Assistant-Theme" },
-  es: { list: "Filamentos", d_list: "Todos tus filamentos en una lista, por marca, material o color", sort: "Ordenado por", s_brand: "Marca", s_material: "Material", s_color: "Color",
+  es: { list: "Filamentos", d_list: "Todos tus filamentos en una lista, por marca, material, color o número", sort: "Ordenado por", s_brand: "Marca", s_material: "Material", s_color: "Color", s_number: "Número",
     no_text: "Bambu Lab no tiene descripción para este código. Revisa la impresora o la wiki.", short: "No hay suficiente filamento", short_of: "No hay suficiente filamento: {0}", drying: "Secando, quedan {0}", humid: "{0} % de humedad, bien hasta {1} %",
     camera: "Cámara", show_camera: "Mostrar siempre la cámara", no_cam: "No llega imagen de la cámara.", mini: "Mini", d_mini: "Una línea por impresora: progreso, hora y los colores del AMS", next: "Siguiente impresión", d_next: "Lo siguiente en la cola de impresión, con el botón para iniciarlo", find: "Buscar una bobina", d_find: "Escribe o toca un color y su hueco se ilumina en el estante", lows: "Casi vacías", d_low: "Las bobinas que se acaban pronto, con lo que queda", usage: "Consumo", d_usage: "Filamento, coste y electricidad de los últimos 7 días",
     bubble: "Estilo Bubble", show_title: "Mostrar el título", below: "Casi vacía desde", until: "hasta {0}", plate: "Placa {0}", start: "Placa vacía, iniciar", sure: "¿Iniciar de verdad?", sending: "Iniciando …", after: "Después: {0}", more: "{0} más", queue_none: "Nada en la cola de impresión", timed: "Empieza solo: {0}", when_done: "Le toca cuando termine la impresión", when_done_at: "Le toca cuando termine la impresión: {0}", held: "Asigna los colores en PixxelSpool", in_app: "Abrir PixxelSpool", need_adv: "Necesita el «Control avanzado» en PixxelSpool (Opciones).",
@@ -79,7 +79,7 @@ const TEXT = {
     untagged: "Bobina sin asignar", refill: "Recarga", tomorrow: "mañana", now: "imprime",
     title: "Título", only: "Impresora", all: "Todas las impresoras", show_printer: "Mostrar el estado", show_ams: "Mostrar el AMS", show_storage: "Mostrar el almacén", show_shopping: "Mostrar las compras",
     style: "Aspecto", pixxelspool: "PixxelSpool", theme: "Tema de Home Assistant" },
-  fr: { list: "Filaments", d_list: "Tous tes filaments en liste, par marque, matière ou couleur", sort: "Trié par", s_brand: "Marque", s_material: "Matière", s_color: "Couleur",
+  fr: { list: "Filaments", d_list: "Tous tes filaments en liste, par marque, matière, couleur ou numéro", sort: "Trié par", s_brand: "Marque", s_material: "Matière", s_color: "Couleur", s_number: "Numéro",
     no_text: "Bambu Lab n’a pas de description pour ce code. Vérifie l’imprimante ou le wiki.", short: "Pas assez de filament", short_of: "Pas assez de filament : {0}", drying: "Séchage, encore {0}", humid: "{0} % d’humidité, bien jusqu’à {1} %",
     camera: "Caméra", show_camera: "Toujours afficher la caméra", no_cam: "Pas d’image de la caméra.", mini: "Mini", d_mini: "Une ligne par imprimante : progression, heure et couleurs de l’AMS", next: "Impression suivante", d_next: "La suite de la file d’impression, avec le bouton pour la lancer", find: "Trouver une bobine", d_find: "Tape ou touche une couleur : son emplacement s’allume sur l’étagère", lows: "Presque vides", d_low: "Les bobines bientôt finies, avec ce qu’il reste", usage: "Consommation", d_usage: "Filament, coût et électricité des 7 derniers jours",
     bubble: "Style Bubble", show_title: "Afficher le titre", below: "Presque vide dès", until: "jusqu’à {0}", plate: "Plateau {0}", start: "Plateau vide, lancer", sure: "Vraiment lancer ?", sending: "Lancement …", after: "Ensuite : {0}", more: "{0} de plus", queue_none: "Rien dans la file d’impression", timed: "Démarre tout seul : {0}", when_done: "À son tour quand l’impression est finie", when_done_at: "À son tour quand l’impression est finie : {0}", held: "Attribue les couleurs dans PixxelSpool", in_app: "Ouvrir PixxelSpool", need_adv: "Nécessite le « Contrôle avancé » dans PixxelSpool (Options).",
@@ -96,7 +96,7 @@ const TEXT = {
     untagged: "Bobine non attribuée", refill: "Recharge", tomorrow: "demain", now: "imprime",
     title: "Titre", only: "Imprimante", all: "Toutes les imprimantes", show_printer: "Afficher l’état", show_ams: "Afficher l’AMS", show_storage: "Afficher le stock", show_shopping: "Afficher les achats",
     style: "Apparence", pixxelspool: "PixxelSpool", theme: "Thème de Home Assistant" },
-  nl: { list: "Filamenten", d_list: "Al je filamenten als lijst, op merk, materiaal of kleur", sort: "Gesorteerd op", s_brand: "Merk", s_material: "Materiaal", s_color: "Kleur",
+  nl: { list: "Filamenten", d_list: "Al je filamenten als lijst, op merk, materiaal, kleur of nummer", sort: "Gesorteerd op", s_brand: "Merk", s_material: "Materiaal", s_color: "Kleur", s_number: "Nummer",
     no_text: "Bambu Lab heeft geen beschrijving voor deze code. Kijk op de printer of in de wiki.", short: "Niet genoeg filament", short_of: "Niet genoeg filament: {0}", drying: "Droogt, nog {0}", humid: "{0} % vochtigheid, goed tot {1} %",
     camera: "Camera", show_camera: "Camera altijd tonen", no_cam: "Geen beeld van de camera.", mini: "Mini", d_mini: "Eén regel per printer: voortgang, tijd en de kleuren in de AMS", next: "Volgende print", d_next: "Wat er als volgende in de wachtrij staat, met de knop om te starten", find: "Spoel vinden", d_find: "Typ of tik op een kleur en de plek licht op in het rek", lows: "Bijna leeg", d_low: "De spoelen die bijna op zijn, met wat er over is", usage: "Verbruik", d_usage: "Filament, kosten en stroom van de laatste 7 dagen",
     bubble: "Bubble-stijl", show_title: "Titel tonen", below: "Bijna leeg vanaf", until: "tot {0}", plate: "Plaat {0}", start: "Plaat is leeg, starten", sure: "Echt starten?", sending: "Wordt gestart …", after: "Daarna: {0}", more: "nog {0}", queue_none: "Niets in de wachtrij", timed: "Start vanzelf: {0}", when_done: "Aan de beurt als de print klaar is", when_done_at: "Aan de beurt als de print klaar is: {0}", held: "Wijs de kleuren toe in PixxelSpool", in_app: "PixxelSpool openen", need_adv: "Hiervoor moet in PixxelSpool ‘Geavanceerde bediening’ aanstaan (Opties).",
@@ -363,7 +363,7 @@ button { appearance: none; border: 0; background: none; padding: 0; margin: 0; c
 .row .sw { width: 30px; height: 30px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px var(--line); } .row .n { flex: 1; min-width: 0; } .row b, .row .q { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .row b { font-size: 14px; line-height: 1.25; } .row .q { font-size: 12.5px; }
 .row .amt { flex: none; text-align: right; font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; } .row .amt .lv { width: 46px; margin: 4px 0 0 auto; } .row .way { width: 18px; height: 18px; color: var(--accent); } .row + .det { margin: -2px 0 4px; padding: 0 11px 8px 47px; border-radius: 0 0 12px 12px; } .row.act:has(+ .det) { border-radius: 12px 12px 0 0; } .row + .det :is(.sw, b, .cl) { display: none; } .rows + .q { margin-top: 8px; font-size: 12.5px; }
 /* the filament list: a row for each filament, below it (after a tap) its spools */
-.seg.even button { flex: 1 1 0; padding: 0 6px; } .fl .lab { max-width: none; margin: 14px 2px 7px; } .fl .seg + .lab { margin-top: 4px; } .fl .cnt { flex: none; min-width: 30px; padding: 2px 8px; border-radius: 99px; background: var(--track); text-align: center; font-size: 12.5px; font-weight: 600; color: var(--quiet); font-variant-numeric: tabular-nums; } .fl .row.act .cnt { background: var(--knob); }
+.seg.even button { flex: 1 1 0; padding: 0 4px; } .fl .lab { max-width: none; margin: 14px 2px 7px; } .fl .seg + .lab { margin-top: 4px; } .fl .cnt { flex: none; min-width: 30px; padding: 2px 8px; border-radius: 99px; background: var(--track); text-align: center; font-size: 12.5px; font-weight: 600; color: var(--quiet); font-variant-numeric: tabular-nums; } .fl .row.act .cnt { background: var(--knob); }
 .fl .row .amt { min-width: 58px; } .fl .row .amt .q { font-size: 12px; font-weight: 400; } .fl .row .amt .lv { display: flex; gap: 2px; background: none; } .fl .lv > span { flex: 1; border-radius: 2px; background: color-mix(in srgb, currentColor 22%, transparent); }
 .singles { background: var(--track); border-radius: 0 0 12px 12px; margin: 0 0 4px; padding: 0 9px 5px 47px; } .row.act:has(+ .singles) { border-radius: 12px 12px 0 0; } .singles > * { display: flex; align-items: center; gap: 10px; min-height: 40px; border-top: 1px solid var(--line); font-size: 13px; text-decoration: none; font-variant-numeric: tabular-nums; } .singles .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .singles .ic { width: 15px; height: 15px; color: var(--accent); transform: rotate(-90deg); }
 @container (min-width: 760px) { .fl .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; align-items: start; } }
@@ -631,12 +631,13 @@ class PixxelSpoolCard extends HTMLElement {
   }
   _low(t) { const xs = this._lows(); return this._needs(t, "storage") || `<div class="box${xs.length ? "" : " msg"}">${xs.length ? this._rows(xs, t, 12) : esc(t("none_low"))}</div>`; }
 
-  /** The filament list: the same filament (brand, line, color) is one row, however many spools of it there are. */
-  _filaments() {
+  /** The filament list: the same filament (brand, line, color) is one row, however many spools of it there are.
+   *  Sorted by number, each spool has its own row (each). */
+  _filaments(each) {
     const by = new Map();
     for (const x of this._d.storage.attributes.spools) {
       if (num(x.remaining_g) === 0 || num(x.remaining_pct) === 0) continue;      // used up
-      const key = [x.brand, x.line, x.color_name, x.color, colorsOf(x).join()].join("|");
+      const key = [x.brand, x.line, x.color_name, x.color, colorsOf(x).join(), each ? x.spool_id : ""].join("|");
       (by.get(key) || by.set(key, { key, x, xs: [] }).get(key)).xs.push(x);
     }
     return [...by.values()].map((f) => {
@@ -655,20 +656,21 @@ class PixxelSpoolCard extends HTMLElement {
 
   _list(t) {
     const all = this._d.storage?.attributes?.spools; if (!Array.isArray(all)) return this._needs(t, "storage");
-    const fs = this._filaments(); if (!fs.length) return `<div class="box msg">${esc(t("no_spools"))}</div>`;
-    const by = this._by, l = lang(this._h), cmp = (...ks) => (a, b) => ks.reduce((r, k) => r || (typeof a[k] === "number" ? b[k] - a[k] : String(a[k]).localeCompare(String(b[k]), l, { numeric: true, sensitivity: "base" })), 0);
+    const by = this._by, fs = this._filaments(by === "number"); if (!fs.length) return `<div class="box msg">${esc(t("no_spools"))}</div>`;
+    const l = lang(this._h), cmp = (...ks) => (a, b) => ks.reduce((r, k) => r || (typeof a[k] === "number" ? b[k] - a[k] : String(a[k]).localeCompare(String(b[k]), l, { numeric: true, sensitivity: "base" })), 0);
     const hue = (f) => (f.hue ? HUES.indexOf(f.hue) : HUES.length), rest = cmp("light", "brand", "kind", "name");
-    fs.sort(by === "color" ? (a, b) => hue(a) - hue(b) || rest(a, b) : by === "material" ? cmp("material", "brand", "kind", "name") : cmp("brand", "kind", "name"));
+    fs.sort(by === "number" ? (a, b) => (num(a.x.spool_id) ?? Infinity) - (num(b.x.spool_id) ?? Infinity) || 0 : by === "color" ? (a, b) => hue(a) - hue(b) || rest(a, b) : by === "material" ? cmp("material", "brand", "kind", "name") : cmp("brand", "kind", "name"));
     const groups = new Map(), of = (f) => (by === "color" ? (f.hue ? t("h_" + f.hue) : "") : f[by]) || t("unknown");
-    for (const f of fs) (groups.get(of(f)) || groups.set(of(f), []).get(of(f))).push(f);
+    if (by === "number") groups.set("", fs);      // one row after the other, without headings
+    else for (const f of fs) (groups.get(of(f)) || groups.set(of(f), []).get(of(f))).push(f);
     return `<div class="box fl"><div class="seg even" role="group" aria-label="${esc(t("sort"))}">${SORTS.map((x) => `<button type="button" data-k="w:${x}" aria-pressed="${x === by}" class="${x === by ? "on" : ""}">${esc(t("s_" + x))}</button>`).join("")}</div>${
-      [...groups].map(([name, xs]) => `<div class="lab"><span>${esc(name)}</span><span>${esc(t("spools", xs.reduce((a, f) => a + f.xs.length, 0)))}</span></div><div class="rows">${xs.map((f) => this._filament(f, t)).join("")}</div>`).join("")}</div>`;
+      [...groups].map(([name, xs]) => `${name ? `<div class="lab"><span>${esc(name)}</span><span>${esc(t("spools", xs.reduce((a, f) => a + f.xs.length, 0)))}</span></div>` : ""}<div class="rows">${xs.map((f) => this._filament(f, t)).join("")}</div>`).join("")}</div>`;
   }
 
   _filament(f, t) {
-    const { x, xs } = f, k = "g:" + f.key, on = this._sel === k, pcts = xs.map((y) => num(y.remaining_pct)), low = pcts.every((v) => v != null && v <= LOW), ams = xs.some((y) => y.location === "ams");
+    const { x, xs } = f, by = this._by, nos = xs.map((y) => (y.spool_id != null ? `#${y.spool_id}` : "")).filter(Boolean).join(" "), k = "g:" + f.key, on = this._sel === k, pcts = xs.map((y) => num(y.remaining_pct)), low = pcts.every((v) => v != null && v <= LOW), ams = xs.some((y) => y.location === "ams");
     const amount = (y) => (num(y.remaining_g) != null ? kg(this._h, num(y.remaining_g)) : num(y.remaining_pct) != null ? `${Math.round(y.remaining_pct)} %` : "");
-    return `<div><button type="button" class="row${on ? " act" : ""}" data-k="${esc(k)}" aria-expanded="${on}"><span class="sw" style="background:${paint(x).bg}"></span><span class="n"><b>${esc([this._by === "brand" && f.kind ? "" : f.brand, f.kind].filter(Boolean).join(" · "))}</b><span class="q">${esc([xs.map((y) => (y.spool_id != null ? `#${y.spool_id}` : "")).filter(Boolean).join(" "), f.name, x.refill ? t("refill") : "", ams ? "AMS" : ""].filter(Boolean).join(" · "))}</span></span>${
+    return `<div><button type="button" class="row${on ? " act" : ""}" data-k="${esc(k)}" aria-expanded="${on}"><span class="sw" style="background:${paint(x).bg}"></span><span class="n"><b>${esc([by === "number" ? nos : "", by === "brand" && f.kind ? "" : f.brand, f.kind].filter(Boolean).join(" · "))}</b><span class="q">${esc([by === "number" ? "" : nos, f.name, x.refill ? t("refill") : "", ams ? "AMS" : ""].filter(Boolean).join(" · "))}</span></span>${
       xs.length > 1 ? `<span class="cnt">${xs.length}×</span>` : ""}<span class="amt${low ? " low" : ""}">${esc(f.g != null ? kg(this._h, f.g) : amount(x))}${pcts.some((v) => v != null) ? `<span class="lv">${pcts.map((v) => `<span><i style="width:${Math.min(100, v || 0)}%"></i></span>`).join("")}</span>` : ""}</span></button>${
       on ? `<div class="singles${this._fresh === "sel" ? " fresh" : ""}">${xs.map((y) => { const url = this._link(y.spool_id), tag = url ? "a" : "div";
         return `<${tag} ${url ? `${href(url)} title="${esc(t("open"))}"` : ""}><span class="n">${esc([y.spool_id != null ? `#${y.spool_id}` : "", y.storage_slot || y.cabinet || t("no_slot"), y.location === "ams" ? "AMS" : "", y.bambu_no].filter(Boolean).join(" · "))}</span><span class="q">${num(y.remaining_pct) != null ? `${Math.round(y.remaining_pct)} %` : ""}</span><b${num(y.remaining_pct) != null && y.remaining_pct <= LOW ? ' class="low"' : ""}>${esc(amount(y))}</b>${url ? icon("down") : ""}</${tag}>`; }).join("")}</div>` : ""}</div>`;

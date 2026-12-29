@@ -54,7 +54,7 @@ The integration brings its own cards. There is nothing to install or set up:
 | **PixxelSpool: Mini** | One line per printer, for a phone or a wall panel: tap it for the AMS |
 | **PixxelSpool: Next print** | What comes next in the print queue, with the button *Plate is empty, start* |
 | **PixxelSpool: Find a spool** | Type or tap a color and its slot lights up on the shelf |
-| **PixxelSpool: Filaments** | Every filament as a list, by brand, material or color: number, count and what is left. Tap a row for its spools |
+| **PixxelSpool: Filaments** | Every filament as a list, by brand, material, color or spool number: number, count and what is left. Tap a row for its spools |
 | **PixxelSpool: Nearly empty** | The spools that run out soon, with what is left |
 | **PixxelSpool: Usage** | Filament, cost and electricity of the last 7 days |
 
@@ -76,7 +76,7 @@ show_title: true
 show_printer: true       # also show_ams, show_storage, show_shopping
 show_camera: false       # true: the live picture is always open
 below: 15                # pixxelspool-low-card: from how many percent on
-sort: brand              # pixxelspool-list-card: or material, color
+sort: brand              # pixxelspool-list-card: or material, color, number
 style: pixxelspool       # or bubble, theme
 ```
 
