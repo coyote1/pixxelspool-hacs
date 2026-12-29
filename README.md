@@ -54,6 +54,7 @@ The integration brings its own cards. There is nothing to install or set up:
 | **PixxelSpool: Mini** | One line per printer, for a phone or a wall panel: tap it for the AMS |
 | **PixxelSpool: Next print** | What comes next in the print queue, with the button *Plate is empty, start* |
 | **PixxelSpool: Find a spool** | Type or tap a color and its slot lights up on the shelf |
+| **PixxelSpool: Filaments** | Every filament as a list, by brand, material or color: number, count and what is left. Tap a row for its spools |
 | **PixxelSpool: Nearly empty** | The spools that run out soon, with what is left |
 | **PixxelSpool: Usage** | Filament, cost and electricity of the last 7 days |
 
@@ -67,7 +68,7 @@ you set for it (own code, not connected with the Bubble Card project). In YAML:
 
 ```yaml
 type: custom:pixxelspool-card   # or pixxelspool-printer-card, -storage-card, -shopping-card,
-                                # -mini-card, -next-card, -find-card, -low-card, -usage-card
+                                # -mini-card, -next-card, -find-card, -list-card, -low-card, -usage-card
 title: Workshop          # instead of PixxelSpool
 printer: H2C             # only this printer
 shelf: Left              # only this shelf
@@ -75,10 +76,11 @@ show_title: true
 show_printer: true       # also show_ams, show_storage, show_shopping
 show_camera: false       # true: the live picture is always open
 below: 15                # pixxelspool-low-card: from how many percent on
+sort: brand              # pixxelspool-list-card: or material, color
 style: pixxelspool       # or bubble, theme
 ```
 
-The storage and the last 7 days need PixxelSpool 1.4.0-beta.1 or newer. The idea and the first version of the cards come from
+The storage, the filament list and the last 7 days need PixxelSpool 1.4.0-beta.1 or newer. The idea and the first version of the cards come from
 [@mohoel](https://github.com/mohoel), thank you!
 
 ### The picture of the print

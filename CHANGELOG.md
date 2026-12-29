@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.3 (fork coyote1)
+
+- **New card *PixxelSpool: Filaments*:** every filament as a list, sorted by brand, material or color (by hue, so *Schwarz* and *Black*
+  are together). The same filament is one row with the numbers of its spools, how many there are and what is left in total; a tap shows
+  each spool with its slot and opens it in PixxelSpool. The sorting last chosen stays on this device, `sort` sets the first one.
+
 ## 0.6.2 (fork coyote1)
 
 - Upstream 0.6.1 merged (below): camera and picture of the print, new cards, more events, blueprints, links that stay in Home Assistant.
